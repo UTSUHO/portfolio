@@ -17,7 +17,7 @@ export default function ExperiencePanel({ items, skills }: ExperiencePanelProps)
       {showSkills && (
         <div className="lg:col-span-1 p-6 overflow-auto">
           <div className="text-xs font-mono uppercase tracking-wider text-text-secondary mb-4">
-            // SKILLS
+            {'//'} SKILLS
           </div>
           <div className="space-y-4">
             {skills.map((skill) => (

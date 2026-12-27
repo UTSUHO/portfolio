@@ -23,7 +23,7 @@ export default function Section({ id, backgroundColor, children, className = '',
             className="text-white text-xl ml-4 leading-[28px]"
             style={{ mixBlendMode: "difference" }}
           >
-            //&nbsp;&nbsp;&nbsp;{name}
+            {'//'}&nbsp;&nbsp;&nbsp;{name}
           </span>
         </div>
       )}

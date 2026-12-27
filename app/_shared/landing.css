@@ -1,0 +1,136 @@
+/* Minimise the open panel into its physical counterpart on the desk.
+   The room is already rendered behind the moving window. Only the old
+   snapshot moves, so text never reflows as the window closes. */
+:root[data-home-motion] {
+  background: #0d101f;
+}
+:root[data-home-motion] #rei-studio .world,
+:root[data-home-motion] #rei-studio .shade {
+  transition: none;
+}
+:root[data-home-motion] #rei-studio .record > :is(.layout, .research) {
+  background-color: inherit;
+}
+:root[data-home-motion]:not([data-home-motion='studio']) #rei-studio .paneHead {
+  view-transition-name: rei-mast;
+}
+:root[data-home-motion]::view-transition-group(rei-mast) {
+  z-index: 1;
+  animation-duration: 410ms;
+  animation-timing-function: cubic-bezier(0.23, 0.62, 0.2, 1);
+}
+:root[data-home-motion]::view-transition-old(rei-mast) {
+  animation: none;
+  opacity: 0;
+}
+:root[data-home-motion]::view-transition-new(rei-mast) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+:root[data-home-motion]::view-transition {
+  pointer-events: none;
+}
+:root[data-home-motion]::view-transition-old(root) {
+  animation: none;
+  opacity: 0;
+}
+:root[data-home-motion]::view-transition-new(root) {
+  mix-blend-mode: normal;
+  transform-origin: var(--home-center);
+  animation: rei-desk-in 540ms cubic-bezier(0.17, 0.65, 0.22, 1) both;
+}
+:root[data-home-motion]::view-transition-group(rei-window) {
+  z-index: 3;
+  animation: none;
+}
+:root[data-home-motion]::view-transition-old(rei-window) {
+  mix-blend-mode: normal;
+  transform-origin: 50% 50%;
+  animation: rei-dock 530ms cubic-bezier(0.48, 0.03, 0.2, 1) both,
+    rei-window-edge 530ms linear both;
+}
+:root[data-home-motion='studio']::view-transition-old(rei-window) {
+  animation: rei-index-out 265ms ease-out both;
+}
+:root[data-home-motion='studio']::view-transition-new(root) {
+  animation-duration: 285ms;
+}
+@keyframes rei-desk-in {
+  from {
+    opacity: 0.32;
+    transform: scale(1.036);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes rei-dock {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(var(--home-x), var(--home-y), 0)
+      scale(var(--home-size));
+  }
+}
+@keyframes rei-window-edge {
+  0% {
+    opacity: 1;
+    box-shadow: 0 0 0 0 transparent;
+  }
+  20% {
+    box-shadow: 0 0 0 2px var(--home-tint), 0 12px 42px #09092088;
+  }
+  64% {
+    opacity: 1;
+    box-shadow: 0 0 0 4px var(--home-tint), 0 12px 48px #090920aa;
+  }
+  100% {
+    opacity: 0;
+    box-shadow: 0 0 0 7px var(--home-tint), 0 0 50px var(--home-tint);
+  }
+}
+@keyframes rei-index-out {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root[data-home-motion]::view-transition-old(rei-window),
+  :root[data-home-motion]::view-transition-new(root) {
+    animation: none;
+  }
+}
+
+/* The fixed overlay is shared by the three local modules and /papers. */
+body > canvas.quick-projection {
+  position: fixed;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  z-index: 16;
+  pointer-events: none;
+}
+:root[data-open-book=''] #rei-studio .printPlate {
+  opacity: 0;
+}
+:root[data-open-book] #rei-studio :is(.researchNotes, .researchHead) {
+  opacity: var(--rei-copy, 0);
+}
+@media (prefers-reduced-motion: reduce) {
+  body > canvas.quick-projection {
+    display: none;
+  }
+  :root[data-open-book]
+    #rei-studio
+    :is(.researchNotes, .researchHead, .printPlate) {
+    opacity: 1;
+  }
+}

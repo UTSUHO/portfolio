@@ -1,10 +1,9 @@
 'use client'
 
 import { useState } from 'react'
-import { Layers, ArrowRight } from 'lucide-react'
+import { Layers } from 'lucide-react'
 import SubSection from './sub-section'
 import ExperiencePanel from '../components/experience-panel'
-import Link from 'next/link'
 import { ExperienceProfile } from '@/lib/data'
 
 interface ExperienceSectionProps {
@@ -32,15 +31,6 @@ export default function ExperienceSection({ profiles }: ExperienceSectionProps) 
           <Layers className="w-3.5 h-3.5" />
           <span>{profile.label}</span>
         </button>
-      }
-      count={
-        <Link
-          href="/resume"
-          className="flex items-center gap-1 hover:text-accent transition-colors duration-150"
-        >
-          <span>VIEW FULL RESUME</span>
-          <ArrowRight className="w-3.5 h-3.5" />
-        </Link>
       }
     >
       <ExperiencePanel items={profile.items} skills={profile.skills} />

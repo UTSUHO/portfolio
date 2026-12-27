@@ -10,5 +10,14 @@
     //   }
     // ],
     // "react/display-name": 0
+
+    // Static site (next.config.js: images.unoptimized: true) — plain <img> is intended.
+    "@next/next/no-img-element": "off",
+    // App Router: <head> in the root layout is the official font-preconnect pattern,
+    // and no-page-custom-font is a Pages Router rule (it references pages/_document.js).
+    "@next/next/no-head-element": "off",
+    "@next/next/no-page-custom-font": "off",
+    // This older rule requires a Pages Router directory. App Router links are checked after building.
+    "@next/next/no-html-link-for-pages": "off"
   }
 }

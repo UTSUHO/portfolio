@@ -1,73 +1,62 @@
 import Link from 'next/link'
-import { RelatedRef } from '@/lib/data/related'
-import { resolveRelated, getRelatedLabel } from '@/lib/data/related.server'
-import Panel from './panel'
-
-interface RelatedLinksProps {
-  refs: RelatedRef[]
-  title?: string
-  className?: string
-}
+import { type Locale, local, pathFor, word } from '@/lib/locale'
+import type { RelatedRef } from '@/lib/data/related'
+import { resolveRelated } from '@/lib/data/related.server'
+import { workPath } from '@/lib/data/works'
 
 export default function RelatedLinks({
   refs,
-  title = 'RELATED',
+  lang = 'zh',
+  title,
   className = ''
-}: RelatedLinksProps) {
+}: {
+  refs: RelatedRef[]
+  lang?: Locale
+  title?: string
+  className?: string
+}) {
   const items = resolveRelated(refs)
-
-  if (items.length === 0) return null
-
+  if (!items.length) return null
   return (
-    <Panel
-      title={title}
-      count={`${items.length} ITEMS`}
-      className={className}
+    <nav
+      className={'related-records ' + className}
+      aria-label={local(lang, '延伸阅读', 'Related reading')}
     >
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-0">
-        {items.map((item) => {
-          const { type, data } = item
-          const href =
-            type === 'project'
-              ? `/projects/${data.id}`
-              : type === 'library'
-                ? `/library/${data.slug}`
-                : `/notes/${data.slug}`
-
-          const label = getRelatedLabel(type)
-          const primary =
-            type === 'project'
-              ? data.title
-              : type === 'library'
-                ? data.title
-                : data.title
-          const secondary =
-            type === 'project'
-              ? `${data.category} / ${data.year}`
-              : type === 'library'
-                ? `${data.type.replace(/-/g, ' ').toUpperCase()} / ${data.category}`
-                : `${data.category} / ${data.date}`
-
+      <h2>
+        {title || local(lang, '相关作品与笔记', 'Related works and notes')}
+      </h2>
+      {items.map(item => {
+        if (item.type === 'note')
           return (
             <Link
-              key={`${type}-${type === 'project' ? data.id : data.slug}`}
-              href={href}
-              className="group block p-6 border-b sm:border-r border-border last:border-r-0 hover:bg-bg transition-colors"
+              prefetch={false}
+              key={'note-' + item.data.slug}
+              href={pathFor(lang, '/notes/' + item.data.slug)}
             >
-              <div className="text-xs font-mono text-text-secondary mb-2">
-                {label}
-              </div>
-              <div
-                className="text-text group-hover:text-accent transition-colors mb-2"
-                style={{ fontSize: '13px' }}
-              >
-                {primary}
-              </div>
-              <div className="text-xs text-text-secondary">{secondary}</div>
+              {word(lang, item.data.title)} ↗
             </Link>
           )
-        })}
-      </div>
-    </Panel>
+        if (item.type === 'library')
+          return (
+            <Link
+              prefetch={false}
+              key={'library-' + item.data.slug}
+              href={pathFor(lang, '/library/' + item.data.slug)}
+            >
+              {word(lang, item.data.file.title)} ↗
+            </Link>
+          )
+        const work = item.data
+        return (
+          <Link
+            prefetch={false}
+            key={'project-' + work.id}
+            href={workPath(lang, work)}
+          >
+            {word(lang, work.title)} ↗
+          </Link>
+        )
+      })}
+    </nav>
   )
 }

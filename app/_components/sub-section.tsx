@@ -55,7 +55,7 @@ export default function SubSection({
           style={{ borderColor: resolveColor(borderColor), ...headerStyle }}
         >
           {title && (
-            <span className="leading-[28px]" style={{ color: resolveColor(textColor) }}>//&nbsp;&nbsp;&nbsp;{title}</span>
+            <span className="leading-[28px]" style={{ color: resolveColor(textColor) }}>{'//'}&nbsp;&nbsp;&nbsp;{title}</span>
           )}
           {action && (
             <span className="ml-auto text-xs font-mono" style={{ color: resolveColor(textColor) }}>

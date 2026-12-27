@@ -1,26 +1,26 @@
 # 01 / 做过的事
 
-This year shipped more long-form work than I expected: a portfolio rebuild, several internal platform deliveries, and the first stable version of the AI training-inference dashboard. Each project reinforced the same habit: write down the interface contract before writing the component.
+今年交付的长期项目比我预想得多。作品集重做了一轮，几个内部平台完成交付，AI 训推平台的仪表盘也有了第一个稳定版本。每个项目都在提醒我养成同一个习惯，先写清楚接口约定，再写组件。
 
 ---
 
 # 02 / 没做完的事
 
-Some experiments stayed experiments. The mesh network prototype reached a clean checkpoint but was archived before production. The board game entered revision but not art direction. These are not failures; they are proof that the filtering process is working.
+有些实验停在了实验阶段。网状网络原型整理到一个合适的节点就归档了。桌游进入了修订阶段，美术方向还没开始做。能在这些地方停下来，说明我开始知道怎么取舍。
 
 ---
 
 # 03 / 想开始的事
 
-Next year I want to:
+下一年我想做几件事。
 
-- Keep a tighter loop between reading and building.
-- Publish shorter technical notes more often.
-- Reduce the number of active side projects by half.
-- Spend more time with systems that are slow by design: turn-based games, long essays, printed objects.
+- 读到一个有趣的想法，尽快动手验证。
+- 更经常地发表短技术笔记。
+- 把同时进行的个人项目减半。
+- 多花时间在节奏本就缓慢的事物上，比如回合制游戏、长文和印刷品。
 
 ---
 
 # 04 / 结语
 
-The best planning tool is not a calendar. It is a clear statement of what you are willing to not do.
+做计划时，对我最有用的是把自己愿意放下的事情清楚地写出来。

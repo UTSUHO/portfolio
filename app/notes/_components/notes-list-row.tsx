@@ -16,14 +16,14 @@ export default function NotesListRow({ note }: NotesListRowProps) {
           <div className="flex flex-wrap items-center gap-3 mb-2">
             <span className="text-xs font-mono text-accent">{note.date}</span>
             <span className="text-xs font-mono text-text-secondary">
-              {note.readingTime}
+              {note.minutes} min
             </span>
           </div>
           <h3 className="font-display text-lg sm:text-xl font-medium text-text uppercase leading-tight mb-2">
-            {note.title}
+            {note.title[0]}
           </h3>
           <p className="text-sm text-text-secondary leading-relaxed line-clamp-2 max-w-2xl">
-            {note.excerpt}
+            {note.excerpt[0]}
           </p>
         </div>
 

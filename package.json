@@ -3,11 +3,13 @@
   "version": "1.0.0",
   "description": "Rei Utsuho's Portfolio",
   "scripts": {
-    "dev": "next dev -H 0.0.0.0 -p 4000",
-    "build": "next build",
+    "dev": "next dev --webpack -H 0.0.0.0 -p 4070",
+    "build": "next build --webpack",
     "start": "next start",
     "prettier": "prettier --write .",
-    "lint": "next lint"
+    "lint": "eslint . --ext .js,.jsx,.ts,.tsx",
+    "check:portfolio": "node scripts/boot-reel.mjs && node scripts/check-portfolio.mjs",
+    "pack:boot": "node scripts/boot-reel.mjs --write"
   },
   "keywords": [],
   "author": "Rei Utsuho",
@@ -19,10 +21,8 @@
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "embla-carousel-react": "^8.6.0",
-    "gray-matter": "^4.0.3",
     "gsap": "^3.15.0",
     "lucide-react": "^1.17.0",
-    "marked": "^12.0.0",
     "mermaid": "^11.16.0",
     "next": "^16.2.6",
     "react": "^18.3.1",

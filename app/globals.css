@@ -1,4 +1,7 @@
-@import "tailwindcss";
+@import "tailwindcss" source(none);
+@source "./";
+@source "../components";
+@source "../lib";
 
 /* ============================================================
    Design Tokens — Semantic Color System
@@ -61,7 +64,7 @@
   html {
     background-color: var(--color-bg);
     scroll-behavior: smooth;
-    scroll-snap-type: y mandatory;
+    scroll-padding-top: 1rem;
     scrollbar-color: var(--color-text) transparent;
   }
 

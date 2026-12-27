@@ -1,0 +1,336 @@
+#rei-studio .folioShelves i {
+  display: block;
+  width: 0.9em;
+  height: 0.9em;
+  background: var(--verm);
+  flex: none;
+}
+#rei-studio button[data-shelf='personal'] i {
+  border-radius: 50%;
+  background: linear-gradient(
+    160deg,
+    var(--verm) 0 48%,
+    transparent 49% 56%,
+    var(--verm) 57%
+  );
+}
+#rei-studio .folioShelves [data-shelf='work'] i {
+  background: repeating-linear-gradient(
+    115deg,
+    var(--verm) 0 18%,
+    transparent 18% 26%
+  );
+}
+#rei-studio .folioShelves small {
+  font: 700 clamp(11px, 1.26cqw, 13px) / 1.3 var(--mono);
+  letter-spacing: 0.08em;
+}
+#rei-studio .folioIndex {
+  --carbon: #151c2e;
+  --verm: #e44a29;
+  --rust: #a43317;
+  --rule: #878779;
+  color: var(--carbon);
+  padding: 3.05cqw 3.45cqw 2.92cqw;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+#rei-studio .folioHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.76cqw;
+  padding-bottom: 2.55cqw;
+}
+#rei-studio .folioHead > div {
+  display: flex;
+  align-items: center;
+}
+#rei-studio .folioHead > div:first-child {
+  gap: 1.4cqw;
+}
+#rei-studio .folioHead h1 {
+  font: 850 clamp(26px, 4.66cqw, 48px) / 1.3 var(--ui);
+  letter-spacing: -0.05em;
+}
+#rei-studio .folioFlag {
+  display: block;
+  width: 3.85cqw;
+  height: 3.85cqw;
+  color: var(--verm);
+  position: relative;
+  background: linear-gradient(
+    135deg,
+    currentColor 0 49%,
+    transparent 49.3% 100%
+  );
+}
+#rei-studio .folioFlag:before {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  content: '';
+  width: 61%;
+  height: 61%;
+  border-radius: 50%;
+  background: currentColor;
+}
+#rei-studio .folioCode {
+  font: 700 clamp(12px, 1.4cqw, 15px) / 1.1 var(--mono);
+  letter-spacing: 0.1em;
+  border-left: 1px solid var(--carbon);
+  padding-left: 1.8cqw;
+  margin-left: 0.75cqw;
+}
+#rei-studio .folioHead > div:last-child {
+  border: 1.5px solid var(--carbon);
+  flex-shrink: 0;
+}
+#rei-studio .folioHead button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.63em;
+  padding: 0 1.5em;
+  font: 700 clamp(14px, 1.6cqw, 17px) / 1.35 var(--ui);
+  min-height: clamp(44px, 5.15cqw, 53px);
+}
+#rei-studio .folioHead button[aria-pressed='true'] {
+  color: #fff3ce;
+  background: var(--carbon);
+}
+#rei-studio .folioHead svg {
+  width: 1.06em;
+  height: 1.06em;
+  fill: currentColor;
+}
+#rei-studio .folioHead button[aria-pressed='true'] svg {
+  fill: #ff9168;
+}
+#rei-studio .folioHead button:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.26em;
+}
+#rei-studio .folioDivider {
+  display: flex;
+  align-items: flex-end;
+  gap: 1.3cqw;
+  position: relative;
+  flex: none;
+}
+#rei-studio .folioShelves {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+#rei-studio .folioShelves button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.68em;
+  min-height: clamp(47px, 5.75cqw, 59px);
+  font: 800 clamp(15px, 2.05cqw, 22px) / 1.4 var(--ui);
+  padding: 0 2.9cqw 0 2.13cqw;
+  position: relative;
+  isolation: isolate;
+  white-space: nowrap;
+}
+#rei-studio .folioShelves button:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: #dddcca;
+  clip-path: polygon(0 0, calc(100% - 1em) 0, 100% 1em, 100% 100%, 0 100%);
+}
+#rei-studio .folioShelves button:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.29em;
+}
+#rei-studio .folioShelves [aria-pressed='true'] {
+  color: #fff4d4;
+  --verm: #ff865e;
+}
+#rei-studio .folioShelves [aria-pressed='true']:before {
+  background: var(--carbon);
+}
+#rei-studio .folioShelves button:focus-visible {
+  outline-color: var(--rust);
+  outline-offset: 1px;
+}
+#rei-studio .folioShelves button small {
+  border-left: 1px solid currentColor;
+  padding-left: 1em;
+}
+#rei-studio .folioShelves button[aria-pressed='true'] small {
+  color: #ffac84;
+}
+#rei-studio .folioDivider:after {
+  content: '';
+  height: max(12px, 1.55cqw);
+  margin-bottom: 1cqw;
+  flex: 1;
+  background: repeating-linear-gradient(
+    115deg,
+    #6e6b5e 0 1px,
+    transparent 1px 6px
+  );
+}
+#rei-studio .folioRule {
+  flex: none;
+  border-top: 2px solid var(--carbon);
+  height: max(8px, 1.09cqw);
+  background: repeating-linear-gradient(
+        90deg,
+        #444642 0 1px,
+        transparent 1px 1%
+      )
+      0 0/100% 57% no-repeat,
+    repeating-linear-gradient(90deg, var(--carbon) 0 1px, transparent 1px 5%);
+}
+@container (max-width:815px) {
+  #rei-studio .folioShelves small {
+    display: none;
+  }
+  #rei-studio .folioShelves button {
+    font-size: clamp(16px, 2.6cqw, 20px);
+    padding: 0 4cqw 0 3cqw;
+  }
+  #rei-studio .folioHead button {
+    padding: 0 1.1em;
+  }
+}
+@container (max-width:715px) {
+  #rei-studio .folioIndex {
+    padding: 4.3cqw;
+  }
+  #rei-studio .folioHead {
+    padding-bottom: 3.1cqw;
+  }
+  #rei-studio .folioCode {
+    display: none;
+  }
+}
+@container (max-width:540px) {
+  #rei-studio .folioHead button {
+    padding: 0 0.75em;
+    font-size: 13px;
+    gap: 0.42em;
+  }
+  #rei-studio .folioShelves {
+    width: 100%;
+  }
+  #rei-studio .folioDivider:after {
+    display: none;
+  }
+  #rei-studio .folioShelves button {
+    gap: 0.55em;
+    font-size: clamp(15px, 4cqw, 18px);
+    padding: 0 0.7em 0 0.2em;
+  }
+  #rei-studio .folioFlag {
+    width: 5.25cqw;
+    height: 5.25cqw;
+  }
+  #rei-studio .folioHead h1 {
+    font-size: clamp(22px, 6.44cqw, 29px);
+  }
+}
+@container (max-width:395px) {
+  #rei-studio .folioHead button {
+    padding: 0 0.86em;
+  }
+  #rei-studio .folioHead svg {
+    display: none;
+  }
+}
+#rei-studio[lang='en'] :is(.folioCode, .folioShelves small) {
+  display: none;
+}
+#rei-studio[lang='en'] .folioShelves button {
+  font-size: clamp(16px, 2.05cqw, 22px);
+}
+@container (max-width:540px) {
+  #rei-studio[lang='en'] .folioHead button {
+    padding: 0 0.78em;
+  }
+  #rei-studio[lang='en'] .folioShelves button {
+    font-size: clamp(14px, 3.5cqw, 17px);
+    padding: 0 0.82em 0 0.32em;
+    gap: 0.41em;
+  }
+}
+@container (max-width:410px) {
+  #rei-studio[lang='en'] .folioHead button {
+    padding: 0 0.75em;
+  }
+  #rei-studio[lang='en'] .folioShelves button {
+    letter-spacing: -0.02em;
+    padding: 0 0.4em 0 0.22em;
+  }
+}
+@container (max-width:375px) {
+  #rei-studio[lang='en'] .folioShelves i {
+    display: none;
+  }
+}
+#rei-studio .folioIndex .folioHead button,
+#rei-studio .folioIndex .folioShelves button {
+  min-height: 44px;
+}
+#rei-studio .folioIndex .folioShelves button {
+  white-space: nowrap;
+}
+@container (max-width:430px) {
+  #rei-studio .folioHead .folioFlag {
+    display: none;
+  }
+  #rei-studio .folioHead button {
+    font-size: 13px;
+    padding: 0 0.54em;
+  }
+  #rei-studio .folioHead .folioCode {
+    display: none;
+  }
+  #rei-studio .folioHead h1 {
+    white-space: nowrap;
+    letter-spacing: -0.03em;
+  }
+  #rei-studio .folioIndex .folioHead button svg {
+    width: 1em;
+  }
+}
+#rei-studio .folioFlag[data-mark='library'] {
+  background: currentColor;
+  clip-path: polygon(
+    50% 0,
+    100% 25%,
+    50% 50%,
+    0 25%,
+    0 35%,
+    50% 60%,
+    100% 35%,
+    100% 50%,
+    50% 75%,
+    0 50%,
+    0 60%,
+    50% 85%,
+    100% 60%,
+    100% 75%,
+    50% 100%,
+    0 75%,
+    0 25%
+  );
+}
+#rei-studio .folioFlag[data-mark='notes'] {
+  background: repeating-linear-gradient(
+    to bottom,
+    currentColor 0 19%,
+    transparent 19% 27%
+  );
+  clip-path: polygon(0 0, 100% 0, 100% 58%, 58% 100%, 0 100%);
+}
+#rei-studio .folioFlag:not([data-mark='works']):before {
+  content: none;
+}

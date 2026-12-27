@@ -1,0 +1,1008 @@
+#rei-studio .cvFile {
+  --carbon: #151c2e;
+  --verm: #e44a29;
+  --rust: #a13518;
+  --rule: #80857b;
+  color: var(--carbon);
+  padding: 2.55cqw 4cqw 2.5cqw;
+  display: flex;
+  flex-direction: column;
+}
+#rei-studio .cvHeading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 27%;
+  gap: 2.5cqw;
+  align-items: center;
+  border-bottom: 2px solid var(--carbon);
+  padding: 0 0 2.3cqw;
+}
+#rei-studio .cvSeal svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+#rei-studio .cvPlate {
+  display: none;
+  align-items: center;
+  gap: 0.9em;
+  font-size: clamp(13px, 1.54cqw, 16px);
+  line-height: 1.3;
+}
+#rei-studio .cvPlate i {
+  width: 1em;
+  height: 1em;
+  background: var(--red);
+  transform: rotate(45deg);
+  margin-left: 0.2em;
+}
+#rei-studio .cvPlate span {
+  padding-left: 1.1em;
+  border-left: 1px solid var(--warm);
+  color: var(--warm);
+  font: 700 clamp(11px, 1.35cqw, 14px) / 1.15 var(--mono);
+  letter-spacing: 0.09em;
+}
+#rei-studio .record[data-part='4'] .cvPlate {
+  display: flex;
+}
+#rei-studio .record[data-part='4'] .back svg {
+  order: 1;
+  transform: rotate(180deg);
+}
+#rei-studio .cvFile .cvHeading h1 {
+  font: 900 clamp(36px, 6.8cqw, 72px) / 1.18 var(--ui);
+  margin: 0 0 0.19em;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.07em 0.39em;
+  text-align: left;
+}
+#rei-studio .cvName span {
+  white-space: nowrap;
+  line-height: 1.42;
+}
+#rei-studio .cvName [lang='zh-CN'] {
+  letter-spacing: 0.035em;
+}
+#rei-studio .cvName [lang='en'] {
+  letter-spacing: -0.055em;
+}
+#rei-studio .cvName span + span {
+  font: 700 clamp(17px, 3.15cqw, 34px) / 1.32 var(--ui);
+  letter-spacing: -0.03em;
+  color: var(--rust);
+}
+#rei-studio .cvName span + span[lang='zh-CN'] {
+  letter-spacing: 0.08em;
+}
+#rei-studio .cvContact {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 1.7em;
+  margin-top: 0.32em;
+  grid-column: 1/-1;
+  font: 600 clamp(13px, 1.55cqw, 16px) / 1.45 var(--mono);
+}
+#rei-studio .cvContact a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  min-height: 44px;
+  letter-spacing: -0.035em;
+  color: var(--rust);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+#rei-studio .cvContact a:hover {
+  color: var(--carbon);
+}
+#rei-studio .cvContact svg {
+  flex: none;
+  width: 1.23em;
+  height: 1.23em;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.55;
+}
+#rei-studio .cvContact a:focus-visible {
+  outline: 2px solid var(--rust);
+  outline-offset: 3px;
+}
+@container (max-width:540px) {
+  #rei-studio .cvContact {
+    gap: 0 1.23em;
+    margin-top: 0.46em;
+  }
+}
+@container (max-width:390px) {
+  #rei-studio .cvContact a + a {
+    border-top: 1px dashed var(--rule);
+    flex-basis: 100%;
+  }
+}
+@container (max-width:680px) {
+  #rei-studio .cvFile .cvHeading .cvName {
+    align-items: flex-start;
+    flex-direction: column;
+    line-height: 1.13;
+    font-size: clamp(34px, 7.7cqw, 50px);
+    margin-bottom: 0.25em;
+  }
+  #rei-studio[lang='en'] .cvFile .cvHeading .cvName {
+    font-size: clamp(29px, 8cqw, 51px);
+  }
+  #rei-studio .cvName span + span {
+    font-size: clamp(18px, 3.9cqw, 24px);
+  }
+  #rei-studio .cvPlate span {
+    display: none;
+  }
+}
+#rei-studio .cvIntro p {
+  font-size: clamp(15px, 1.85cqw, 19px);
+  font-weight: 500;
+  line-height: 1.68;
+  text-wrap: pretty;
+}
+#rei-studio[lang='zh-CN'] .cvIntro p span {
+  display: inline-block;
+}
+#rei-studio .cvSort {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--carbon);
+}
+#rei-studio .cvSort h2 {
+  font: 750 clamp(17px, 2.25cqw, 24px) / 1.4 var(--ui);
+  margin: 0;
+  align-self: center;
+}
+#rei-studio .cvSort > div {
+  display: flex;
+}
+#rei-studio .cvSort button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55em;
+  border-left: 1px solid var(--carbon);
+  padding: 0 1.53em;
+  font: 700 clamp(13px, 1.45cqw, 16px) / 1.4 var(--ui);
+  min-height: clamp(48px, 5.45cqw, 58px);
+}
+#rei-studio .cvSort button:last-child {
+  border-right: 1px solid var(--carbon);
+}
+#rei-studio .cvSort button svg {
+  width: 1.05em;
+  height: 1.05em;
+  fill: currentColor;
+}
+#rei-studio .cvSort button[aria-pressed='true'] {
+  background: var(--carbon);
+  color: #faf1d4;
+}
+#rei-studio .cvSort button[aria-pressed='true'] svg {
+  fill: #ff9168;
+}
+#rei-studio .cvSort button:hover,
+#rei-studio .cvWork:is(a):hover .cvWorkTitle {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+#rei-studio .cvList {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  border-bottom: 1.7px solid var(--carbon);
+}
+#rei-studio .cvList h4 {
+  font-family: var(--ui);
+  margin: 0;
+  text-align: left;
+}
+#rei-studio .cvList > section {
+  display: grid;
+  gap: 2.6cqw;
+  align-items: center;
+  border-bottom: 1px solid var(--rule);
+  flex: 1 0 auto;
+}
+#rei-studio .cvList > section:last-child {
+  border-bottom: 0;
+}
+#rei-studio .cvGroup {
+  grid-template-columns: minmax(0, 20fr) minmax(0, 45fr) minmax(0, 35fr);
+  padding: 1.18cqw 0;
+}
+#rei-studio .cvTenure {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.2em 1.1em;
+  padding: 0.86em 0;
+  color: #37404a;
+  font: 500 clamp(13px, 1.52cqw, 16px) / 1.55 var(--ui);
+  border-bottom: 1px solid var(--rule);
+}
+#rei-studio .cvTenure strong {
+  font-size: 1.08em;
+  color: var(--carbon);
+}
+#rei-studio .cvFile[data-sort='field'] .cvProject .cvTrack {
+  color: var(--rust);
+}
+#rei-studio .cvList .cvProject {
+  grid-template-columns: minmax(0, 14fr) minmax(0, 10fr) minmax(0, 76fr);
+  gap: 2.1cqw;
+  align-items: center;
+}
+#rei-studio .cvList .cvProject .cvWork {
+  grid-template-columns: 33% minmax(0, 1fr) 1em;
+}
+#rei-studio .cvList .cvProject .cvTrack {
+  overflow-wrap: anywhere;
+}
+#rei-studio .cvList .cvOther,
+#rei-studio .cvEarly {
+  font: 700 clamp(14px, 1.6cqw, 17px) / 1.4 var(--ui);
+  border-top: 1.5px solid var(--carbon);
+}
+#rei-studio .cvList .cvOther {
+  padding: 0.74em 0 0.42em;
+  color: var(--rust);
+}
+#rei-studio .cvEarly summary {
+  padding: 0.9em 0.05em;
+  color: var(--rust);
+  min-height: 46px;
+}
+#rei-studio .cvEarly summary:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.28em;
+}
+#rei-studio .cvEarly .cvProject {
+  display: grid;
+  min-height: 47px;
+  border-bottom: 0;
+  border-top: 1px dashed var(--rule);
+}
+#rei-studio .cvFile .cvChild {
+  color: var(--rust);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  min-height: 44px;
+  font: 650 clamp(13px, 1.43cqw, 15px) / 1.4 var(--ui);
+}
+#rei-studio .cvChild i {
+  font: 700 1.2em/1 var(--ui);
+}
+#rei-studio .cvChild:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+#rei-studio .cvList > .cvShort {
+  min-height: 45px;
+  border-bottom-style: dashed;
+}
+#rei-studio .cvList .cvShort .cvWork {
+  font-size: clamp(13px, 1.45cqw, 15px);
+  font-weight: 600;
+}
+#rei-studio .cvList .cvShort .cvTrack {
+  color: #37404a;
+}
+@container (max-width:715px) {
+  #rei-studio .cvList .cvProject {
+    grid-template-columns: max(26%, 82px) minmax(0, 1fr);
+  }
+  #rei-studio .cvList .cvProject .cvWork {
+    grid-template-columns: minmax(0, 1fr) 1em;
+  }
+  #rei-studio .cvFile[data-sort='field'] .cvProject .cvTrack {
+    align-self: end;
+  }
+  #rei-studio .cvFile[data-sort='field'] .cvProject .cvDate {
+    align-self: start;
+  }
+  #rei-studio .cvList .cvProject .cvTrack {
+    font-size: 13px;
+  }
+  #rei-studio .cvList .cvShort .cvWork .cvWorkTitle {
+    font-size: 15px;
+  }
+}
+#rei-studio .cvDomain h4 {
+  font-size: clamp(17px, 2.32cqw, 24px);
+  line-height: 1.33;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+}
+#rei-studio .cvIndex,
+#rei-studio .cvDate {
+  font: 700 clamp(11px, 1.33cqw, 14px) / 1.3 var(--mono);
+  color: var(--rust);
+  letter-spacing: 0.055em;
+}
+#rei-studio .cvJob {
+  font: 500 clamp(14px, 1.51cqw, 16px) / 1.68 var(--ui);
+}
+#rei-studio .cvJob strong {
+  display: block;
+  text-wrap: balance;
+  line-height: 1.55;
+  margin: 0 0 0.27em;
+  font-weight: 700;
+}
+#rei-studio .cvJob p {
+  text-wrap: pretty;
+  color: #37404a;
+}
+#rei-studio .cvRefs {
+  border-left: 1px solid var(--rule);
+  padding-left: 2.15cqw;
+}
+#rei-studio .cvRefs > a + a {
+  border-top: 1px dashed var(--rule);
+}
+#rei-studio .cvList .cvWork {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: 0.65em;
+  align-items: center;
+  width: 100%;
+  font: 700 clamp(14px, 1.54cqw, 16px) / 1.44 var(--ui);
+  text-align: left;
+  padding: 0.33em 0.1em;
+  min-width: 0;
+}
+#rei-studio .cvWorkTitle {
+  overflow-wrap: anywhere;
+}
+#rei-studio .cvWork .cvWhen {
+  font: 500 clamp(12px, 1.32cqw, 14px) / 1.5 var(--mono);
+  color: #444b51;
+  white-space: nowrap;
+  letter-spacing: -0.03em;
+}
+#rei-studio .cvWork .cvArrow {
+  font: 700 1.17em/1 var(--ui);
+  color: var(--rust);
+  transition: transform 0.22s;
+}
+#rei-studio .cvWork:hover .cvArrow {
+  transform: translate(1px, -2px);
+}
+#rei-studio .cvWork:is(a):hover {
+  color: var(--rust);
+}
+#rei-studio .cvYear {
+  grid-template-columns: 13% 15% minmax(0, 1fr);
+  min-height: clamp(54px, 6.04cqw, 63px);
+  padding: 0.24cqw 0;
+  position: relative;
+}
+#rei-studio .cvYear .cvDate {
+  font-size: clamp(12px, 1.41cqw, 15px);
+  line-height: 1.48;
+  letter-spacing: -0.04em;
+}
+#rei-studio .cvTrack {
+  font-size: clamp(13px, 1.46cqw, 15px);
+  line-height: 1.5;
+  font-weight: 650;
+}
+#rei-studio .cvYear .cvWork {
+  grid-template-columns: 36% minmax(0, 1fr) 1em;
+  gap: 1.95cqw;
+}
+#rei-studio .cvNote {
+  font: 500 clamp(13px, 1.39cqw, 15px) / 1.5 var(--ui);
+  color: #333d49;
+}
+@container (max-width:865px) {
+  #rei-studio .cvGroup {
+    grid-template-columns: minmax(0, 19fr) minmax(0, 44fr) minmax(0, 37fr);
+  }
+  #rei-studio .cvYear {
+    grid-template-columns: 14% 14% minmax(0, 1fr);
+  }
+  #rei-studio .cvYear .cvWork {
+    grid-template-columns: 42% minmax(0, 1fr) 1em;
+  }
+  #rei-studio .cvIntro p {
+    max-width: 28em;
+  }
+}
+@container (max-width:715px) {
+  #rei-studio .cvFile {
+    padding: 4.4cqw;
+  }
+  #rei-studio .cvHeading {
+    padding: 0 0 3.4cqw;
+    gap: 1.1cqw;
+  }
+  #rei-studio .cvFile .cvHeading h1 {
+    font-size: clamp(32px, 8.25cqw, 58px);
+    margin: 0;
+  }
+  #rei-studio .cvIntro p {
+    font-size: clamp(14px, 3.32cqw, 16px);
+    line-height: 1.58;
+  }
+  #rei-studio .cvSort button {
+    padding: 0 1.3em;
+  }
+  #rei-studio .cvList .cvGroup {
+    padding: 3.1cqw 0;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 2.4cqw 4cqw;
+  }
+  #rei-studio .cvDomain {
+    grid-column: 1/-1;
+    display: flex;
+    align-items: center;
+    gap: 1em;
+  }
+  #rei-studio .cvDomain h4 {
+    font-size: clamp(20px, 4.2cqw, 24px);
+  }
+  #rei-studio .cvRefs {
+    padding-left: 2.7cqw;
+  }
+  #rei-studio .cvList .cvYear {
+    grid-template-columns: 26% minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    gap: 1.3cqw 3cqw;
+    padding: 2.3cqw 0;
+  }
+  #rei-studio .cvYear .cvWork {
+    grid-column: 2;
+    grid-row: 1/-1;
+    grid-template-columns: minmax(0, 1fr) 1em;
+    row-gap: 0.2em;
+  }
+  #rei-studio .cvYear .cvWork .cvWorkTitle {
+    font-size: 16px;
+  }
+  #rei-studio .cvYear .cvArrow {
+    grid-column: 2;
+    grid-row: 1/3;
+  }
+  #rei-studio .cvYear .cvDate {
+    align-self: end;
+  }
+  #rei-studio .cvYear .cvTrack {
+    align-self: start;
+  }
+  #rei-studio .cvYear .cvNote {
+    grid-column: 1;
+    grid-row: 2;
+    font-size: 14px;
+    text-wrap: pretty;
+  }
+  #rei-studio .cvYear .cvWork:not(a) {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto;
+  }
+  #rei-studio .cvIntro p {
+    text-wrap: balance;
+  }
+}
+@container (max-width:520px) {
+  #rei-studio .cvHeading {
+    grid-template-columns: minmax(0, 1fr) 32%;
+    gap: 0 1cqw;
+  }
+  #rei-studio .cvIntro {
+    display: contents;
+  }
+  #rei-studio .cvHeading h1 {
+    grid-column: 1;
+    grid-row: 1/3;
+  }
+  #rei-studio .cvFile .cvHeading h1 {
+    font-size: clamp(33px, 9.82cqw, 53px);
+  }
+  #rei-studio .cvPlate {
+    gap: 0.68em;
+  }
+  #rei-studio .cvPlate span {
+    padding-left: 0.78em;
+    letter-spacing: 0.01em;
+  }
+  #rei-studio .cvSeal {
+    grid-area: 1/2/3/3;
+    align-self: center;
+  }
+  #rei-studio .cvIntro p {
+    grid-column: 1/-1;
+    max-width: none;
+    margin-top: 1.8cqw;
+    text-wrap: balance;
+  }
+  #rei-studio .cvSort button {
+    min-height: 46px;
+    gap: 0.38em;
+    padding: 0 0.85em;
+  }
+  #rei-studio .cvSort h2 {
+    font-size: 16px;
+  }
+  #rei-studio .cvList .cvGroup {
+    grid-template-columns: 1fr;
+    gap: 0.55em;
+    padding: 1.2em 0 0.34em;
+  }
+  #rei-studio .cvRefs {
+    border-left: 0;
+    padding-left: 0;
+  }
+  #rei-studio .cvJob p {
+    line-height: 1.64;
+  }
+  #rei-studio .cvList .cvWork {
+    font-size: 15px;
+  }
+  #rei-studio .cvList .cvYear {
+    grid-template-columns: max(25%, 81px) minmax(0, 1fr);
+    gap: 1.25cqw 3cqw;
+    padding: 3.1cqw 0;
+  }
+}
+@container (min-width:716px) {
+  #rei-studio .cvYear .cvWork:not(a) .cvNote {
+    grid-column: 2/-1;
+    text-wrap: balance;
+  }
+}
+#rei-studio .cvSchool {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.2em 0.85em;
+  font: 500 clamp(13px, 1.44cqw, 15px) / 1.42 var(--ui);
+  padding: 1.13em 0;
+  border-bottom: 1px solid var(--rule);
+}
+#rei-studio .cvSchool .cvStudyYears {
+  margin-left: auto;
+  font: 650 clamp(12px, 1.35cqw, 14px) / 1.25 var(--mono);
+  color: var(--rust);
+}
+#rei-studio .cvSchool b {
+  color: var(--rust);
+}
+#rei-studio .cvPapers {
+  border-bottom: 2px solid var(--carbon);
+}
+#rei-studio .cvPapers h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.8em;
+  font: 800 clamp(17px, 2.22cqw, 23px) / 1.35 var(--ui);
+  margin: 0;
+  padding: 0.6em 0 0.46em;
+}
+#rei-studio .cvPapers h3:after {
+  content: '';
+  flex: 1;
+  height: 0.65em;
+  background: repeating-linear-gradient(
+    -60deg,
+    #1d293356 0 1px,
+    transparent 1px 6px
+  );
+}
+#rei-studio .cvPapers h3 small {
+  color: var(--rust);
+  font: 700 clamp(11px, 1.34cqw, 14px) / 1.2 var(--mono);
+  letter-spacing: 0.07em;
+}
+#rei-studio .cvPapers .cvRole {
+  font: 580 clamp(14px, 1.56cqw, 16px) / 1.55 var(--ui);
+  margin: 0.12em 0 0.48em;
+  padding-left: 0.77em;
+  border-left: 3px solid var(--rust);
+  color: var(--carbon);
+  text-wrap: pretty;
+}
+#rei-studio .cvCitations {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4cqw;
+  padding: 0.35em 0 1.3em;
+}
+#rei-studio .cvCitations a {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-content: start;
+  gap: 0.42em 0.8em;
+  position: relative;
+  color: var(--carbon);
+  text-decoration: none;
+  font: 500 clamp(14px, 1.5cqw, 16px) / 1.4 var(--ui);
+  padding-block: 0.35em;
+}
+#rei-studio .cvCitations a + a:before {
+  content: '';
+  position: absolute;
+  inset: 0.35em auto 0.35em -2cqw;
+  border-left: 1px solid var(--rule);
+}
+#rei-studio .cvCitations a:is(:focus-visible, :hover) b {
+  text-decoration: underline;
+  text-underline-offset: 0.12em;
+  color: var(--rust);
+}
+#rei-studio .cvCitations a:focus-visible {
+  outline: 2px solid var(--rust);
+  outline-offset: 3px;
+}
+#rei-studio .cvCitations a b {
+  font: 900 clamp(26px, 3.37cqw, 36px) / 1.28 Arial, sans-serif;
+  letter-spacing: -0.04em;
+}
+#rei-studio .cvCitations a span {
+  color: var(--rust);
+  align-self: center;
+  display: grid;
+  grid-template-columns: auto auto;
+  align-items: center;
+  text-align: right;
+  column-gap: 0.65em;
+  font: 700 clamp(12px, 1.36cqw, 15px) / 1.25 var(--mono);
+}
+#rei-studio .cvCitations time {
+  font-weight: 500;
+  color: #3d4550;
+  font-variant-numeric: tabular-nums;
+}
+#rei-studio .cvCitations a i {
+  grid-column: 2;
+  grid-row: 1/3;
+  font: 500 1.45em/1 var(--ui);
+}
+#rei-studio .cvCitations a strong,
+#rei-studio .cvCitations a cite {
+  grid-column: 1/-1;
+  text-wrap: pretty;
+}
+#rei-studio .cvCitations a strong {
+  text-wrap: balance;
+  font-weight: 650;
+  font-size: 1.07em;
+}
+#rei-studio .cvCitations a cite {
+  font: 500 0.96em/1.43 var(--ui);
+  color: #3d4550;
+}
+@container (max-width:715px) {
+  #rei-studio .cvSchool {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.2em 0.7em;
+  }
+  #rei-studio .cvSchool strong,
+  #rei-studio .cvSchool span:not(.cvStudyYears) {
+    grid-column: 1/-1;
+  }
+  #rei-studio .cvSchool .cvStudyYears {
+    grid-area: 1/2;
+  }
+}
+@container (max-width:590px) {
+  #rei-studio .cvCitations {
+    grid-template-columns: 1fr;
+    gap: 0.6em;
+    padding: 0.16em 0 0.72em;
+  }
+  #rei-studio .cvCitations a {
+    gap: 0.38em 1em;
+  }
+  #rei-studio .cvCitations a + a {
+    border-top: 1px solid var(--rule);
+    padding-top: 1em;
+  }
+  #rei-studio .cvCitations a + a:before {
+    display: none;
+  }
+}
+#rei-studio .cvCross {
+  display: flex;
+  justify-content: flex-end;
+}
+#rei-studio .cvCross a {
+  font: 700 clamp(14px, 1.55cqw, 16px) / 1.4 var(--ui);
+  padding: 0 0.15em;
+  color: var(--rust);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8em;
+}
+#rei-studio .cvCross a span {
+  font-size: 1.3em;
+}
+#rei-studio .cvCross a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+#rei-studio .cvChapter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5em;
+  border-bottom: 1.5px solid var(--carbon);
+  padding: 0.47cqw 0;
+}
+#rei-studio .cvChapter:not(:first-child) {
+  margin-top: 1.8cqw;
+  border-top: 2px solid var(--carbon);
+}
+#rei-studio .cvList > :has(+ .cvChapter) {
+  border-bottom: 0;
+}
+#rei-studio .cvChapter h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.66em;
+  font: 800 clamp(17px, 2.23cqw, 24px) / 1.4 var(--ui);
+}
+#rei-studio .cvChapter i {
+  display: block;
+  width: 0.9em;
+  height: 0.9em;
+  background: var(--verm);
+  flex: none;
+}
+#rei-studio :is(.cvChapter, button)[data-shelf='personal'] i {
+  border-radius: 50%;
+  background: linear-gradient(
+    160deg,
+    var(--verm) 0 48%,
+    transparent 49% 56%,
+    var(--verm) 57%
+  );
+}
+#rei-studio .cvChapter[data-shelf='work'] i {
+  background: repeating-linear-gradient(
+    115deg,
+    var(--verm) 0 18%,
+    transparent 18% 26%
+  );
+}
+#rei-studio .cvChapter small {
+  font: 700 clamp(11px, 1.26cqw, 13px) / 1.3 var(--mono);
+  letter-spacing: 0.08em;
+}
+#rei-studio .cvChapter small {
+  color: var(--rust);
+}
+#rei-studio .cvList .cvGroup:last-child {
+  border-bottom: 0;
+}
+@container (max-width:520px) {
+  #rei-studio .cvChapter small {
+    display: none;
+  }
+}
+#rei-studio[lang='en'] :is(.cvChapter small, .cvIndex) {
+  display: none;
+}
+#rei-studio[lang='en'] .cvDomain h4 {
+  font-size: clamp(17px, 2.18cqw, 23px);
+  line-height: 1.14;
+  text-wrap: balance;
+}
+#rei-studio[lang='en'] .cvYear .cvWork {
+  line-height: 1.25;
+}
+#rei-studio[lang='en'] .cvJob {
+  line-height: 1.44;
+}
+#rei-studio[lang='en'] .cvRefs .cvWork {
+  line-height: 1.25;
+}
+#rei-studio[lang='en'] .cvWork .cvWhen {
+  letter-spacing: -0.052em;
+}
+@container (max-width:815px) {
+  #rei-studio .languageKeys button {
+    padding: 0 0.62em;
+  }
+  #rei-studio[lang='en'] .cvYear .cvWork {
+    grid-template-columns: 38% minmax(0, 1fr) 1em;
+  }
+}
+@container (max-width:715px) {
+  #rei-studio[lang='en'] .cvList .cvYear .cvWork {
+    grid-template-columns: minmax(0, 1fr) 1em;
+  }
+}
+@container (max-width:650px) {
+  #rei-studio .bar .languageKeys button {
+    padding: 0 0.28em;
+  }
+  #rei-studio .bar .languageKeys button:before {
+    inset: 6px 0;
+  }
+  #rei-studio[lang='en'] .cvDate {
+    letter-spacing: -0.035em;
+  }
+}
+@container (max-width:540px) {
+  #rei-studio .bar .back {
+    padding: 0 0.1em;
+    gap: 0.39em;
+    font-size: 13px;
+  }
+  #rei-studio .bar .back svg {
+    width: 1.35em;
+  }
+  #rei-studio[lang='en'] .cvDomain h4 {
+    font-size: 20px;
+  }
+  #rei-studio[lang='en'] .cvSort h2 {
+    font-size: 16px;
+  }
+}
+@container (max-width:410px) {
+  #rei-studio .bar {
+    padding: 0 2.4cqw;
+  }
+  #rei-studio[lang='en'] .cvSort button {
+    padding: 0 0.77em;
+  }
+}
+#rei-studio :is(.cvWork, .cvCross a, .back) {
+  text-decoration: none;
+  color: inherit;
+  min-height: 44px;
+}
+#rei-studio :is(.cvWork, .cvCross a, .back):focus-visible {
+  outline: 3px double currentColor;
+  outline-offset: -4px;
+}
+#rei-studio .cvCross a {
+  color: var(--rust);
+}
+#rei-studio.cv-root {
+  max-width: 1080px;
+}
+#rei-studio.cv-root .record {
+  grid-template-rows: auto 1fr;
+  position: relative;
+  background: #f2efde;
+}
+#rei-studio .cvFile summary {
+  list-style: disclosure-closed;
+}
+#rei-studio .cvFile [open] summary {
+  list-style: disclosure-open;
+}
+#rei-studio .cvFile .cvChild {
+  min-height: 44px;
+}
+#rei-studio .cvFile .cvWorkTitle a:not(.cvChild) {
+  text-decoration: underline;
+  text-decoration-color: #24243855;
+  text-underline-offset: 0.24em;
+}
+#rei-studio .cvFile .cvWorkTitle a:hover {
+  color: var(--rust);
+}
+#rei-studio .cvFile .cvYear.cvProject .cvWork.split {
+  grid-template-columns: 33% minmax(0, 1fr) 1em;
+}
+#rei-studio .cvFile .cvWork.split .cvNote {
+  grid-column: 2;
+}
+#rei-studio .cvFile .cvWork.split .cvWorkTitle a {
+  display: flex;
+  align-items: center;
+  gap: 0.43em;
+  min-height: 41px;
+}
+#rei-studio .cvFile .cvYear .cvWorkTitle {
+  word-break: normal;
+}
+#rei-studio .cvContact {
+  font-style: normal;
+}
+#rei-studio .cvFile a:focus-visible {
+  outline: 2px solid var(--rust);
+  outline-offset: 1px;
+}
+#rei-studio .cvList .cvDate {
+  letter-spacing: 0;
+}
+#rei-studio .cvFile .cvOther {
+  padding-block: 1em;
+}
+#rei-studio .cvIntro .cvName {
+  margin: 0;
+}
+#rei-studio .cvWork .cvArrow {
+  font-style: normal;
+}
+#rei-studio .cvFile .cvSort button {
+  min-height: 44px;
+}
+@container (max-width:715px) {
+  #rei-studio .cvFile .cvYear.cvProject .cvWork.split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #rei-studio .cvFile .cvYear.cvProject .cvWork.split .cvNote {
+    grid-column: 1;
+  }
+  #rei-studio .cvFile .cvYear .cvWork:not(a) .cvNote {
+    grid-column: 1;
+  }
+  #rei-studio .cvEarly .cvProject {
+    column-gap: 3cqw;
+  }
+}
+@container (max-width:430px) {
+  #rei-studio.cv-root .bar .cvPlate {
+    gap: 0.51em;
+  }
+  #rei-studio.cv-root[lang='en'] .cvSort h2 {
+    font-size: 15px;
+  }
+  #rei-studio.cv-root[lang='en'] .cvSort button {
+    font-size: 13px;
+    padding-inline: 0.6em;
+  }
+  #rei-studio .cvFile .cvCitations a {
+    overflow-wrap: anywhere;
+  }
+}
+@media print {
+  @page {
+    size: A4;
+    margin: 11mm 10mm;
+  }
+  html,
+  body:has(#rei-studio.cv-root) {
+    background: white !important;
+  }
+  #rei-studio.cv-root .studio {
+    overflow: visible;
+    box-shadow: none;
+  }
+  #rei-studio.cv-root .record {
+    display: block;
+    background: white;
+  }
+  #rei-studio.cv-root .bar,
+  #rei-studio .cvSort,
+  #rei-studio .cvCross,
+  #rei-studio .cvArrow {
+    display: none;
+  }
+  #rei-studio .cvFile {
+    padding: 0;
+    display: block;
+  }
+  #rei-studio .cvHeading,
+  #rei-studio .cvYear,
+  #rei-studio .cvGroup,
+  #rei-studio .cvSchool,
+  #rei-studio .cvCitations a {
+    break-inside: avoid;
+  }
+  #rei-studio .cvChapter,
+  #rei-studio .cvOther,
+  #rei-studio .cvPapers h3 {
+    break-after: avoid;
+  }
+  #rei-studio .cvList .cvYear,
+  #rei-studio .cvFile .cvWork {
+    min-height: 0;
+  }
+}

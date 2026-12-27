@@ -36,7 +36,7 @@ export default function LibraryFilters({
       <div className="p-4">
         <div className="flex items-center justify-between mb-4">
           <div className="text-xs font-mono uppercase tracking-wider text-text-secondary">
-            // FILTERS
+            {'//'} FILTERS
           </div>
           <button
             onClick={onClear}

@@ -24,7 +24,7 @@ export default function LatestNotesPanel({ notes }: LatestNotesPanelProps) {
                 className="text-black mb-1"
                 style={{ fontSize: '13px', fontFamily: '"Inter", system-ui, sans-serif' }}
               >
-                {note.title}
+                {note.title[0]}
               </div>
               <div className="text-xs text-black/70 leading-relaxed">
                 {note.tags.join(' · ')}

@@ -15,11 +15,14 @@
   place-items: center;
   padding: 38px 20px 44px;
   color: var(--text);
-  background:
-    radial-gradient(circle at 50% 18%, rgba(52, 82, 104, 0.14), transparent 38rem),
+  background: radial-gradient(
+      circle at 50% 18%,
+      rgba(52, 82, 104, 0.14),
+      transparent 38rem
+    ),
     var(--page);
-  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
-    "Segoe UI", sans-serif;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system,
+    BlinkMacSystemFont, 'Segoe UI', sans-serif;
 }
 
 .demo-page * {
@@ -36,7 +39,7 @@
   align-items: flex-end;
   justify-content: space-between;
   gap: 24px;
-  font-family: "Arial Narrow", "Roboto Condensed", ui-monospace, monospace;
+  font-family: 'Arial Narrow', 'Roboto Condensed', ui-monospace, monospace;
   letter-spacing: 0.14em;
 }
 
@@ -86,8 +89,7 @@
   overflow: hidden;
   color: var(--text);
   background-color: #07111a;
-  background-image:
-    linear-gradient(var(--line-faint) 1px, transparent 1px),
+  background-image: linear-gradient(var(--line-faint) 1px, transparent 1px),
     linear-gradient(90deg, var(--line-faint) 1px, transparent 1px);
   background-size: 20px 20px;
   border: 1px solid rgba(231, 239, 246, 0.16);
@@ -104,7 +106,7 @@
 
 .visual-panel::before,
 .visual-panel::after {
-  content: "";
+  content: '';
   position: absolute;
   width: 14px;
   height: 14px;
@@ -131,7 +133,7 @@
   gap: 11px;
   padding: 0 25px;
   border-bottom: 1px solid var(--line);
-  font-family: "Arial Narrow", "Roboto Condensed", ui-monospace, monospace;
+  font-family: 'Arial Narrow', 'Roboto Condensed', ui-monospace, monospace;
   letter-spacing: 0.12em;
 }
 
@@ -179,7 +181,7 @@
   gap: 9px;
   height: 22px;
   color: var(--text);
-  font-family: "Arial Narrow", "Roboto Condensed", ui-monospace, monospace;
+  font-family: 'Arial Narrow', 'Roboto Condensed', ui-monospace, monospace;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.11em;
@@ -208,7 +210,7 @@
   grid-template-columns: 90px minmax(60px, 1fr) 38px;
   align-items: center;
   border-bottom: 1px solid var(--line);
-  font-family: "Arial Narrow", "Roboto Condensed", ui-monospace, monospace;
+  font-family: 'Arial Narrow', 'Roboto Condensed', ui-monospace, monospace;
 }
 
 .metric-row:last-child {
@@ -288,7 +290,7 @@
 }
 
 .architecture-card::before {
-  content: "";
+  content: '';
   position: absolute;
   inset: 4px;
   border: 1px solid var(--line-faint);
@@ -298,7 +300,7 @@
 .architecture-card h3 {
   margin: 0;
   text-align: center;
-  font: 700 11px/1 "Arial Narrow", "Roboto Condensed", ui-monospace, monospace;
+  font: 700 11px/1 'Arial Narrow', 'Roboto Condensed', ui-monospace, monospace;
   letter-spacing: 0.075em;
 }
 
@@ -330,7 +332,7 @@
   border: 1px solid var(--line);
   color: var(--text-muted);
   text-align: center;
-  font: 500 7px/1 "Arial Narrow", "Roboto Condensed", ui-monospace, monospace;
+  font: 500 7px/1 'Arial Narrow', 'Roboto Condensed', ui-monospace, monospace;
   letter-spacing: 0.08em;
 }
 
@@ -341,7 +343,7 @@
   padding: 7px 7px 5px;
   border-top: 1px dashed var(--line);
   text-align: center;
-  font: 500 7px/1 "Arial Narrow", "Roboto Condensed", ui-monospace, monospace;
+  font: 500 7px/1 'Arial Narrow', 'Roboto Condensed', ui-monospace, monospace;
   letter-spacing: 0.09em;
 }
 
@@ -384,7 +386,7 @@
 }
 
 .architecture-link::before {
-  content: "";
+  content: '';
   position: absolute;
   left: 0;
   right: 6px;
@@ -394,7 +396,7 @@
 }
 
 .architecture-link::after {
-  content: "";
+  content: '';
   position: absolute;
   right: 5px;
   top: 64px;
@@ -427,7 +429,7 @@
   height: calc(100% - 6px);
   margin: 0 12px 6px;
   overflow: visible;
-  font-family: "Arial Narrow", "Roboto Condensed", ui-monospace, monospace;
+  font-family: 'Arial Narrow', 'Roboto Condensed', ui-monospace, monospace;
 }
 
 .motion-path,
@@ -498,10 +500,7 @@
   fill: rgba(255, 255, 255, 0.018);
   stroke: rgba(231, 239, 246, 0.72);
   stroke-width: 1.2;
-  transition:
-    fill 220ms ease,
-    stroke 220ms ease,
-    filter 220ms ease;
+  transition: fill 220ms ease, stroke 220ms ease, filter 220ms ease;
 }
 
 .compute-cell.is-active {
@@ -581,154 +580,208 @@
   }
 }
 
-@media (max-width: 650px) {
+.demo-page {
+  padding: 0 16px 40px;
+  align-items: start;
+  --text-muted: #b2bbbb;
+}
+.demo-shell {
+  width: min(100%, 1040px);
+  min-width: 0;
+}
+.demo-page .navbar:global(#rei-studio) {
+  min-height: 0;
+  display: block;
+  margin-bottom: 28px;
+}
+.demo-page .navbar :global(.record) {
+  min-height: 0 !important;
+  grid-template-rows: auto !important;
+}
+.demo-header,
+.demo-footer,
+.showcase-canvas {
+  max-width: 870px;
+  margin-inline: auto;
+}
+.demo-header {
+  align-items: center;
+}
+.demo-header .live-indicator {
+  min-height: 44px;
+  color: #fff;
+  width: auto;
+  padding: 7px 12px;
+  border: 1px solid #67798b;
+  cursor: pointer;
+  font-size: 14px;
+  letter-spacing: 0.06em;
+}
+.demo-page[data-paused='true'] *,
+.demo-page[data-paused='true'] *::before,
+.demo-page[data-paused='true'] *::after {
+  animation-play-state: paused !important;
+}
+.demo-page[data-paused='true'] .live-indicator i {
+  background: #8ddaca;
+  box-shadow: none;
+}
+.demo-header .live-indicator:disabled {
+  cursor: default;
+}
+.demo-header .live-indicator:focus-visible {
+  outline: 2px solid #8ddaca;
+  outline-offset: 4px;
+}
+.demo-header .eyebrow,
+.demo-footer {
+  font-size: 12px;
+}
+.showcase-canvas {
+  width: 100%;
+  aspect-ratio: auto;
+  grid-template-rows: auto auto;
+}
+.control-diagram {
+  width: 100%;
+  height: auto;
+  min-height: 160px;
+}
+.control-panel {
+  grid-template-rows: auto auto;
+}
+.cluster-content {
+  height: auto;
+}
+.band-heading,
+.architecture-heading {
+  font-size: 13px;
+  height: 30px;
+}
+.band-heading small,
+.metric-name,
+.metric-row b {
+  font-size: 12px;
+}
+.architecture-card {
+  font-size: 12px;
+  grid-template-rows: auto 66px auto auto;
+}
+.architecture-flow {
+  height: auto;
+}
+.architecture-card h3 {
+  font-size: 13px;
+  letter-spacing: 0.03em;
+}
+.architecture-card ul,
+.architecture-subcard,
+.demo-page .architecture-card li {
+  font-size: 11px;
+}
+.architecture-subcard {
+  min-height: 52px;
+}
+.metric-row {
+  min-height: 43px;
+}
+@media (max-width: 820px) {
   .demo-page {
-    padding: 22px 10px 28px;
+    padding: 0 8px 28px;
   }
-
-  .demo-header {
-    align-items: flex-start;
-  }
-
-  .live-indicator {
-    display: none;
-  }
-
-  .showcase-canvas {
-    gap: 7px;
-    padding: 6px;
-  }
-
-  .panel-header {
-    height: 42px;
-    padding-inline: 18px;
-  }
-
-  .panel-header span,
-  .panel-header i,
-  .panel-header h2 {
-    font-size: clamp(11px, 3vw, 16px);
-  }
-
   .cluster-content {
-    height: calc(100% - 42px);
+    grid-template-columns: minmax(0, 1fr);
   }
-
-  .utilization-column,
-  .k8s-architecture {
-    padding: 8px;
-  }
-
   .utilization-column {
-    gap: 4px;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto;
+    padding: 14px;
+    gap: 18px;
   }
-
-  .band-heading,
   .architecture-heading {
-    font-size: 7px;
-    height: 18px;
+    margin-top: 0;
   }
-
-  .metric-row {
-    min-height: 26px;
-    grid-template-columns: 54px minmax(30px, 1fr) 25px;
+  .k8s-architecture {
+    padding: 16px;
+    border-top: 1px solid var(--line);
   }
-
-  .metric-name {
-    padding-inline: 5px;
-    font-size: 6px;
+  .demo-header {
+    padding: 0 6px;
+    gap: 12px;
   }
-
-  .metric-name i {
-    width: 4px;
-    height: 4px;
+  .demo-header h1 {
+    font-size: clamp(17px, 4.25vw, 24px);
+    letter-spacing: 0.04em;
   }
-
-  .metric-row b {
-    font-size: 6px;
+  .demo-header .eyebrow {
+    letter-spacing: 0.06em;
   }
-
-  .meter {
-    margin-inline: 5px;
-    height: 5px;
+  .live-indicator {
+    white-space: nowrap;
   }
-
-  .architecture-flow {
-    grid-template-columns: minmax(0, 1fr) 16px minmax(0, 1fr);
+  .panel-header {
+    height: 44px;
+    padding-inline: 1em;
   }
-
-  .architecture-card {
-    grid-template-rows: auto 36px auto 1fr;
-    padding: 7px 5px 0;
+  .panel-header h2,
+  .panel-header span,
+  .panel-header i {
+    font-size: 15px;
   }
-
-  .architecture-card h3 {
-    font-size: 6px;
-  }
-
-  .kube-glyph,
-  .workload-glyph {
-    width: 38px;
-    height: 34px;
-  }
-
-  .architecture-card li {
-    padding-block: 2px;
-    font-size: 4px;
-  }
-
-  .architecture-subcard {
-    width: calc(100% + 10px);
-    margin-inline: -5px;
-    padding: 3px;
-    font-size: 4px;
-  }
-
-  .mini-cubes {
-    height: 16px;
-    gap: 4px;
-  }
-
-  .mini-cubes span {
-    width: 9px;
-    height: 9px;
-  }
-
-  .architecture-link {
-    height: 65px;
-  }
-
-  .architecture-link::before {
-    top: 42px;
-  }
-
-  .architecture-link::after {
-    top: 38px;
-  }
-
-  .architecture-link span {
-    top: 39px;
-  }
-
-  .control-panel {
-    grid-template-rows: 42px 1fr;
-  }
-
-  .panel-header.compact {
-    height: 42px;
-  }
-
   .demo-footer {
-    display: none;
+    flex-wrap: wrap;
   }
 }
-
+@media (max-width: 635px) {
+  .utilization-column {
+    grid-template-columns: 1fr;
+    padding: 10px;
+  }
+  .metric-row {
+    min-height: 36px;
+  }
+  .showcase-canvas {
+    padding: 6px;
+  }
+  .k8s-architecture {
+    padding: 9px;
+  }
+  .architecture-flow {
+    grid-template-columns: minmax(0, 1fr) 18px minmax(0, 1fr);
+  }
+  .architecture-card {
+    padding: 6px;
+  }
+  .architecture-card h3,
+  .demo-page .architecture-card li,
+  .architecture-subcard {
+    font-size: 10px;
+    letter-spacing: 0.02em;
+  }
+  .demo-header .live-indicator {
+    padding: 6px 8px;
+    font-size: 13px;
+  }
+  .demo-header .eyebrow,
+  .demo-footer {
+    font-size: 10px;
+  }
+  .demo-footer {
+    gap: 8px;
+    padding-inline: 8px;
+  }
+  .demo-footer span + span {
+    display: none;
+  }
+  .control-diagram {
+    min-height: 125px;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .demo-page *,
-  .demo-page *::before,
-  .demo-page *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    scroll-behavior: auto !important;
+  .demo-page *::after,
+  .demo-page *::before {
+    animation: none !important;
+    transition: none !important;
   }
 }

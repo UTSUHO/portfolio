@@ -1,0 +1,433 @@
+/* The open book in the studio has its own reading desk. */
+#rei-studio .record[data-part='5'] {
+  --wire: #a6eaff;
+  --display: #132339;
+  --grid: #304565;
+  --rInk: #152941;
+  --rRust: #a93d20;
+  background: #f3eedc;
+}
+#rei-studio .research {
+  display: flex;
+  flex-direction: column;
+  padding: 2.6cqw 3.8cqw 3.6cqw;
+  color: var(--rInk);
+  min-width: 0;
+}
+#rei-studio .researchHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.8cqw;
+  padding-bottom: 2cqw;
+}
+#rei-studio .researchHead h1 {
+  font: 850 clamp(25px, 3.55cqw, 38px) / 1.27 var(--ui);
+  display: flex;
+  align-items: center;
+  gap: 0.42em;
+  letter-spacing: -0.04em;
+}
+#rei-studio .researchHead h1:before {
+  content: '';
+  width: 0.72em;
+  height: 0.84em;
+  background: repeating-linear-gradient(
+    115deg,
+    #d44a27 0 0.14em,
+    transparent 0.14em 0.23em
+  );
+  transform: skewX(-4deg);
+}
+#rei-studio .researchHead:before {
+  content: '';
+  height: 14px;
+  flex: 1;
+  order: 1;
+  background: repeating-linear-gradient(
+        90deg,
+        #62747a 0 1px,
+        transparent 1px 9px
+      )
+      bottom/100% 5px no-repeat,
+    repeating-linear-gradient(90deg, #62747a 0 1px, transparent 1px 45px)
+      bottom/100% 100% no-repeat;
+}
+#rei-studio .researchTabs {
+  display: flex;
+  order: 2;
+  border: 1px solid var(--rInk);
+}
+#rei-studio .researchTabs button {
+  font: 800 clamp(15px, 1.77cqw, 19px) / 1.14 var(--ui);
+  padding: 0.78em 1.25em;
+  display: flex;
+  gap: 0.72em;
+  align-items: baseline;
+  justify-content: center;
+}
+#rei-studio .researchTabs small {
+  font: 500 0.78em/1 var(--mono);
+}
+#rei-studio .researchTabs button + button {
+  border-left: 1px solid var(--rInk);
+}
+#rei-studio .researchTabs [aria-pressed='true'] {
+  background: var(--rInk);
+  color: #fff3d7;
+  box-shadow: inset 0 -4px #ed6738;
+}
+#rei-studio .researchTabs [aria-pressed='true'] small {
+  color: #ffb077;
+}
+#rei-studio .researchTabs button:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}
+#rei-studio .readingDesk {
+  flex: 1;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 45fr) minmax(0, 55fr);
+  border: 1.5px solid var(--rInk);
+  box-shadow: 0 3px #f3eedc, 0 4px var(--rInk), 0 6px #f3eedc, 0 7px #839095;
+  background: #fff9e8;
+}
+#rei-studio .printPlate {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 2.25cqw 2.35cqw;
+  background-color: #162e48;
+  color: #ffe7bd;
+  background-image: radial-gradient(#84c0cf35 0.84px, transparent 0.9px);
+  background-size: 7px 7px;
+  overflow: hidden;
+  isolation: isolate;
+}
+#rei-studio .printPlate:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  box-shadow: inset -13px 0 12px -12px #040c15b0;
+  pointer-events: none;
+}
+#rei-studio .research[data-leaf='1'] .printPlate {
+  background-color: #54232a;
+  background-image: radial-gradient(#ffbf8a35 0.84px, transparent 0.9px);
+}
+#rei-studio .printPlate svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+#rei-studio .printPlate svg .inkThread {
+  animation: rei-evidence 5s linear infinite;
+}
+#rei-studio .quiet .inkThread {
+  animation-play-state: paused !important;
+}
+@keyframes rei-evidence {
+  to {
+    stroke-dashoffset: -180;
+  }
+}
+#rei-studio .printPlate figcaption,
+#rei-studio .plateLine,
+#rei-studio .citationLine {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5em;
+  font: 700 clamp(12px, 1.31cqw, 14px) / 1.34 var(--mono);
+  letter-spacing: 0.055em;
+}
+#rei-studio .plateLine {
+  padding-bottom: 0.8em;
+  border-bottom: 1px solid #fff1bc70;
+}
+#rei-studio .plateLine:after {
+  content: '';
+  width: 0.82em;
+  height: 0.82em;
+  background: currentColor;
+  clip-path: polygon(
+    40% 0,
+    60% 0,
+    60% 40%,
+    100% 40%,
+    100% 60%,
+    60% 60%,
+    60% 100%,
+    40% 100%,
+    40% 60%,
+    0 60%,
+    0 40%,
+    40% 40%
+  );
+}
+#rei-studio .printPlate figcaption {
+  border-top: 1px solid #fff1bc70;
+  padding-top: 0.84em;
+  letter-spacing: 0.04em;
+}
+#rei-studio .printPlate figcaption:after {
+  content: '';
+  height: 0.83em;
+  width: 3em;
+  background: repeating-linear-gradient(
+    -55deg,
+    #ffe7bd 0 2px,
+    transparent 2px 4px
+  );
+}
+#rei-studio .researchNotes {
+  padding: 2.4cqw 3.1cqw 2.35cqw 3.3cqw;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-shadow: inset 17px 0 16px -18px #4537249c;
+}
+#rei-studio .researchNotes article {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+#rei-studio .citationLine {
+  color: var(--rRust);
+  flex-wrap: wrap;
+  padding-bottom: 0.8em;
+  border-bottom: 1px solid #19293566;
+  letter-spacing: 0;
+}
+#rei-studio .researchNotes h2 {
+  font: 900 clamp(56px, 7.75cqw, 92px) / 1.06 Arial, sans-serif;
+  letter-spacing: -0.063em;
+  margin: 0.2em 0 0.12em;
+}
+#rei-studio .researchNotes cite {
+  font: 600 clamp(16px, 2cqw, 21px) / 1.25 Georgia, 'Times New Roman', serif;
+  text-wrap: pretty;
+}
+#rei-studio .researchNotes h3 {
+  font: 800 clamp(18px, 2.21cqw, 24px) / 1.38 var(--ui);
+  letter-spacing: -0.027em;
+  margin: 1.03em 0 0.4em;
+  text-wrap: balance;
+}
+#rei-studio .researchNotes p {
+  font: 500 clamp(14px, 1.66cqw, 17px) / 1.72 var(--ui);
+  color: #32404a;
+  margin-bottom: 0.95em;
+  text-wrap: pretty;
+}
+#rei-studio .researchRole {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.22em 0.85em;
+  padding: 0.12em 0 0.12em 0.78em;
+  border-left: 3px solid #d95332;
+  margin: auto 0 1.05em;
+  font: 600 clamp(14px, 1.54cqw, 16px) / 1.47 var(--ui);
+  color: var(--rInk);
+}
+#rei-studio .researchRole strong {
+  font-weight: 800;
+  color: var(--rRust);
+  white-space: nowrap;
+}
+#rei-studio .researchRole span {
+  min-width: 0;
+  flex: 1 1 12em;
+  text-wrap: pretty;
+}
+#rei-studio .researchNotes a {
+  display: flex;
+  gap: 1em;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  text-decoration: none;
+  color: var(--rInk);
+  min-height: 48px;
+  margin-top: 0;
+  padding: 0.65em 0 0.1em;
+  border-top: 2px solid var(--rInk);
+  font: 700 clamp(15px, 1.77cqw, 18px) / 1.3 var(--ui);
+}
+#rei-studio .researchNotes a span {
+  display: flex;
+  gap: 0.5em;
+  align-items: center;
+}
+#rei-studio .researchNotes a i {
+  font: 700 1.3em/1 var(--ui);
+  color: var(--rRust);
+}
+#rei-studio .researchNotes a:hover span,
+#rei-studio .researchNotes a:focus-visible span {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+#rei-studio .researchNotes a b {
+  font: 500 clamp(12px, 1.41cqw, 15px) / 1.3 var(--mono);
+  color: #84412a;
+}
+#rei-studio .researchNotes a code {
+  display: none;
+  overflow-wrap: anywhere;
+  flex-basis: 100%;
+  font: 500 13px/1.45 var(--mono);
+  user-select: all;
+}
+#rei-studio .researchNotes a:focus code {
+  display: block;
+}
+#rei-studio .printPlate figcaption {
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+#rei-studio .citationLine time {
+  display: flex;
+  align-items: baseline;
+  gap: 0.65em;
+  font-weight: 600;
+}
+#rei-studio .citationLine time small {
+  font: inherit;
+  color: #63574b;
+}
+@container (max-width:720px) {
+  #rei-studio .research {
+    padding: 3.8cqw 4.1cqw 5cqw;
+  }
+  #rei-studio .researchHead {
+    padding-bottom: 3.2cqw;
+  }
+  #rei-studio .researchTabs button {
+    padding: 0.9em 0.86em;
+    gap: 0.55em;
+  }
+  #rei-studio .readingDesk {
+    grid-template-columns: 1fr;
+  }
+  #rei-studio .printPlate {
+    padding: 3.8cqw 4.4cqw;
+    display: grid;
+    grid-template-columns: minmax(0, 32fr) minmax(0, 68fr);
+    grid-template-rows: auto 1fr;
+  }
+  #rei-studio .printPlate svg {
+    height: clamp(172px, 43cqw, 270px);
+    grid-area: 1/2/3/3;
+  }
+  #rei-studio .printPlate figcaption {
+    grid-area: 2/1;
+    align-self: end;
+    font-size: clamp(15px, 3.7cqw, 22px);
+    letter-spacing: -0.012em;
+    text-wrap: balance;
+  }
+  #rei-studio .printPlate figcaption:after,
+  #rei-studio .plateLine:after {
+    display: none;
+  }
+  #rei-studio .researchNotes {
+    padding: 4.1cqw 4.7cqw;
+    box-shadow: inset 0 16px 12px -16px #45372473;
+  }
+  #rei-studio .researchNotes h2 {
+    font-size: clamp(48px, 11.8cqw, 68px);
+  }
+  #rei-studio .researchNotes cite {
+    font-size: clamp(17px, 3.77cqw, 23px);
+  }
+  #rei-studio .researchNotes p {
+    font-size: clamp(15px, 3.35cqw, 17px);
+    line-height: 1.65;
+  }
+  #rei-studio .researchNotes h3 {
+    font-size: clamp(19px, 4.55cqw, 24px);
+  }
+}
+@container (max-width:490px) {
+  #rei-studio .research {
+    padding-bottom: 6cqw;
+  }
+  #rei-studio .researchHead:before,
+  #rei-studio .researchTabs small {
+    display: none;
+  }
+  #rei-studio .printPlate {
+    padding: 3cqw;
+    grid-template-columns: 36% 64%;
+  }
+  #rei-studio .printPlate figcaption {
+    font-size: clamp(14px, 3.8cqw, 17px);
+    max-width: 94%;
+  }
+  #rei-studio .researchHead h1 {
+    font-size: clamp(21px, 6.7cqw, 26px);
+  }
+  #rei-studio .researchHead {
+    gap: 6px;
+  }
+  #rei-studio .researchTabs button {
+    padding: 0.85em 0.69em;
+  }
+  #rei-studio .researchNotes .citationLine {
+    gap: 0.6em 0.4em;
+  }
+  #rei-studio .plateLine {
+    font-size: 11px;
+    letter-spacing: -0.03em;
+  }
+  #rei-studio .researchNotes a {
+    gap: 0.48em;
+  }
+  #rei-studio .researchNotes {
+    padding: 4.55cqw;
+  }
+}
+
+#rei-studio .research .readingDesk {
+  flex: 1;
+}
+#rei-studio .research .researchTabs button {
+  min-height: 44px;
+}
+#rei-studio .research .researchNotes article {
+  animation: paper-in 0.35s ease-out;
+}
+#rei-studio .research .printPlate svg {
+  animation: paper-in 0.37s ease-out;
+}
+@keyframes paper-in {
+  from {
+    opacity: 0.35;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@container (max-width:450px) {
+  #rei-studio .research .researchHead h1 {
+    white-space: nowrap;
+  }
+  #rei-studio .researchNotes .citationLine {
+    flex-wrap: wrap;
+  }
+  #rei-studio .research .researchTabs button {
+    font-size: 13px;
+    padding-inline: 0.75em;
+  }
+  #rei-studio .research .researchNotes a {
+    flex-wrap: wrap;
+  }
+}

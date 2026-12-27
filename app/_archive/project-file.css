@@ -1,0 +1,523 @@
+#rei-studio .studio:has(.project-file) {
+  overflow: clip;
+}
+#rei-studio .project-file {
+  padding: 3.05cqw 3.45cqw 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+#rei-studio .file-head,
+.file-head > div,
+.file-head a {
+  display: flex;
+  align-items: center;
+}
+#rei-studio .file-head {
+  justify-content: space-between;
+  gap: 1em;
+  padding-bottom: 2.1cqw;
+}
+#rei-studio .file-head > div {
+  gap: 1.7cqw;
+  font-size: clamp(14px, 1.55cqw, 18px);
+  font-weight: 700;
+}
+#rei-studio .file-head a {
+  min-height: 44px;
+  gap: 1.1cqw;
+  font-weight: 800;
+}
+#rei-studio .file-head > div a {
+  font-size: clamp(22px, 3cqw, 34px);
+  letter-spacing: -0.05em;
+}
+#rei-studio .file-head .folioFlag {
+  width: 1em;
+  height: 1em;
+}
+#rei-studio .file-head > div span:first-of-type {
+  border-left: 1px solid var(--rule);
+  padding-left: 1.7cqw;
+  color: var(--rust);
+  font: 700 1em var(--mono);
+  letter-spacing: 0.05em;
+}
+#rei-studio .show-project {
+  border: 1.5px solid var(--carbon);
+  padding: 0.44em 1.4em;
+  font-size: clamp(14px, 1.57cqw, 17px);
+}
+#rei-studio .show-project span {
+  color: var(--rust);
+}
+#rei-studio .show-project:hover {
+  background: var(--carbon);
+  color: var(--paper);
+}
+#rei-studio .show-project:hover span {
+  color: #ff926a;
+}
+#rei-studio .file-reading {
+  display: grid;
+  grid-template-columns: minmax(0, 28%) minmax(0, 1fr);
+  align-items: start;
+  gap: 4.4cqw;
+  padding-block: 2.6cqw 3.8cqw;
+}
+#rei-studio .file-catalog {
+  font-size: clamp(14px, 1.38cqw, 16px);
+  line-height: 1.5;
+}
+@media (min-height: 720px) {
+  #rei-studio .file-catalog {
+    position: sticky;
+    top: 1.2em;
+  }
+}
+#rei-studio .file-catalog .archive-image {
+  width: 100%;
+  aspect-ratio: 4/5;
+}
+#rei-studio
+  .file-catalog
+  :is(.image-1984-dust-jacket-design, .image-humankind) {
+  aspect-ratio: 1.65;
+}
+#rei-studio .file-catalog dl {
+  margin: 1.55em 0 0;
+  border-top: 2px solid var(--carbon);
+}
+#rei-studio .file-catalog dl > div {
+  display: grid;
+  grid-template-columns: 23% minmax(0, 1fr);
+  gap: 0.8em;
+  align-items: baseline;
+  padding: 0.72em 0;
+  border-bottom: 1px solid var(--rule);
+}
+#rei-studio .file-catalog dt {
+  font-weight: bold;
+  color: var(--rust);
+}
+#rei-studio .file-resource {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1em;
+  background: var(--carbon);
+  color: var(--milk);
+  padding: 0.84em 1.1em;
+  min-height: 46px;
+  margin-top: 1.4em;
+  font-weight: 700;
+}
+#rei-studio .file-resource span {
+  color: #ff926a;
+}
+#rei-studio .file-resource:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.23em;
+}
+#rei-studio .file-intro h1 {
+  font: 850 clamp(28px, 3.72cqw, 49px) / 1.24 var(--ui);
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+#rei-studio .file-intro p {
+  margin-top: 1.1em;
+  font: 500 clamp(16px, 1.68cqw, 21px) / 1.65 var(--ui);
+  color: #373c40;
+  text-wrap: pretty;
+}
+#rei-studio .file-contents {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 2.2cqw 0;
+  border-top: 1px solid var(--carbon);
+  border-bottom: 1px solid var(--rule);
+  background: #e8e5d3;
+  padding: 0.5em;
+}
+#rei-studio .file-contents a {
+  display: flex;
+  align-items: baseline;
+  gap: 0.8em;
+  padding: 0.74em 0.7em;
+  font: 700 clamp(14px, 1.35cqw, 16px) / 1.4 var(--ui);
+  min-height: 44px;
+}
+#rei-studio .file-contents b,
+#rei-studio .file-section b {
+  font: 700 0.95em var(--mono);
+  color: var(--rust);
+}
+#rei-studio .file-contents a:hover,
+#rei-studio .page-directory a:hover {
+  color: var(--rust);
+  text-decoration: underline;
+  text-underline-offset: 0.23em;
+}
+#rei-studio .file-section {
+  margin-top: 2.6cqw;
+}
+#rei-studio .file-section + .file-section {
+  border-top: 1px solid var(--rule);
+  padding-top: 3cqw;
+}
+#rei-studio .file-section h2 {
+  font: 800 clamp(21px, 2.18cqw, 29px) / 1.3 var(--ui);
+  letter-spacing: -0.035em;
+  display: flex;
+  gap: 0.72em;
+  align-items: baseline;
+  scroll-margin-top: 1.3em;
+}
+#rei-studio .file-section h2 b {
+  flex: none;
+  white-space: nowrap;
+  font-size: 0.68em;
+  border-right: 1px solid var(--rule);
+  padding-right: 0.9em;
+}
+#rei-studio .file-section h2:target {
+  background: linear-gradient(90deg, #ffcfad80, transparent);
+}
+#rei-studio .file-section p {
+  font: 500 clamp(16px, 1.54cqw, 18px) / 1.85 var(--ui);
+  color: #222935;
+  margin: 1.05em 0;
+  text-wrap: pretty;
+}
+#rei-studio .file-table {
+  width: 100%;
+  table-layout: fixed;
+  text-align: left;
+  margin-top: 1.7em;
+  font-size: clamp(14px, 1.3cqw, 16px);
+  line-height: 1.55;
+  border-collapse: collapse;
+}
+#rei-studio .file-table :is(th, td) {
+  vertical-align: top;
+  padding: 0.8em 0.94em;
+  border-bottom: 1px solid var(--rule);
+}
+#rei-studio .file-table thead th {
+  background: #1b273a;
+  color: var(--milk);
+  font-weight: 700;
+}
+#rei-studio .file-table th:first-child {
+  width: 26%;
+}
+#rei-studio .file-table tbody th {
+  color: var(--rust);
+  font-weight: 700;
+}
+#rei-studio .file-table tbody tr:nth-child(even) {
+  background: #e9e5d2;
+}
+#rei-studio .file-section pre {
+  background: #152539;
+  color: var(--cold);
+  font: 500 clamp(14px, 1.4cqw, 17px) / 1.75 var(--mono);
+  border-left: 5px solid var(--verm);
+  padding: 1.1em 1.4em;
+  white-space: pre-wrap;
+}
+#rei-studio .page-directory {
+  border-top: 2px solid var(--carbon);
+  margin-top: 1.25em;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 2.6cqw;
+}
+#rei-studio .page-directory a {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  gap: 0.95em;
+  border-bottom: 1px solid var(--rule);
+  font-size: clamp(14px, 1.35cqw, 16px);
+  padding-block: 0.52em;
+}
+#rei-studio .page-directory b {
+  white-space: nowrap;
+}
+#rei-studio .page-directory span {
+  margin-left: auto;
+  color: var(--rust);
+}
+#rei-studio .file-neighbors {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-top: 1px solid var(--carbon);
+}
+#rei-studio .file-neighbors a {
+  display: grid;
+  gap: 0.45em;
+  padding: 1.4em 0.1em;
+  align-content: start;
+  font-weight: 700;
+}
+#rei-studio .file-neighbors a:last-child {
+  text-align: right;
+}
+#rei-studio .file-neighbors a span {
+  color: var(--rust);
+  font-size: 0.88em;
+}
+#rei-studio .file-neighbors a:hover strong {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+@container (max-width: 950px) {
+  #rei-studio .file-contents,
+  #rei-studio .page-directory {
+    grid-template-columns: 1fr;
+  }
+  #rei-studio .file-reading {
+    gap: 3cqw;
+  }
+  #rei-studio .file-catalog dl > div {
+    grid-template-columns: 1fr;
+    gap: 0.25em;
+  }
+  #rei-studio .file-catalog .archive-image {
+    aspect-ratio: 4/5;
+  }
+  #rei-studio
+    .file-catalog
+    :is(.image-humankind, .image-1984-dust-jacket-design) {
+    aspect-ratio: 1.6;
+  }
+  #rei-studio .file-contents a {
+    padding: 0.5em 0.7em;
+    align-items: center;
+  }
+  #rei-studio .file-table :is(th, td) {
+    padding: 0.72em 0.62em;
+  }
+}
+@container (max-width: 720px) {
+  #rei-studio .project-file {
+    padding: 4.3cqw 4.3cqw 0;
+  }
+  #rei-studio .file-head {
+    padding-bottom: 3.1cqw;
+  }
+  #rei-studio .file-reading {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 4.3cqw 0 5.5cqw;
+  }
+  #rei-studio .file-text {
+    display: contents;
+  }
+  #rei-studio .file-intro {
+    order: -1;
+    margin-bottom: 1.4em;
+  }
+  #rei-studio .file-intro p {
+    margin-top: 0.68em;
+    font-size: 15px;
+  }
+  #rei-studio .file-catalog {
+    position: static;
+    display: grid;
+    grid-template-columns: 35% minmax(0, 1fr);
+    gap: 1em 4cqw;
+    align-items: start;
+  }
+  #rei-studio .file-catalog dl {
+    margin: 0;
+  }
+  #rei-studio .file-catalog dl > div {
+    padding: 0.45em 0;
+    grid-template-columns: 25% minmax(0, 1fr);
+    gap: 2cqw;
+    font-size: 13px;
+  }
+  #rei-studio .file-catalog .archive-image {
+    align-self: center;
+  }
+  #rei-studio .file-catalog .file-resource {
+    grid-column: 1/-1;
+    margin: 0;
+  }
+  #rei-studio
+    .file-catalog:has(:is(.image-humankind, .image-1984-dust-jacket-design)) {
+    grid-template-columns: 1fr;
+  }
+  #rei-studio .file-catalog .image-1984-dust-jacket-design {
+    aspect-ratio: 2.15;
+  }
+  #rei-studio .file-catalog .image-humankind {
+    aspect-ratio: 1.79;
+  }
+  #rei-studio .file-contents {
+    grid-template-columns: 1fr 1fr;
+    margin: 1.48em 0 0.35em;
+  }
+  #rei-studio .file-contents a {
+    align-items: baseline;
+    padding: 0.72em 0.4em;
+    gap: 0.45em;
+  }
+  #rei-studio .file-section {
+    margin-top: 1.55em;
+  }
+  #rei-studio .file-section + .file-section {
+    margin-top: 1.5em;
+    padding-top: 1.85em;
+  }
+  #rei-studio .file-neighbors {
+    gap: 1.1em;
+  }
+  #rei-studio .file-table {
+    font-size: 14px;
+  }
+}
+@container (max-width: 500px) {
+  #rei-studio .file-head > div span:last-child {
+    display: none;
+  }
+  #rei-studio .show-project {
+    padding: 0.55em 0.83em;
+  }
+  #rei-studio .file-head > div {
+    gap: 0.78em;
+  }
+  #rei-studio .file-head > div span:first-of-type {
+    padding-left: 0.78em;
+  }
+  #rei-studio .file-catalog {
+    grid-template-columns: 32% minmax(0, 1fr);
+  }
+  #rei-studio .file-catalog .archive-image {
+    align-self: start;
+  }
+  #rei-studio .file-contents {
+    grid-template-columns: 1fr;
+    padding: 0.17em 0.52em;
+  }
+  #rei-studio .file-contents a {
+    gap: 0.8em;
+  }
+  #rei-studio .file-table :is(th, td) {
+    padding: 0.7em 0.43em;
+  }
+  #rei-studio .file-table th:first-child {
+    width: 28%;
+  }
+  #rei-studio .file-table {
+    font-size: 13px;
+  }
+  #rei-studio .file-section pre {
+    font-size: 13px;
+    padding: 1.05em;
+  }
+  #rei-studio .file-section h2 {
+    font-size: 20px;
+    gap: 0.56em;
+  }
+  #rei-studio .file-neighbors a {
+    font-size: 14px;
+  }
+}
+
+#rei-studio .foldout {
+  min-inline-size: 0;
+  margin: 1.5em 0 0;
+  padding: 0;
+  border: 0;
+}
+#rei-studio .foldout legend {
+  margin-bottom: 0.7em;
+  padding: 0;
+  font-weight: 700;
+  font-size: clamp(14px, 1.5cqw, 16px);
+}
+#rei-studio .foldout-grid {
+  display: grid;
+  position: relative;
+  align-items: stretch;
+  border: 1px solid var(--carbon);
+  background: #fff;
+}
+#rei-studio .foldout-grid img,
+#rei-studio .foldout-grid .fold-area {
+  grid-column: 1/-1;
+  grid-row: 1;
+}
+#rei-studio .foldout-grid img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 960/413;
+}
+#rei-studio .foldout-grid label {
+  display: contents;
+}
+#rei-studio .foldout-grid .fold-area {
+  position: relative;
+  cursor: pointer;
+  background: rgba(16, 23, 37, 0.36);
+}
+#rei-studio .foldout-grid .fold-name {
+  grid-row: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  justify-content: center;
+  gap: 0.18em 0.5em;
+  padding: 0.55em 0.15em;
+  font: 700 clamp(13px, 1.32cqw, 16px) / 1.3 var(--ui);
+  border-block: 1px solid var(--carbon);
+  background: var(--soft);
+  min-height: 48px;
+  cursor: pointer;
+  text-align: center;
+}
+#rei-studio .foldout-grid b {
+  color: var(--rust);
+}
+#rei-studio .foldout-grid label + label .fold-name {
+  border-left: 1px solid var(--rule);
+}
+#rei-studio .foldout-grid .fold-detail {
+  visibility: hidden;
+  grid-row: 3;
+  grid-column: 1/-1;
+  padding: 0.93em 1em;
+  font: 500 clamp(15px, 1.48cqw, 17px) / 1.6 var(--ui);
+}
+#rei-studio .foldout-grid input:checked ~ .fold-detail {
+  visibility: visible;
+  background: #fffdf1;
+}
+#rei-studio .foldout-grid input:checked ~ .fold-name {
+  background: var(--carbon);
+  color: #fffdf1;
+}
+#rei-studio .foldout-grid input:checked ~ .fold-name b {
+  color: #ffac84;
+}
+#rei-studio .foldout-grid label:hover .fold-area {
+  background: transparent;
+}
+#rei-studio .foldout-grid input:checked ~ .fold-area {
+  background: transparent;
+  box-shadow: inset 0 0 0 3px var(--verm);
+}
+#rei-studio .foldout-grid input:focus-visible ~ .fold-name {
+  outline: 2px solid #ffc791;
+  outline-offset: -5px;
+}
+@container (max-width: 650px) {
+  #rei-studio .foldout-grid .fold-name b {
+    flex-basis: 100%;
+  }
+}

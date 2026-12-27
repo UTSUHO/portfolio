@@ -1,587 +1,576 @@
-import { Project } from './types'
-export type { Project, ProjectTag } from './types'
-
+import type { Copy } from '@/lib/locale'
+import type { Callouts } from './plates'
+import { professional } from './works'
+import type { RelatedRef } from './related'
 export { PROJECT_TAG_MAP } from './types'
 
-export const projects: Project[] = [
-  {
-    id: '06',
-    title: 'Isbahn 开发者平台',
-    subtitle:
-      'Internal developer platform built in spare time to improve project delivery efficiency.',
-    category: 'Dev Tool / Internal Platform',
-    year: '2022',
-    meta: {
-      type: 'Developer Tool',
-      role: '前端 RD',
-      status: 'Delivered',
-      date: '2022',
-      duration: '3 Months',
-      tech: 'Vue / Ant Design Vue / Vuetify'
-    },
-    visualType: 'wireframe',
-    tags: [0, 4],
-    overview:
-      '与后端同事搭档，利用工作闲暇时间开发工具平台，独立负责前端架构设计、开发与用户体验设计，支持动态配置数据源并集成后端代码生成器与 Swagger 文档库。',
-    problem: '多项目环境下配置、路由与文档分散，开发效率受限于后端参与度。',
-    solution:
-      '构建可动态配置数据源的前端平台，解耦动态路由表对后端的依赖，集成代码生成器与 Swagger 文档，提升开发效率。',
-    architecture: {
-      title: 'Platform Layers',
-      blocks: [
-        { label: 'Frontend', value: 'Vue + Ant Design Vue + Vuetify' },
-        {
-          label: 'Config',
-          value: 'Dynamic data source and route configuration'
-        },
-        { label: 'Integration', value: 'Code generator + Swagger docs' },
-        { label: 'Delivery', value: 'Internal deployment and iteration' }
-      ],
-      flow: undefined
-    },
-    techStack: [
-      { header: '', content: 'Vue 2' },
-      { header: '', content: 'Ant Design Vue' },
-      { header: '', content: 'Vuetify' },
-      { header: '', content: 'Swagger' }
-    ],
-    challenges: [
-      '平衡业余时间投入与平台可用性。',
-      '动态路由与权限配置需要兼顾灵活性与安全性。',
-      '多 UI 库混用需要统一视觉与交互规范。'
-    ],
-    outcome: '平台在南研院内部使用，提升了多项目环境下的配置与开发效率。',
-    related: [{ type: 'project', key: '08' }]
-  },
-  {
-    id: '08',
-    title: '小易云桌面（云桌面客户端）',
-    subtitle:
-      'Cloud desktop client based on GTK3 for virtualization scenarios.',
-    category: 'Desktop Client / Virtualization',
-    year: '2023',
-    meta: {
-      type: 'Desktop Client',
-      role: '客户端开发 / 工程实现',
-      status: 'Delivered',
-      date: '2023',
-      duration: '6 Months',
-      tech: 'GTK3 / Cross-compilation / CSS'
-    },
-    visualType: 'voxel',
-    tags: [0, 5],
-    overview:
-      '参与小易云桌面客户端的工程实现，基于 GTK3 进行桌面客户端界面开发，完成核心交互界面与基础窗口管理功能，并在 OSX/Linux 环境下交叉编译 Windows 产物。',
-    problem:
-      '云桌面客户端需要跨平台运行，且在不同 Linux 发行版中存在兼容性问题，GTK3 界面开发经验稀缺。',
-    solution:
-      '基于 GTK3 实现核心 UI 组件与状态展示逻辑，建立交叉编译流程，处理不同发行版环境差异，配合整体系统方案评估功能边界。',
-    architecture: {
-      title: 'Client Architecture',
-      blocks: [
-        { label: 'UI', value: 'GTK3 widgets + custom CSS' },
-        {
-          label: 'Build',
-          value: 'Cross-compilation for Windows from OSX/Linux'
-        },
-        { label: 'State', value: 'Session and connection status management' },
-        { label: 'Integration', value: 'Virtual desktop protocol adapter' }
-      ],
-      flow: undefined
-    },
-    techStack: [
-      { header: '', content: 'GTK3' },
-      { header: '', content: 'C' },
-      { header: '', content: 'CSS' },
-      { header: '', content: 'Cross-compilation toolchain' }
-    ],
-    challenges: [
-      'GTK3 在不同平台与发行版中的渲染差异。',
-      '交叉编译 Windows 产物时的依赖与链接问题。',
-      '桌面客户端交互逻辑与 Web 前端思维差异较大。'
-    ],
-    outcome: '完成客户端核心界面与交叉编译流程，支撑产品形态验证与交付。',
-    related: [
-      { type: 'project', key: '10' },
-      { type: 'project', key: '06' }
-    ]
-  },
-  {
-    id: '09',
-    title: '某国家级应急信息报送系统',
-    subtitle:
-      'National emergency information reporting system stabilization and ongoing development.',
-    category: 'Government / Emergency / Frontend',
-    year: '2024',
-    meta: {
-      type: 'Web System',
-      role: '项目稳定化工程师',
-      status: 'Maintained',
-      date: '2023 — 2024',
-      duration: '12 Months',
-      tech: 'Vue.js / SVG / Flask'
-    },
-    visualType: 'wireframe',
-    tags: [0, 5],
-    overview:
-      '在原项目开发人员在岗期间以关键技术支援身份介入，负责展示与渲染等核心模块实现；在主要开发人员离职后整体接手项目，系统性修复历史缺陷与稳定性问题。',
-    problem:
-      '遗留系统代码质量参差、缺陷集中爆发，且团队交接窗口短，需要快速恢复系统稳定性。',
-    solution:
-      '先补位关键模块保障连续性，再逐步重构展示与渲染层，建立问题定位与规范开发流程，指导研究生完成调试与迭代。',
-    architecture: {
-      title: 'System Layers',
-      blocks: [
-        { label: 'Frontend', value: 'Vue.js + SVG-based visualization' },
-        { label: 'Backend', value: 'Flask API services' },
-        { label: 'Rendering', value: 'Canvas + SVG hybrid charts' },
-        {
-          label: 'Stabilization',
-          value: 'Incremental refactor + regression testing'
-        }
-      ],
-      flow: undefined
-    },
-    techStack: [
-      { header: '', content: 'Vue.js' },
-      { header: '', content: 'SVG' },
-      { header: '', content: 'Flask' },
-      { header: '', content: 'Canvas' }
-    ],
-    challenges: [
-      '在人员交接期快速理解遗留代码并修复关键路径缺陷。',
-      '可视化渲染层性能与兼容性需要兼顾。',
-      '培养研究生形成规范的工程开发与排错流程。'
-    ],
-    outcome: '系统稳定性显著提升，代码可维护性改善，后续迭代节奏恢复正常。',
-    related: [
-      { type: 'project', key: '13' },
-      { type: 'project', key: '10' }
-    ]
-  },
-  {
-    id: '10',
-    title: 'AI 训推平台（某国家级研究院所 / 上海临港实验室）',
-    subtitle:
-      'AI training and inference platform based on the open-source “Tianshu” framework.',
-    category: 'AI Infra / Platform / Frontend',
-    year: '2024',
-    meta: {
-      type: 'AI Platform',
-      role: '前端开发负责人',
-      status: 'Delivered',
-      date: '2024-NOW',
-      duration: '18 Months',
-      tech: 'JavaScript / Vue.js / Node.js / Vite'
-    },
-    visualType: 'network',
-    tags: [0, 2, 5],
-    overview:
-      '以前端负责人身份主导基于开源“天枢”框架的 AI Infra / 训推平台建设，重构数据集标注模块，使用 Vite 重构 Webpack 构建体系，并完成向上海临港实验室业务系统的集成。',
-    problem:
-      '开源框架构建体系陈旧、图标体系不可扩展，且需要在甲方现有系统中完成集成，工期压缩。',
-    solution:
-      '使用 Vite 重构构建体系，设计自用 icon font 方案，抽象化数据集标注模块，独立完成前端适配与统一认证对接，将平台能力裁剪集成至甲方系统。',
-    architecture: {
-      title: 'Platform Architecture',
-      blocks: [
-        { label: 'Framework', value: 'Open-source “Tianshu” base' },
-        { label: 'Build', value: 'Vite replacing Webpack + Babel-JSX' },
-        { label: 'Annotation', value: 'Dataset-type driven abstraction' },
-        { label: 'Integration', value: 'Custom auth + runtime embedding' }
-      ],
-      flow: undefined
-    },
-    techStack: [
-      { header: '', content: 'JavaScript' },
-      { header: '', content: 'Vue.js' },
-      { header: '', content: 'Node.js' },
-      { header: '', content: 'Vite' },
-      { header: '', content: 'Webpack' }
-    ],
-    challenges: [
-      'Webpack → Vite 迁移涉及大量配置与依赖兼容性问题。',
-      '开源框架图标体系不可扩展，需要重新设计 icon font 打包方案。',
-      '甲方系统集成需要独立对接认证与联调，沟通成本高。'
-    ],
-    outcome:
-      '开发服务器启动时间从 3 分钟降至 20 秒，平台按期交付并集成至甲方业务系统。',
-    related: [
-      { type: 'project', key: '09' },
-      { type: 'project', key: '08' }
-    ]
-  },
-  {
-    id: '11',
-    title: 'CAD 模型面片标注工具',
-    subtitle: '工热所 CAD 特征识别项目的前端展示与面片标注子项目',
-    category: 'AI / CAD / Frontend',
-    year: '2025',
-    meta: {
-      type: 'Frontend Sub-project',
-      role: 'Frontend Engineer',
-      status: 'Completed',
-      date: '2025',
-      duration: '2 Months',
-      tech: 'Vue 3 / TresJS / Three.js / TypeScript / Pinia / Tailwind CSS'
-    },
-    visualType: 'shader',
-    tags: [0, 2, 4, 5],
-    overview:
-      '作为「工热所 CAD 特征识别项目」的前端展示子项目，独立开发了这款 CAD 模型在线标注工具。用户可在浏览器中加载由 STEP/STP 经后端转换得到的 GLB 模型，点选或拖拽面片/网格，将其归入可命名的特征组，最终导出结构化标注数据，为父项目的算法验证与数据集构建提供可视化交互能力。',
-    problem:
-      'CAD 特征识别项目需要反复验证几何语义抽取与目标识别效果，但算法侧缺少一个轻量、可交互的可视化前端；面片级标注依赖桌面软件或离线脚本，流程重、难以与 Web 化的数据采编流程集成。',
-    solution:
-      '为父项目构建基于 Vue 3 + TresJS + Three.js 的单页应用，作为其前端展示与数据采集入口。通过 GLTFLoader 加载标准化 GLB 网格，结合自定义 ShaderMaterial 实现风格化渲染与边缘高亮；使用 Pinia 分层管理模型资源、选择状态、标注分组、交互模式与渲染管线，支持轨道相机、面片拾取、分组命名、撤销重做与 JSON/JSONP 导出。',
-    architecture: {
-      title: 'Tool Architecture',
-      blocks: [
-        { label: 'Input', value: 'STEP/STP 文件上传 → 后端解析为 GLB' },
-        { label: 'Viewer', value: 'TresJS + Three.js 轨道相机与着色器渲染' },
-        { label: 'Annotator', value: '面片/网格拾取、分组、命名与撤销' },
-        { label: 'Exporter', value: 'JSON/JSONP 结构化标注数据输出' }
-      ],
-      flow: 'flowchart TD\n  STEP["STEP/STP File"] --> Backend["Backend Parser"]\n  Backend --> GLB["GLB Model"]\n  GLB --> Loader["GLTFLoader"]\n  Loader --> Viewer["TresJS Viewer"]\n  Viewer --> Pick["Face / Mesh Picking"]\n  Pick --> Group["Feature Grouping"]\n  Group --> Export["JSON / JSONP Export"]\n'
-    },
-    techStack: [
-      { header: 'Frontend Framework', content: 'Vue 3 + Vite + TypeScript' },
-      {
-        header: '3D Rendering',
-        content: 'TresJS + Three.js + custom ShaderMaterial'
-      },
-      { header: 'State Management', content: 'Pinia 模块化状态管理' },
-      { header: 'UI Styling', content: 'Tailwind CSS + shadcn-vue' },
-      { header: 'File Pipeline', content: 'STEP/STP → GLB backend conversion' },
-      { header: 'Export', content: 'JSON / JSONP annotation serializer' }
-    ],
-    challenges: [
-      'CAD 模型面数高，需要兼顾拾取精度与渲染性能。',
-      '交互模式（点选、拖拽、确认标注、直接标注）需要清晰的状态机与事件分发。',
-      '标注分组的颜色、可见性、撤销重做状态需要与 Three.js 渲染管线保持同步。',
-      '导出格式需同时满足人工校对与下游模型训练的数据要求。'
-    ],
-    outcome:
-      '完成可独立运行的前端原型，支撑父项目的模型可视化、面片标注与数据集导出需求，验证了浏览器端 CAD 标注的可行性。',
-    related: [
-      { type: 'project', key: '12' },
-      { type: 'library', key: 'api-disruptor' },
-      { type: 'note', key: 'building-with-webgl' }
-    ]
-  },
-  {
-    id: '12',
-    title: '工热所 CAD 特征识别项目',
-    subtitle:
-      'CAD-related target recognition AI model project, leading technical roadmap and methodology review.',
-    category: 'AI / CAD / Research',
-    year: '2025',
-    meta: {
-      type: 'Research Engineering',
-      role: '项目技术负责人',
-      status: 'Ongoing',
-      date: '2025',
-      duration: 'Ongoing',
-      tech: 'CAD / Three.js / OCCT / Paper Reproduction'
-    },
-    visualType: 'network',
-    tags: [0, 2, 5],
-    overview:
-      '作为技术负责人主导 CAD 相关目标识别 AI 模型项目，主导技术路线制定、核心论文解读与方法论梳理，围绕 STEP 文件解析与 CAD 目标识别能力开展关键技术调研与可行性论证，并统筹研究生推进技术方案落地。同时独立开发了浏览器端 CAD 面片标注工具（project:11）作为项目的前端展示与数据采集入口。',
-    problem:
-      'CAD 目标识别涉及复杂的几何语义抽取与跨格式数据解析，需要结合深度学习与传统 CAD 几何引擎能力；甲方需求与技术边界不够清晰，缺少可交互的可视化前端来验证标注流程与算法效果。',
-    solution:
-      '制定分阶段技术路线，围绕 STEP 解析与 OCCT 几何引擎开展关键技术调研，指导研究生完成实验方案设计与实现；同步构建基于 Vue 3 + TresJS + Three.js 的浏览器端标注工具，用于模型可视化、面片分组与数据集导出，协同项目经理评估交付口径。',
-    architecture: {
-      title: 'Project Layers',
-      blocks: [
-        { label: 'Input', value: 'STEP / CAD geometry files' },
-        { label: 'Parsing', value: 'OCCT-based geometry extraction' },
-        {
-          label: 'Recognition',
-          value: 'Deep-learning target detection over geometric features'
-        },
-        {
-          label: 'Validation',
-          value: 'Paper experiment reproduction and iterative evaluation'
-        }
-      ],
-      flow: undefined
-    },
-    techStack: [
-      { header: '', content: 'Python' },
-      { header: '', content: 'Open CASCADE' },
-      { header: '', content: 'Three.js' },
-      { header: '', content: 'PyTorch' }
-    ],
-    challenges: [
-      '跨学科知识整合：CAD 几何、深度学习与论文方法论的交叉。',
-      '需求与交付边界的不确定性需要持续的技术可行性论证。',
-      '团队以研究生为主，缺乏工程经验，需要稳定的指导机制。'
-    ],
-    outcome:
-      '完成关键技术调研与实验方案设计，论文复现实验持续推进；浏览器端标注工具支撑了模型可视化与面片级数据采集，阶段性结果支撑合同谈判与后续开发。',
-    related: [
-      { type: 'project', key: '11' },
-      { type: 'project', key: '13' }
-    ]
-  },
-  {
-    id: '13',
-    title: '某科研院所 · 超算云运维管理平台',
-    subtitle:
-      'Mid-scale supercomputing cloud O&M platform built on an open-source scaffold.',
-    category: 'Platform / HPC / Frontend',
-    year: '2025',
-    meta: {
-      type: 'Web Platform',
-      role: '前端技术负责人',
-      status: 'Delivered',
-      date: '2025',
-      duration: '6 Months',
-      tech: 'Vue3 / Vite / Project Planning'
-    },
-    visualType: 'network',
-    tags: [0, 5],
-    overview:
-      '主导基于开源脚手架的中型超算云平台项目建设，负责前端整体技术方案与架构设计，在交付周期高度压缩的条件下同步指导 5 名无工程经验研究生开展工程化开发。',
-    problem:
-      '项目周期压缩、团队工程经验不足，需要在前端架构稳定的前提下快速推进交付，并建立可持续的技术指导机制。',
-    solution:
-      '基于 Vue3 + Vite 搭建前端架构，拆解需求并分配任务，持续进行代码 review 与工程化指导，保障按期交付。',
-    architecture: {
-      title: 'Frontend Architecture',
-      blocks: [
-        { label: 'Framework', value: 'Vue3 Composition API' },
-        { label: 'Build', value: 'Vite with module federation' },
-        { label: 'Visualization', value: 'ECharts + custom SVG dashboards' },
-        {
-          label: 'Delivery',
-          value: 'CI/CD + on-site/remote team coordination'
-        }
-      ],
-      flow: undefined
-    },
-    techStack: [
-      { header: '', content: 'Vue 3' },
-      { header: '', content: 'Vite' },
-      { header: '', content: 'TypeScript' },
-      { header: '', content: 'ECharts' },
-      { header: '', content: 'SVG' }
-    ],
-    challenges: [
-      '多项目并行导致资源争夺，需要合理排期与任务拆分。',
-      '研究生团队工程能力不足，需要兼顾交付速度与人才培养。',
-      '可视化模块复杂度较高，需要保证性能与可维护性。'
-    ],
-    outcome:
-      '平台按期交付并持续演进，沉淀了技术指导与交付机制，后续项目复用该模式。',
-    related: [
-      { type: 'project', key: '12' },
-      { type: 'project', key: '09' }
-    ]
-  },
-  {
-    id: '14',
-    title: '智能体开发平台',
-    subtitle: '面向 Agent、Skill 与远程运行环境的一体化前端工作台',
-    category: 'AI / Frontend',
-    year: '2026',
-    meta: {
-      type: 'AI Agent Frontend Platform',
-      role: 'Frontend Architect / Integration Developer',
-      status: 'Archived',
-      date: '2026-07',
-      duration: 'Project Archive',
-      tech: 'Vue 3 / Vite 8 / Pinia 3 / Tailwind CSS 4 / WebSocket / noVNC'
-    },
-    visualType: 'network',
-    tags: [0, 2, 4, 6],
-    overview:
-      'agent-interface 是一个面向 AI 智能体与技能开发场景的 Web 前端平台。它将智能体会话、技能开发、技能市场、技能审核、模板管理、远程桌面与文件管理整合到统一的 SPA 工作台中，并通过 OAuth2 与 wujie ticket 兼容独立访问和微前端嵌入两种使用方式。',
-    problem:
-      '智能体平台需要同时覆盖会话交互、技能生命周期、远程桌面、文件系统与模板市场等多个复杂模块。前端不仅要处理普通业务接口，还要接入容器内部署的 Agent 运行环境、VNC、文件守护服务与实时流式消息。如果这些能力直接耦合到页面，会导致认证、状态、连接生命周期与渲染逻辑难以维护。',
-    solution:
-      '项目采用 Vue 3 + Vite 的单页应用架构，以 Views、Components、Stores、API、Utils 和 Lib 分层组织代码。前端通过 Pinia 管理用户、会话、VNC、主题与布局状态，通过 Axios 实例隔离主服务、Filestash 与文件守护服务，通过 GatewayBrowserClient 建立 WebSocket 长连接，并连接到 agent-middleware 聚合网关以统一接入不同 Agent 后端服务。',
-    architecture: {
-      title: 'ARCHITECTURE',
-      blocks: [
-        {
-          label: 'SHELL',
-          value:
-            '平台外壳层负责整体 SPA 入口、MainLayout、Header、Sidebar、route guard、OAuth2 / wujie ticket 认证、主题系统与微前端嵌入兼容，保证平台在独立访问和嵌入访问下使用一致的导航、登录与布局能力'
-        },
-        {
-          label: 'AGENT WORKSPACE',
-          value:
-            'Agent 工作区聚合 Sessions、Detail、Chat、实例状态轮询、GatewayBrowserClient、流式消息渲染、工具调用展示与安全审批弹窗，负责从实例启动到 WebSocket 会话交互的完整前端链路'
-        },
-        {
-          label: 'SKILL WORKBENCH',
-          value:
-            'Skill 工作台聚合 SkillsLib、MySkills、SkillDev、SkillsAudit 与 Market，覆盖 Skill 浏览、开发、编辑、版本管理、上传校验、发布、审核、模板复用与市场分发等生命周期能力'
-        },
-        {
-          label: 'RUNTIME INTEGRATION',
-          value:
-            '运行环境集成层聚合 VNC、xterm、file daemon、Filestash、多 Axios 实例与代理配置，将容器内远程桌面、终端、文件选择、上传下载和 Agent runtime 访问统一接入前端平台'
-        }
-      ],
-      flow: 'flowchart TD\n  Frontend["agent-interface Frontend"]\n  K8s["K8s Business Backend<br/>实例 / 容器 / 调度管理"]\n  WSG["WebSocket Gateway<br/>统一长连接入口"]\n  Container["Target Docker Container<br/>由 K8s 业务层调度"]\n  Middleware["agent-middleware<br/>容器内部署的聚合网关"]\n  Router["Agent Framework Router<br/>按框架类型选择 Handler"]\n\n  WSHandler["WebSocket Proxy Handler<br/>OpenClaw / claw"]\n  SSEHandler["SSE Adapter Handler<br/>QwenPaw / paw"]\n  CustomHandler["Custom Agent Handler<br/>其他 Agent 框架"]\n\n  WSAgent["OpenClaw Agent Service"]\n  SSEAgent["QwenPaw SSE Agent Service"]\n  CustomAgent["Other Agent Service"]\n\n  Frontend -->|"HTTP API<br/>一对多访问业务层"| K8s\n  Frontend -->|"WebSocket<br/>建立前端长连接"| WSG\n\n  WSG -->|"会话 / 实例标识转发"| K8s\n  K8s -->|"定位目标容器"| Container\n  K8s -.->|"生命周期 / 资源调度"| Container\n\n  Container -->|"进入容器内部"| Middleware\n  Middleware -->|"识别容器封装的 Agent 框架类型"| Router\n\n  Router -->|"framework = claw"| WSHandler\n  Router -->|"framework = paw"| SSEHandler\n  Router -->|"framework = custom"| CustomHandler\n\n  WSHandler -->|"WebSocket 透明代理"| WSAgent\n  SSEHandler -->|"SSE 流式协议适配"| SSEAgent\n  CustomHandler -->|"自定义协议适配"| CustomAgent\n\n  WSAgent -->|"stream / event response"| Middleware\n  SSEAgent -->|"stream / event response"| Middleware\n  CustomAgent -->|"stream / event response"| Middleware\n\n  Middleware -->|"统一事件回传"| Container\n  Container -->|"经业务层与 WS 网关回传"| WSG\n  WSG -->|"增量消息 / 工具调用 / 状态事件"| Frontend\n'
-    },
-    techStack: [
-      {
-        header: 'Frontend Framework',
-        content: 'Vue 3 + Vite 8 + Pinia 3 单页应用核心'
-      },
-      { header: 'Styling', content: 'Tailwind CSS 4 + shadcn-vue 风格组件' },
-      {
-        header: 'Router & State',
-        content: 'Vue Router 5 + Pinia 模块化状态管理'
-      },
-      {
-        header: 'Real-time',
-        content: 'WebSocket + GatewayBrowserClient 长连接'
-      },
-      { header: 'Remote Desktop', content: 'noVNC + xterm 终端集成' },
-      { header: 'Editor', content: 'Monaco Editor + marked / highlight.js' },
-      { header: 'Auth', content: 'OAuth2 + wujie ticket 双认证模式' }
-    ],
-    challenges: [
-      'OAuth2 与 wujie ticket 模式并存，路由守卫和请求拦截器需要避免循环跳转。',
-      '聊天流式消息需要增量合并和会话快照，避免多会话切换时顺序错乱和渲染抖动。',
-      '实例运行状态、botToken、vncToken、fileToken 解耦，必须在实例进入 running 状态后再建立 Gateway 连接。',
-      '主服务、文件守护、Filestash、VNC/Gateway 等多源服务需要独立请求实例与代理隔离。',
-      '主题系统需要支持浅色、深色与主色切换，避免组件级样式硬编码。'
-    ],
-    outcome:
-      '项目沉淀为一个可独立部署、也可被微前端容器嵌入的 AI Agent 开发平台前端。它覆盖智能体会话、技能开发、技能市场、审核管理、VNC 与文件管理，并通过 agent-middleware 统一接入容器内部署的 Agent 服务。',
-    related: [{ type: 'project', key: '15' }]
-  },
-  {
-    id: '15',
-    title: 'Agent 聚合网关',
-    subtitle: '部署在容器内部的 Agent 连接适配层，为前端统一聚合不同后端服务',
-    category: 'AI / Gateway',
-    year: '2026',
-    meta: {
-      type: 'AI Agent Frontend Platform',
-      role: 'Frontend Architect / Integration Developer',
-      status: 'Archived',
-      date: '2026-07',
-      duration: 'Project Archive',
-      tech: 'Vue 3 / Vite 8 / Pinia 3 / Tailwind CSS 4 / WebSocket / noVNC'
-    },
-    visualType: 'network',
-    tags: [0, 2, 4, 6],
-    overview:
-      'agent-interface 是一个面向 AI Agent 与 Skill 开发场景的 Web 前端平台。它将 Agent 会话、Skill 开发、Skill 市场、审核管理、模板管理、VNC 远程桌面与文件管理整合到统一的 SPA 工作台中，并通过 OAuth2 与 wujie ticket 兼容独立访问和微前端嵌入两种使用方式。',
-    problem:
-      'Agent 平台需要同时覆盖会话交互、Skill 生命周期、远程桌面、文件系统与模板市场等多个复杂模块。前端不仅要处理普通业务接口，还要接入容器内部署的 Agent runtime、VNC、文件守护服务与实时流式消息。如果这些能力直接耦合到页面，会导致认证、状态、连接生命周期与渲染逻辑难以维护，也会让不同 Agent 框架的接入成本持续上升。',
-    solution:
-      '项目采用 Vue 3 + Vite 的 SPA 架构，以 Views、Components、Stores、API、Utils 和 Lib 分层组织代码。前端通过 Pinia 管理用户、会话、VNC、主题与布局状态，通过独立 Axios 实例隔离主业务服务、Filestash 与文件守护服务，通过 GatewayBrowserClient 建立 WebSocket 长连接，并通过 WebSocket Gateway 与容器内 agent-middleware 聚合网关统一接入不同 Agent 后端服务。',
-    architecture: {
-      title: 'ARCHITECTURE',
-      blocks: [
-        {
-          label: 'POSITION',
-          value:
-            'agent-interface 是用户侧 AI Agent 开发平台前端，位于业务用户、K8s 业务层后端、WebSocket Gateway 与容器内 agent-middleware 之间，负责统一组织会话、Skill、Market、VNC 与文件管理入口'
-        },
-        {
-          label: 'ENTRY',
-          value:
-            '通过 HTTP API 访问 K8s 业务层后端，通过 WebSocket 连接统一 WS Gateway，使前端长连接与后端容器调度逻辑解耦'
-        },
-        {
-          label: 'WORKSPACE',
-          value:
-            '以 Detail、Sessions、SkillDev、SkillsLib、MySkills、SkillsAudit、Market 等 Views 组织 Agent 使用、Skill 开发、审核与模板市场工作流'
-        },
-        {
-          label: 'INTEGRATION',
-          value:
-            '通过 Pinia、Axios API layer、GatewayBrowserClient、noVNC、Filestash 与文件守护服务，将业务状态、实时消息、远程桌面与文件能力整合到同一前端工作台'
-        }
-      ],
-      flow: 'flowchart TD\n  Frontend["agent-interface Frontend"]\n  K8s["K8s Business Backend<br/>实例 / 容器 / 调度管理"]\n  WSG["WebSocket Gateway<br/>统一长连接入口"]\n  Container["Target Docker Container<br/>由 K8s 业务层调度"]\n  Middleware["agent-middleware<br/>容器内部署的聚合网关"]\n  Router["Agent Framework Router<br/>按框架类型选择 Handler"]\n\n  WSHandler["WebSocket Proxy Handler<br/>OpenClaw / claw"]\n  SSEHandler["SSE Adapter Handler<br/>QwenPaw / paw"]\n  CustomHandler["Custom Agent Handler<br/>其他 Agent 框架"]\n\n  WSAgent["OpenClaw Agent Service"]\n  SSEAgent["QwenPaw SSE Agent Service"]\n  CustomAgent["Other Agent Service"]\n\n  Frontend -->|"HTTP API<br/>一对多访问业务层"| K8s\n  Frontend -->|"WebSocket<br/>建立前端长连接"| WSG\n\n  WSG -->|"会话 / 实例标识转发"| K8s\n  K8s -->|"定位目标容器"| Container\n  K8s -.->|"生命周期 / 资源调度"| Container\n\n  Container -->|"进入容器内部"| Middleware\n  Middleware -->|"识别容器封装的 Agent 框架类型"| Router\n\n  Router -->|"framework = claw"| WSHandler\n  Router -->|"framework = paw"| SSEHandler\n  Router -->|"framework = custom"| CustomHandler\n\n  WSHandler -->|"WebSocket 透明代理"| WSAgent\n  SSEHandler -->|"SSE 流式协议适配"| SSEAgent\n  CustomHandler -->|"自定义协议适配"| CustomAgent\n\n  WSAgent -->|"stream / event response"| Middleware\n  SSEAgent -->|"stream / event response"| Middleware\n  CustomAgent -->|"stream / event response"| Middleware\n\n  Middleware -->|"统一事件回传"| Container\n  Container -->|"经业务层与 WS Gateway 回传"| WSG\n  WSG -->|"增量消息 / 工具调用 / 状态事件"| Frontend\n'
-    },
-    techStack: [
-      {
-        header: '',
-        content:
-          'Frontend Runtime：基于 Vue 3 Composition API、Vite 8 与 Vue Router 5 构建 SPA 前端应用，适合模块化页面组织与快速构建'
-      },
-      {
-        header: '',
-        content:
-          'State Management：使用 Pinia 3 管理 chat、user、vnc、theme 与 layout 等全局状态，将业务状态与页面组件解耦'
-      },
-      {
-        header: '',
-        content:
-          'Styling System：使用 Tailwind CSS 4、自定义 CSS variables 与 shadcn-vue 风格组件构建主题化 UI 体系，支持主色与暗色模式切换'
-      },
-      {
-        header: '',
-        content:
-          'Component Ecosystem：基于 reka-ui、lucide-vue-next 与自定义 ui components 组织 Dialog、Sidebar、Header、Chat、Skill、Market 与 VNC 等业务组件'
-      },
-      {
-        header: '',
-        content:
-          'Network Layer：使用 Axios、request interceptor 与多实例 API layer 隔离主业务服务、Filestash、file daemon 与 Gateway 相关请求'
-      },
-      {
-        header: '',
-        content:
-          'Real-time Gateway：通过 GatewayBrowserClient 与 WebSocket 接入统一 WS Gateway，处理 Agent 流式消息、thinking、tool calls、tool results 与安全审批事件'
-      },
-      {
-        header: '',
-        content:
-          'Remote Runtime Integration：通过 noVNC、xterm 与文件上传能力接入容器内远程桌面、终端与运行环境'
-      },
-      {
-        header: '',
-        content:
-          'Editor & Content Rendering：使用 Monaco Editor、marked、highlight.js 与 DOMPurify 支持 Skill 开发、Markdown 渲染、代码高亮与内容安全处理'
-      },
-      {
-        header: '',
-        content:
-          'Auth & Embedding：通过 OAuth2、wujie ticket、route guard 与 token management 同时支持独立访问和微前端嵌入场景'
-      },
-      {
-        header: '',
-        content:
-          'Build & Operation：使用 Yarn 1、Vite proxy、Nginx 与 Dockerfile 支持本地开发、代理调试、静态部署与容器化交付'
-      }
-    ],
-    challenges: [
-      'OAuth2 与 wujie ticket 模式并存，route guard 和 request interceptor 需要避免循环跳转。',
-      '聊天流式消息需要增量合并和会话快照，避免多会话切换时顺序错乱和渲染抖动。',
-      '实例运行状态、botToken、vncToken、fileToken 解耦，必须在实例进入 running 状态后再建立 Gateway 连接。',
-      '主服务、file daemon、Filestash、VNC / Gateway 等多源服务需要独立请求实例与代理隔离。',
-      '主题系统需要支持浅色、深色与主色切换，避免组件级样式硬编码。'
-    ],
-    outcome:
-      '项目沉淀为一个可独立部署、也可被微前端容器嵌入的 AI Agent 开发平台前端。它覆盖 Agent 会话、Skill 开发、Skill 市场、审核管理、VNC 与文件管理，并通过 WebSocket Gateway 与 agent-middleware 统一接入容器内部署的 Agent 服务。',
-    related: [{ type: 'project', key: '14' }]
-  }
-]
+export type Dossier = {
+  role: Copy
+  system: string
+  hints: Callouts
+  sections: [Copy, Copy][]
+  result: Copy
+}
 
-export function getProjectById(id: string): Project | undefined {
+const drawings: Record<string, Dossier> = {
+  '10': {
+    role: ['前端开发负责人', 'Frontend lead'],
+    system: 'Vue.js · Node.js · Vite · Icon font',
+    hints: [
+      [
+        '示意从数据集和训练配置创建一项任务。',
+        'A training job starts with a dataset and a configuration.'
+      ],
+      [
+        '曲线展示训练过程中的指标变化。演示使用示意数据。',
+        'The chart illustrates how a metric changes during training. Demo figures are illustrative.'
+      ],
+      [
+        '模型可用于推理。独立演示展示了这一流程的界面设计。',
+        'The trained model can serve inference requests. The standalone demo illustrates this interface.'
+      ]
+    ],
+    sections: [
+      [
+        ['每次启动都要等三分钟', 'A three-minute wait'],
+        [
+          '交付的起点是一套开源平台。原有工程启动很慢，图标难以扩展，还要把数据集标注和训推能力接入客户已有的系统。',
+          'We started with an open-source platform. Starting it locally took minutes, extending its icons was difficult, and its annotation and model tools needed to fit an existing system.'
+        ]
+      ],
+      [
+        ['重整开发环境', 'Changing the build'],
+        [
+          '我把开发构建迁到 Vite，启动时间从约三分钟缩短到约二十秒。图标改用自建字体，新增图标可以沿用同一套流程。',
+          'I migrated the development build to Vite, reducing startup from about three minutes to twenty seconds. A custom icon font gave the team a repeatable way to add symbols.'
+        ]
+      ],
+      [
+        ['把功能带进已有系统', 'Integration'],
+        [
+          '我抽出数据集标注模块，按交付范围裁剪前端，完成统一认证对接。使用者可以从原来的系统进入平台。',
+          'I separated the dataset annotation module, tailored the frontend to the delivery scope and integrated single sign-on. Users could reach the tools from their existing workspace.'
+        ]
+      ]
+    ],
+    result: [
+      '按期完成集成，开发服务器约 20 秒启动。',
+      'Integrated on schedule, with a roughly 20-second dev server startup.'
+    ]
+  },
+  '11': {
+    role: ['前端开发', 'Frontend development'],
+    system: 'Vue 3 · TresJS · Three.js · Pinia',
+    hints: [
+      [
+        '橙色标记落在上端面的环形区域。',
+        'Orange marks a ring on the top face.'
+      ],
+      [
+        '筒身的选区顺着曲面向下延伸。',
+        'The selection follows the curve of the barrel.'
+      ],
+      [
+        '切到底座，橙色标记移到外沿。',
+        'On the base, the highlight moves to the outer rim.'
+      ]
+    ],
+    sections: [
+      [
+        ['标注需求', 'What to label'],
+        [
+          '为了验证识别算法找到的几何特征，工程师需要在模型上圈出相应的面，给每组面片命名。',
+          'To check which features the algorithm recognized, engineers needed a way to select faces on a model and name each group.'
+        ]
+      ],
+      [
+        ['在浏览器里选面', 'Picking in the browser'],
+        [
+          '后端把 STEP 模型转为 GLB。我用 Three.js 加载模型，让用户旋转视角，点选或拖选面片，实时查看高亮。',
+          'The server converts STEP files to GLB. I used Three.js to let engineers rotate the model, click or drag to select faces and see them light up.'
+        ]
+      ],
+      [
+        ['让选区可以复核', 'Reviewing a selection'],
+        [
+          '我把选区和特征组分开管理。标错的面可以撤销，确认过的分组则保留名称和颜色，便于逐组校对。',
+          'I kept selections separate from saved groups. A mistaken pick is easy to undo, and confirmed groups keep their names and colors for review.'
+        ]
+      ]
+    ],
+    result: [
+      '完成在线标注原型，可导出 JSON 供算法验证。',
+      'A working prototype that exports JSON for validation.'
+    ]
+  },
+  '12': {
+    role: ['项目技术负责人', 'Technical lead'],
+    system: 'STEP · OCCT · Three.js',
+    hints: [
+      [
+        '从 STEP 文件读取零件，保留曲面与边界信息。',
+        'Read a part from STEP with its surfaces and boundaries intact.'
+      ],
+      [
+        '边线连接相邻的面。看起来相似的模型，面与面之间的关系可能不同。',
+        'Edges join neighboring faces. Similar-looking parts can have different face adjacencies.'
+      ],
+      [
+        '把算法识别出的特征与工程师手工标出的面片组放在一起校对。',
+        'Compare the detected features with face groups labeled by an engineer.'
+      ]
+    ],
+    sections: [
+      [
+        ['模型里藏着什么', 'Reading a part'],
+        [
+          '工程师可以一眼认出一个孔。要让算法也找到它，得先从模型里读出相邻的面、边界和曲面类型。',
+          'A person can spot a bore at a glance. An algorithm first needs access to the neighboring faces, their boundaries and the types of surface that form the bore.'
+        ]
+      ],
+      [
+        ['把路线拆成实验', 'Testing each step'],
+        [
+          '我确定分阶段的技术路线，调研 STEP 解析和 OCCT 几何内核，指导研究生设计实验、复现论文方法。',
+          'I set a phased research plan, investigated STEP parsing and the OCCT geometry kernel, and guided graduate students as they designed experiments and reproduced published methods.'
+        ]
+      ],
+      [
+        ['让结果可复核', 'Checking predictions'],
+        [
+          '我同时开发了浏览器标注工具。工程师可以给一组面片命名并导出数据，便于对照算法找到的特征。',
+          'I also built a browser annotation tool. Engineers could name groups of faces and export them as reference data to check the features detected by the algorithm.'
+        ]
+      ]
+    ],
+    result: [
+      '完成技术调研和实验方案，交付可采集面片标注的原型。',
+      'Produced an experimental plan and a prototype for collecting labeled faces.'
+    ]
+  },
+  '13': {
+    role: ['前端技术负责人', 'Frontend lead'],
+    system: 'Vue 3 · Vite',
+    hints: [
+      [
+        '资源概览是运维人员了解集群情况的起点。',
+        'A resource overview gives operators a starting point for inspecting a cluster.'
+      ],
+      [
+        '把节点看成可重复使用的展示单元，方便分工与联调。',
+        'The repeated node view illustrates how an interface can be split into reusable units.'
+      ],
+      [
+        '同一页面里的查看和操作可以拆成独立任务，再按流程联调。',
+        'Display and control tasks can be developed separately and integrated around an operator workflow.'
+      ]
+    ],
+    sections: [
+      [
+        ['五个人如何同时开工', 'Five people, one starting point'],
+        [
+          '运维平台的交付周期很短。五名研究生都有各自要做的页面，但工程经验不同，最初很难估算一个模块要花多久。',
+          'The operations console had a short deadline. Five graduate students owned different screens, with different levels of experience estimating frontend work.'
+        ]
+      ],
+      [
+        ['先搭一条可复用的路径', 'A common starting point'],
+        [
+          '我搭建 Vue 3 和 Vite 工程，把需求拆成可并行开发和独立检查的任务，逐项明确每个人负责的界面和联调范围。',
+          'I set up Vue 3 and Vite and divided the requirements into tasks that could be built and checked independently. Each person knew which screens and integrations they owned.'
+        ]
+      ],
+      [
+        ['一起读一次改动', 'Reviewing the changes'],
+        [
+          '在代码审查里，我和同学一起定位问题，解释为什么要这样划分组件。后续项目沿用了这套任务拆分和带教方式。',
+          'I used code reviews to trace issues with the students and explain component boundaries. We used the same approach to planning and mentoring on later projects.'
+        ]
+      ]
+    ],
+    result: [
+      '按期完成运维平台前端交付，团队在后续项目继续沿用这套协作方式。',
+      'The console shipped on schedule. The team reused the same review process on later projects.'
+    ]
+  },
+  '14': {
+    role: ['前端架构与集成', 'Frontend architecture and integration'],
+    system: 'Vue 3 · Pinia · WebSocket · noVNC',
+    hints: [
+      [
+        '开发者在浏览器里选择实例、发送指令并查看执行结果。',
+        'Developers select an instance, send instructions and inspect results in the browser.'
+      ],
+      [
+        '工作台跟踪实例状态，等实例就绪后再建立会话连接。',
+        'The workbench tracks the instance status and connects when the instance is ready.'
+      ],
+      [
+        '智能体在 K8s 调度的容器里运行，容器内的网关负责转发会话请求。',
+        'The agent runs in a container scheduled by Kubernetes. A gateway inside forwards chat requests.'
+      ]
+    ],
+    sections: [
+      [
+        ['从浏览器访问智能体', 'Browser access to agents'],
+        [
+          '后端的 K8s 平台创建和调度容器，为智能体分配 CPU 和 GPU。开发者通过工作台连接自己的实例，使用容器里的智能体服务。',
+          'The Kubernetes backend creates and schedules containers and allocates CPU and GPU resources to agents. Developers use the workbench to access their instance from a browser.'
+        ]
+      ],
+      [
+        ['从启动实例到发出指令', 'From startup to the first prompt'],
+        [
+          '我负责工作台的前端架构与集成。实例就绪后，工作台建立 WebSocket 连接，通过容器内的 Agent 聚合网关向智能体发送指令、接收回复。',
+          'I designed and integrated the frontend. Once the instance is ready, the workbench opens a WebSocket connection and exchanges messages with the agent through the gateway inside the container.'
+        ]
+      ],
+      [
+        ['检查执行结果', 'Checking results'],
+        [
+          '开发者可以一边对话，一边在远程桌面上查看智能体的操作。开发技能时，还能直接打开智能体生成的文件，检查并修改代码。',
+          'Developers can watch the agent work on a remote desktop alongside the chat. In the skill editor, they can open generated files and revise the code.'
+        ]
+      ]
+    ],
+    result: [
+      '开发者可以在同一工作台启动实例、调试智能体和开发技能。',
+      'Developers can start instances, test agents and build skills in one workspace.'
+    ]
+  },
+  '15': {
+    role: ['架构设计', 'Architecture design'],
+    system: 'Node.js · Fastify · WebSocket · SSE',
+    hints: [
+      [
+        '外层网关维持工作台的连接，容器内的聚合网关接收会话请求。',
+        'The outer gateway keeps the workbench connected. The gateway inside the container receives chat requests.'
+      ],
+      [
+        '网关按智能体服务的接口转发请求，必要时转换消息格式。',
+        'The gateway forwards each request to the agent service, translating the message format when needed.'
+      ],
+      [
+        '回复和工具调用随执行进度返回工作台，显示在发起请求的会话中。',
+        'Replies and tool calls stream back to the session that sent the request.'
+      ]
+    ],
+    sections: [
+      [
+        ['为什么需要网关', 'Why a gateway?'],
+        [
+          '工作台通过 WebSocket 与智能体对话，容器内的服务可能使用不同的通信协议。一次请求发出后，工作台还需要持续接收执行进展。',
+          'The workbench uses WebSocket for chat. An agent service may use a different protocol, and a single request can produce a stream of updates.'
+        ]
+      ],
+      [
+        ['在容器内转发请求', 'Forwarding inside the container'],
+        [
+          '我负责聚合网关的架构设计。外层网关维持工作台的连接，容器内的聚合网关把请求转发给智能体服务，并按需转换消息格式。',
+          'I designed the architecture of the in-container gateway. The outer gateway maintains the workbench connection. The inner gateway forwards requests to the agent and translates messages as needed.'
+        ]
+      ],
+      [
+        ['跟进一轮对话', 'Managing a conversation'],
+        [
+          '网关把回复和工具调用实时送回原会话。开发者可以停止本轮生成。断线重连后，工作台可以请求续接未完成的回复。',
+          'The gateway streams replies and tool calls back to the same session. Developers can stop a response in progress. After reconnecting, the workbench can ask the agent to resume an unfinished reply.'
+        ]
+      ]
+    ],
+    result: [
+      '工作台沿用一套会话接口，就能发送指令、查看实时输出并控制当前任务。',
+      'One chat interface lets the workbench send instructions, show live output and control the current task.'
+    ]
+  },
+  pix: {
+    role: ['独立开发 · 进行中', 'Solo project · In progress'],
+    system: 'Node.js · WSL2 · Docker · Mutagen',
+    hints: [
+      [
+        'Mutagen 在 Windows 源目录与 WSL 工作副本之间双向同步。',
+        'Mutagen keeps the Windows source and WSL copy in sync.'
+      ],
+      [
+        '直接模式下，Pi 在 WSL2 里读取项目副本。',
+        'In direct mode, Pi reads the project copy in WSL2.'
+      ],
+      [
+        '沙箱模式下，Pi 在临时容器中使用同一个项目副本。',
+        'In sandbox mode, Pi uses that same copy in a temporary container.'
+      ]
+    ],
+    sections: [
+      [
+        ['从项目目录出发', 'Start in the project folder'],
+        [
+          '在 Windows 项目目录里输入 pix，工具就会准备 WSL2 里的工作副本，启动 Pi Coding Agent。',
+          'Type pix in a Windows project folder. It prepares a working copy in WSL2 and starts Pi Coding Agent there.'
+        ]
+      ],
+      [
+        ['编辑和运行分开', 'Edit here, run there'],
+        [
+          '我在 Windows 上编辑代码，让 Pi 读写 WSL2 里的 ext4 副本。这样可以减少跨文件系统的小文件读写。',
+          'I edit on Windows while Pi works on an ext4 copy in WSL2. That cuts down on small reads and writes across file systems.'
+        ]
+      ],
+      [
+        ['切换环境，保留会话', 'Keep the session'],
+        [
+          '每个项目都能选择直接运行或用 Docker 启动临时容器。两种方式共用一份配置和会话，容器退出后还能接着工作。',
+          'Each project runs directly or in a temporary Docker container. Both use the same settings and sessions, so work can continue after the container exits.'
+        ]
+      ]
+    ],
+    result: [
+      '用同一条命令启动 Pi，按项目选择运行环境。',
+      'One command starts Pi in the runtime chosen for each project.'
+    ]
+  },
+  '09': {
+    role: ['系统维护与稳定性改进', 'Stabilization and maintenance'],
+    system: 'Vue.js · SVG · Flask',
+    hints: [
+      [
+        '先沿报送流程确认异常出现的步骤。',
+        'Locate the failing step in the reporting workflow.'
+      ],
+      [
+        '再核对接口返回值和页面上的数据。',
+        'Compare the response with the values displayed on screen.'
+      ],
+      [
+        '沿 SVG 渲染链路检查数据如何变成图形。',
+        'Trace the path from the data to the rendered SVG.'
+      ]
+    ],
+    sections: [
+      [
+        ['紧急支援', 'Incident support'],
+        [
+          '系统交接期很短，几处历史缺陷集中出现。我先支援关键模块，确认哪些问题会直接影响信息报送。',
+          'Several longstanding defects surfaced during a short handover. I joined the response on critical modules and identified which issues interfered with reporting.'
+        ]
+      ],
+      [
+        ['跟着一条数据排查', 'Tracing a record'],
+        [
+          '我把排查范围分成接口返回、前端展示和 SVG 渲染。逐层比较同一条记录的表现，定位数据和图形不一致的环节。',
+          'I followed the same record from the service response through the Vue view to SVG rendering. Comparing it at each step isolated where the graphic diverged from the data.'
+        ]
+      ],
+      [
+        ['接手维护', 'Ongoing maintenance'],
+        [
+          '我接手维护后重整了部分展示与渲染逻辑，带研究生复现问题、调试并核对修复结果。',
+          'After taking over maintenance, I reworked parts of the display and rendering logic and coached graduate students through reproducing, debugging and checking fixes.'
+        ]
+      ]
+    ],
+    result: [
+      '修复关键展示缺陷，团队恢复正常迭代。',
+      'Critical display defects were resolved and regular development resumed.'
+    ]
+  },
+  '08': {
+    role: ['客户端开发', 'Desktop client development'],
+    system: 'GTK3 · CSS · Cross-compilation',
+    hints: [
+      [
+        'GTK3 组件显示客户端当前状态。',
+        'GTK3 widgets display the current client state.'
+      ],
+      [
+        '从 macOS 或 Linux 工作机生成 Windows 目标程序。',
+        'Cross-compile for Windows from a macOS or Linux host.'
+      ],
+      [
+        '逐一检查不同系统和 Linux 发行版上的差异。',
+        'Check the result across operating systems and Linux distributions.'
+      ]
+    ],
+    sections: [
+      [
+        ['从桌面控件开始', 'Native controls'],
+        [
+          '云桌面客户端需要在多个系统上运行。不同 Linux 发行版上的界面和依赖差异，让同一套代码的表现不尽相同。',
+          'The desktop client had to run across several operating systems. Different dependencies and themes on Linux meant identical code could behave differently.'
+        ]
+      ],
+      [
+        ['界面与状态', 'Interface state'],
+        [
+          '我用 GTK3 编写核心控件和状态展示逻辑，配合 CSS 调整视觉，在不同发行版上排查兼容问题。',
+          'I wrote the core widgets and state displays with GTK3, styled them with CSS and investigated compatibility issues across Linux distributions.'
+        ]
+      ],
+      [
+        ['跨系统构建', 'Building for Windows'],
+        [
+          '为了能在常用开发机上直接验证 Windows 版本，我在 macOS 和 Linux 上搭建了面向 Windows 的交叉编译流程。',
+          'I set up cross-compilation on macOS and Linux so a Windows build could be produced from our everyday development machines.'
+        ]
+      ]
+    ],
+    result: [
+      '完成核心客户端界面和 Windows 交叉编译流程。',
+      'Delivered the core client interface and a cross-build process targeting Windows.'
+    ]
+  },
+  '06': {
+    role: [
+      '前端架构、开发与交互设计',
+      'Frontend architecture, development and UX'
+    ],
+    system: 'Vue · Ant Design Vue · Vuetify · Swagger',
+    hints: [
+      [
+        '从界面配置数据源和路由表。',
+        'Configure data sources and routes in the interface.'
+      ],
+      [
+        '把配置交给已有代码生成器。',
+        'Pass the configuration to the existing code generator.'
+      ],
+      [
+        '在同一个平台查阅 Swagger 文档。',
+        'Read the Swagger reference in the same workspace.'
+      ]
+    ],
+    sections: [
+      [
+        ['来回找配置', 'Scattered configuration'],
+        [
+          '一个小改动可能要查几份配置、找同事调路由、再打开另一个站点核对文档。我和一位后端同事用工余时间做了这个内部工具。',
+          'A small change could mean hunting through configs, asking a colleague to update a route and looking up API docs on another site. A backend colleague and I built Isbahn in our spare time.'
+        ]
+      ],
+      [
+        ['把路由交给使用者', 'Editable routes'],
+        [
+          '我负责前端架构、开发和交互设计。使用者可以在界面中选择数据源、配置路由，减少每次调整都要等后端修改的情况。',
+          'I designed the frontend architecture and user experience and built the interface. Developers could select data sources and configure routes without waiting for each edit from the backend team.'
+        ]
+      ],
+      [
+        ['从配置到文档', 'From setup to reference'],
+        [
+          '我把已有的代码生成器和 Swagger 文档接入同一平台。开发者做完配置，可以直接生成代码，再查接口定义。',
+          'I integrated the code generator and Swagger reference. Developers could configure a project, generate code and check the API definition in the same workspace.'
+        ]
+      ]
+    ],
+    result: [
+      '平台在研究院内部投入使用，集中管理多项目配置。',
+      'The institute adopted Isbahn internally to manage configuration across projects.'
+    ]
+  }
+}
+
+const references: Record<string, RelatedRef[]> = {
+  '10': [
+    {
+      type: 'project',
+      key: '09'
+    },
+    {
+      type: 'project',
+      key: '08'
+    }
+  ],
+  '11': [
+    {
+      type: 'project',
+      key: '12'
+    },
+    {
+      type: 'note',
+      key: 'building-with-webgl'
+    }
+  ],
+  '12': [
+    {
+      type: 'project',
+      key: '11'
+    },
+    {
+      type: 'project',
+      key: '13'
+    }
+  ],
+  '13': [
+    {
+      type: 'project',
+      key: '12'
+    },
+    {
+      type: 'project',
+      key: '09'
+    }
+  ],
+  '14': [
+    {
+      type: 'project',
+      key: '15'
+    }
+  ],
+  '15': [
+    {
+      type: 'project',
+      key: '14'
+    }
+  ],
+  '06': [
+    {
+      type: 'project',
+      key: '08'
+    }
+  ],
+  '08': [
+    {
+      type: 'project',
+      key: '10'
+    },
+    {
+      type: 'project',
+      key: '06'
+    }
+  ],
+  '09': [
+    {
+      type: 'project',
+      key: '13'
+    },
+    {
+      type: 'project',
+      key: '10'
+    }
+  ]
+}
+
+export const projects = professional.map(work => ({
+  id: work.id,
+  title: work.title[0],
+  category: work.field[0],
+  year: String(work.year),
+  related: references[work.id],
+  ...drawings[work.id]
+}))
+
+export function dossierFor(id: string) {
+  if (!Object.hasOwn(drawings, id)) throw new Error('Missing drawing ' + id)
+  return drawings[id]
+}
+
+export function getProjectById(id: string) {
   return projects.find(p => p.id === id)
 }
 
-export function getAdjacentProjects(id: string): {
-  prev: Project | null
-  next: Project | null
-} {
-  const index = projects.findIndex(p => p.id === id)
-  if (index === -1) return { prev: null, next: null }
+export function getAdjacentProjects(id: string) {
+  const i = projects.findIndex(p => p.id === id)
   return {
-    prev: index > 0 ? projects[index - 1] : null,
-    next: index < projects.length - 1 ? projects[index + 1] : null
+    prev: i > 0 ? projects[i - 1] : null,
+    next: i >= 0 ? projects[i + 1] ?? null : null
   }
 }

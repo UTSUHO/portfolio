@@ -1,0 +1,1366 @@
+#rei-studio .record .layout {
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 44% 56%;
+}
+#rei-studio .layout article {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 4cqw 3.3cqw 0;
+}
+#rei-studio .layout h1 {
+  font: 850 5.2cqw/1.25 var(--ui);
+  letter-spacing: -0.06em;
+  margin: 1cqw 0 2.65cqw;
+}
+#rei-studio .layout h1:after {
+  content: '';
+  display: inline-block;
+  height: 0.12em;
+  width: 0.46em;
+  background: var(--red);
+  margin-left: 0.1em;
+}
+#rei-studio .layout .ruler {
+  border-top: 1.5px solid var(--ink);
+  height: 0.85cqw;
+  background: repeating-linear-gradient(
+      90deg,
+      #45483e 0 1px,
+      transparent 1px 2%
+    ),
+    repeating-linear-gradient(90deg, #45483e 0 1px, transparent 1px 10%) 0 0/100%
+      100%;
+  flex: none;
+}
+#rei-studio .layout .copy {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.5cqw;
+}
+#rei-studio .layout h2 {
+  font: 750 clamp(19px, 2.65cqw, 30px) / 1.3 var(--ui);
+  letter-spacing: -0.02em;
+}
+#rei-studio .layout .copy p {
+  font-size: clamp(13px, 1.65cqw, 17px);
+  line-height: 1.8;
+  text-wrap: pretty;
+}
+#rei-studio .layout .picker {
+  display: grid;
+  grid-auto-rows: 1fr;
+  margin: 0 -3.3cqw;
+}
+#rei-studio .layout .picker button {
+  border-top: 1px solid #85877c;
+  display: grid;
+  grid-template-columns: 4em 1fr auto;
+  padding: 1.85cqw 3.3cqw;
+  align-items: center;
+  font-weight: 700;
+  text-align: left;
+  font-size: clamp(13px, 1.6cqw, 17px);
+}
+#rei-studio .layout .picker button:after {
+  content: '+';
+  font: 700 1.3em/1 var(--mono);
+}
+#rei-studio .layout .picker button[aria-pressed='true'] {
+  background: var(--red);
+  color: #090f10;
+}
+#rei-studio .layout .picker button[aria-pressed='true']:after {
+  content: '→';
+}
+#rei-studio .layout .picker button:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+#rei-studio .draft {
+  position: relative;
+  background-color: var(--display);
+  color: var(--wire);
+  background-image: linear-gradient(90deg, var(--grid) 1px, transparent 1px),
+    linear-gradient(var(--grid) 1px, transparent 1px);
+  background-size: max(15px, 3.2cqw) max(15px, 3.2cqw);
+  overflow: hidden;
+  min-height: 0;
+  isolation: isolate;
+}
+#rei-studio .draft .monitor {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 94%;
+  height: 78%;
+  overflow: visible;
+  filter: drop-shadow(0 0 5px #7ae9d526);
+}
+#rei-studio .draft .code {
+  position: absolute;
+  top: 2.3cqw;
+  left: 2.5cqw;
+}
+#rei-studio .draft .label:before {
+  content: '';
+  display: inline-block;
+  margin-right: 0.8em;
+  background: var(--wire);
+  width: 0.55em;
+  height: 0.55em;
+  vertical-align: 1px;
+  transform: rotate(45deg);
+}
+#rei-studio .draft .index {
+  top: auto;
+  bottom: 2.3cqw;
+  right: 2.5cqw;
+  left: auto;
+}
+#rei-studio .draft .index:before {
+  display: inline-block;
+  content: '';
+  width: 0.76em;
+  height: 0.76em;
+  margin-right: 0.72em;
+  background: var(--red);
+}
+#rei-studio .draft:after {
+  position: absolute;
+  content: '';
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0 3px,
+    #11171933 3px 4px
+  );
+}
+@container (max-width:650px) {
+  #rei-studio .record .layout {
+    display: flex;
+    flex-direction: column;
+  }
+  #rei-studio .record .layout article {
+    display: contents;
+  }
+  #rei-studio .record .layout .title {
+    order: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 4cqw;
+    min-height: 48px;
+  }
+  #rei-studio .record .layout h1 {
+    font-size: clamp(21px, 5.6cqw, 28px);
+    order: -1;
+    margin: 0;
+  }
+  #rei-studio .ruler {
+    display: none;
+  }
+  #rei-studio .draft {
+    order: 2;
+    flex: 1;
+  }
+  #rei-studio .draft .monitor {
+    height: 92%;
+  }
+  #rei-studio .draft .code {
+    font-size: 10px;
+    max-width: 10em;
+  }
+  #rei-studio .record .copy {
+    order: 3;
+    flex: none;
+    padding: 2.3cqw 4cqw;
+    gap: 1cqw;
+  }
+  #rei-studio .layout .copy p {
+    line-height: 1.52;
+    font-size: 13px;
+  }
+  #rei-studio .layout h2 {
+    font-size: clamp(16px, 3.65cqw, 21px);
+  }
+  #rei-studio .layout .picker {
+    order: 4;
+    margin: 0;
+  }
+  #rei-studio .layout .picker button {
+    padding: 0 4cqw;
+    min-height: 44px;
+  }
+}
+#rei-studio
+  .record
+  :is(.gameShelf, .publication, .caseSheet, .draft, .layout)
+  button {
+  touch-action: manipulation;
+}
+#rei-studio .layout .copy .readOn {
+  color: #a52f19;
+}
+#rei-studio .layout .draft .partPick {
+  z-index: 2;
+  position: absolute;
+  bottom: 1cqw;
+  left: 2.5cqw;
+  font-size: clamp(13px, 1.45cqw, 16px);
+  color: var(--wire);
+  display: flex;
+  align-items: center;
+  gap: 0.65em;
+  font-weight: bold;
+}
+#rei-studio .pickGlyph {
+  display: block;
+  width: 0.94em;
+  height: 0.94em;
+  background: linear-gradient(currentColor 0 0) center/100% 1px no-repeat,
+    linear-gradient(currentColor 0 0) center/1px 100% no-repeat;
+  border: 1px solid currentColor;
+  outline: 1px solid var(--display);
+  outline-offset: -0.25em;
+  transition: transform 0.2s;
+}
+#rei-studio .partPick:hover .pickGlyph {
+  transform: rotate(45deg);
+}
+#rei-studio .draft .partPick:hover {
+  color: #ffac84;
+}
+#rei-studio .draft:after {
+  z-index: 1;
+}
+#rei-studio .portfolioPane {
+  min-height: 0;
+  display: grid;
+  grid-template-rows: 1fr max(50px, 6.5cqw);
+}
+#rei-studio .gameShelf {
+  color: #fff1ce;
+  background: var(--nightfelt);
+}
+#rei-studio .felt {
+  position: relative;
+  isolation: isolate;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 44% 56%;
+  background-color: var(--felt);
+  background-image: radial-gradient(
+      ellipse 72% 100% at 68% 57%,
+      #54857659,
+      transparent 78%
+    ),
+    linear-gradient(124deg, #0f21236b, transparent 60%, #061b1d84);
+}
+#rei-studio .felt:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background: repeating-linear-gradient(
+      33deg,
+      #081b1c2e 0 1px,
+      transparent 1px 3px
+    ),
+    repeating-linear-gradient(-43deg, #fbe5ad09 0 1px, transparent 1px 4px),
+    linear-gradient(#ffe79c0a 1px, transparent 1px) 50% 50% / 5cqw 5cqw,
+    linear-gradient(90deg, #ffe79c0a 1px, transparent 1px) 50% 50% / 5cqw 5cqw;
+}
+#rei-studio .tableEdge {
+  pointer-events: none;
+  position: absolute;
+  inset: 1.85cqw;
+  z-index: 0;
+  border: 1px solid #dbbf7987;
+  outline: 1px solid #f7d89540;
+  outline-offset: 4px;
+  color: var(--gold);
+}
+#rei-studio .tableEdge i {
+  position: absolute;
+  width: 1.6cqw;
+  height: 1.6cqw;
+  border: 1px solid currentColor;
+  transform: rotate(45deg);
+  display: grid;
+  place-items: center;
+}
+#rei-studio .tableEdge i:before {
+  content: '';
+  width: 0.65cqw;
+  height: 0.65cqw;
+  background: currentColor;
+}
+#rei-studio .tableEdge i:nth-child(1) {
+  left: -0.8cqw;
+  top: -0.8cqw;
+}
+#rei-studio .tableEdge i:nth-child(2) {
+  right: -0.8cqw;
+  top: -0.8cqw;
+}
+#rei-studio .tableEdge i:nth-child(3) {
+  left: -0.8cqw;
+  bottom: -0.8cqw;
+}
+#rei-studio .tableEdge i:nth-child(4) {
+  right: -0.8cqw;
+  bottom: -0.8cqw;
+}
+#rei-studio .gameCopy {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3.25cqw;
+  padding: 2.8cqw 0 2.6cqw 6.8cqw;
+}
+#rei-studio .crest {
+  display: flex;
+  align-items: center;
+  gap: 1.25cqw;
+  color: var(--gold);
+  font-weight: bold;
+  letter-spacing: 0.12em;
+  font-size: clamp(12px, 1.45cqw, 16px);
+}
+#rei-studio .crest svg {
+  width: 4.65cqw;
+  min-width: 33px;
+  flex: none;
+}
+#rei-studio .gameName h1 {
+  color: #fff0cf;
+  letter-spacing: 0.038em;
+  font: 800 7.65cqw/1.13 var(--book);
+  text-shadow: 0 3px #071c1e85;
+  white-space: nowrap;
+}
+#rei-studio .gameName div {
+  font: 600 clamp(13px, 1.63cqw, 19px) / 1.35 Georgia, serif;
+  color: var(--gold);
+  letter-spacing: 0.22em;
+  margin: 0.92cqw 0 0 0.27cqw;
+}
+#rei-studio .gameSynopsis p {
+  font-size: clamp(14px, 1.65cqw, 18px);
+  line-height: 1.85;
+  text-wrap: pretty;
+  max-width: 19em;
+  color: #f9ebce;
+}
+#rei-studio .gameSynopsis .readOn {
+  color: var(--gold);
+  margin-top: 1.8cqw;
+}
+#rei-studio .gameShelf[data-active='1'] .felt {
+  background-color: #222d40;
+}
+#rei-studio .gameShelf[data-active='1'] .gameName h1 {
+  letter-spacing: 0.09em;
+}
+#rei-studio .tableArt {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  isolation: isolate;
+  perspective: 1500px;
+}
+#rei-studio .tableArt .chartTable {
+  position: absolute;
+  width: 81%;
+  left: 47%;
+  top: 46%;
+  transform: translate(-50%, -50%);
+  opacity: 0.35;
+  color: var(--gold);
+}
+#rei-studio .tableArt .engraveDef {
+  position: absolute;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+#rei-studio .tableArt .hand,
+#rei-studio .tableArt .deck {
+  position: absolute;
+  inset: 0;
+}
+#rei-studio .tableArt .deck {
+  perspective: 1100px;
+}
+#rei-studio .tableArt .deckBack,
+#rei-studio .tableArt .verseCard {
+  position: absolute;
+  width: 39%;
+  max-width: none;
+  aspect-ratio: 2/3;
+  left: 47%;
+  top: 46%;
+  height: auto;
+  border-radius: 5.5%/3.7%;
+}
+#rei-studio .tableArt .deckBack {
+  transform-origin: 50% 85%;
+  background: #1b3440;
+  color: #f5c471;
+  border: 0.34cqw solid #e4bd7b;
+  box-shadow: 0 2px 0 #b79058, 0 3px 0 #453b2b, 0 1.2cqw 2.3cqw #071916c2;
+  transition: transform 0.3s;
+}
+#rei-studio .tableArt .deckBack.port {
+  transform: translate(-76%, -42%) rotate(-17deg);
+}
+#rei-studio .tableArt .deckBack.starboard {
+  background: #773329;
+  color: #f5ca87;
+  transform: translate(-25%, -42%) rotate(16deg);
+}
+#rei-studio .tableArt .deck:has(.verseCard:hover) .port {
+  transform: translate(-78%, -42%) rotate(-20deg);
+}
+#rei-studio .tableArt .deck:has(.verseCard:hover) .starboard {
+  transform: translate(-23%, -42%) rotate(19deg);
+}
+#rei-studio .tableArt .verseCard {
+  transform: translate(-50%, -52%) rotate(-3deg);
+  transition: transform 0.26s;
+  perspective: 1200px;
+  transform-style: preserve-3d;
+  display: block;
+}
+#rei-studio .tableArt .verseCard:hover,
+#rei-studio .tableArt .verseCard:focus-visible {
+  transform: translate(-50%, -56%) rotate(0) scale(1.035);
+}
+#rei-studio .tableArt .verseCard:focus-visible {
+  outline-offset: 5px;
+}
+#rei-studio .flipPaper,
+#rei-studio .inkFace,
+#rei-studio .reverseFace {
+  display: flex;
+  position: absolute;
+  inset: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: inherit;
+}
+#rei-studio .flipPaper {
+  transform-style: preserve-3d;
+  transition: transform 0.54s cubic-bezier(0.2, 0.68, 0.24, 1);
+}
+#rei-studio .verseCard[aria-pressed='true'] .flipPaper {
+  transform: rotateY(180deg);
+}
+#rei-studio .inkFace,
+#rei-studio .reverseFace {
+  backface-visibility: hidden;
+  box-shadow: 0 0.18cqw 0 #c99f66, 0 0.4cqw 0 #34231d, 0 1.4cqw 2.4cqw #071715cc,
+    inset 0 0 0 1px #fff7d4;
+  overflow: hidden;
+  border: 0.33cqw solid #f3dfac;
+}
+#rei-studio .inkFace {
+  color: #241d19;
+  background: #f5dfae;
+}
+#rei-studio .inkFace:after,
+#rei-studio .reverseFace:after {
+  content: '';
+  border: 1px solid #392e1b;
+  position: absolute;
+  inset: 1.55% 2.3%;
+  border-radius: 3%/2%;
+  pointer-events: none;
+}
+#rei-studio .inkFace .cardImage {
+  width: 92%;
+  height: 73%;
+  border-bottom: 1px solid currentColor;
+  display: block;
+  overflow: hidden;
+}
+#rei-studio .inkFace img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+#rei-studio .inkFace .lineTitle {
+  width: 100%;
+  font: italic 700 2.08cqw/1.22 Georgia, 'Times New Roman', serif;
+  letter-spacing: -0.04em;
+  margin-top: 3%;
+}
+#rei-studio .inkFace .cardResource {
+  font: bold clamp(12px, 1.38cqw, 15px) / 1.45 var(--book);
+  letter-spacing: 0.07em;
+  margin: 1% 0 2%;
+  color: #872c14;
+}
+#rei-studio .cardResource b {
+  font-size: 0.78em;
+  margin-inline: 0.19em;
+}
+#rei-studio .reverseFace {
+  background: radial-gradient(circle at center, #285551, #152e33);
+  color: #ffe2a4;
+  transform: rotateY(180deg);
+  gap: 2cqw;
+}
+#rei-studio .reverseFace:after {
+  border: 3px double #f5d99a;
+}
+#rei-studio .reverseFace b {
+  font: bold 3.1cqw/1.32 var(--book);
+}
+#rei-studio .reverseFace i {
+  font: 500 3cqw/1 Georgia;
+}
+#rei-studio .reverseFace span {
+  font-size: clamp(12px, 1.38cqw, 16px);
+  line-height: 1.8;
+  color: #fff0d2;
+}
+#rei-studio .reverseFace small {
+  font: 600 clamp(11px, 1.12cqw, 13px) / 1.5 var(--ui);
+  letter-spacing: 0.16em;
+}
+#rei-studio .tableArt .tactics {
+  position: absolute;
+  width: 87%;
+  top: 2.5cqw;
+  height: calc(100% - 44px - 5cqw);
+  left: 47%;
+  transform: translateX(-50%);
+  filter: drop-shadow(0 1.2cqw 1.2cqw #090a1790);
+}
+#rei-studio .tactics svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  transition: transform 0.26s;
+}
+#rei-studio .tactics:hover svg {
+  transform: translateY(-1%) scale(1.025);
+}
+#rei-studio .tableArt figcaption {
+  position: absolute;
+  left: 47%;
+  bottom: 2.18cqw;
+  transform: translateX(-50%);
+}
+#rei-studio .record .revealRule {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.68em;
+  color: #fbdea0;
+  font-size: clamp(12px, 1.48cqw, 16px);
+  white-space: nowrap;
+  padding-inline: 1em;
+  letter-spacing: 0.05em;
+  font-weight: 650;
+}
+#rei-studio .revealRule svg {
+  width: 1.22em;
+  transition: transform 0.25s;
+}
+#rei-studio .revealRule:hover svg {
+  transform: rotate(180deg);
+}
+#rei-studio .gameTabs,
+#rei-studio .bookTabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+#rei-studio .gameTabs {
+  border-top: 1px solid #d6b972;
+}
+#rei-studio .record .gameTabs button,
+#rei-studio .record .bookTabs button {
+  display: flex;
+  gap: 1.2cqw;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: clamp(14px, 1.75cqw, 18px);
+  transition: background-color 0.15s;
+}
+#rei-studio .gameTabs button[aria-pressed='true'] {
+  background: var(--gold);
+  color: #192d2b;
+}
+#rei-studio .gameTabs svg {
+  width: 1.64em;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.9;
+}
+#rei-studio .gameTabs small {
+  font: 700 clamp(12px, 1.4cqw, 16px) / 1.3 var(--mono);
+  letter-spacing: 0.07em;
+}
+#rei-studio :is(.gameTabs, .bookTabs) button:hover span {
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}
+#rei-studio .layout .engineeringShelves {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin: 1.55cqw -3.3cqw 0;
+  border-block: 1px solid #85877c;
+}
+#rei-studio .layout .engineeringShelves button {
+  font: 700 clamp(14px, 1.58cqw, 17px) / 1.5 var(--ui);
+  min-height: clamp(44px, 5.4cqw, 55px);
+}
+#rei-studio .layout .engineeringShelves button[aria-pressed='true'] {
+  color: #fff2d6;
+  background: var(--ink);
+  box-shadow: inset 0 3px var(--red);
+}
+#rei-studio .layout .engineeringShelves button:is(:hover, :focus-visible) {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+@container (max-width:650px) {
+  #rei-studio .layout .engineeringShelves {
+    order: 1;
+    margin: 0;
+  }
+}
+/* Domain breakpoints */
+@container (max-width:805px) {
+  #rei-studio .tableArt .deckBack,
+  #rei-studio .tableArt .verseCard {
+    width: 41%;
+  }
+  #rei-studio .inkFace .lineTitle {
+    font-size: 2.2cqw;
+  }
+  #rei-studio .tableArt figcaption {
+    bottom: 1.7cqw;
+  }
+  #rei-studio .gameCopy {
+    gap: 2.32cqw;
+  }
+  #rei-studio .gameSynopsis p {
+    line-height: 1.65;
+  }
+  #rei-studio .gameSynopsis .readOn {
+    margin-top: 1.26cqw;
+  }
+}
+@container (max-width:650px) {
+  #rei-studio .record .pickGlyph {
+    outline: 0;
+  }
+  #rei-studio .record .partPick {
+    font-size: 12px;
+    left: 3cqw;
+    bottom: 0.25em;
+    gap: 0.38em;
+  }
+  #rei-studio .record .draft .label {
+    left: 3.2cqw;
+    top: 2.75cqw;
+    font-size: 11px;
+    max-width: none;
+  }
+  #rei-studio .record .draft .index {
+    font-size: 11px;
+    bottom: 1.25em;
+    right: 3.2cqw;
+  }
+  #rei-studio .record .draft .monitor {
+    height: 83%;
+    width: 95%;
+    top: 47.5%;
+  }
+  #rei-studio .layout .copy {
+    padding: 2.6cqw 4cqw 0;
+    gap: 0.8cqw;
+  }
+  #rei-studio .record .readOn {
+    font-size: 14px;
+    gap: 0.63em;
+  }
+  #rei-studio .felt {
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr auto;
+  }
+  #rei-studio .tableEdge {
+    inset: 3.25cqw;
+  }
+  #rei-studio .tableArt {
+    order: 1;
+  }
+  #rei-studio .tableArt .deckBack,
+  #rei-studio .tableArt .verseCard {
+    width: min(42cqw, 175px);
+    left: 50%;
+    top: 48%;
+  }
+  #rei-studio .tableArt .chartTable {
+    left: 50%;
+    width: min(79cqw, 330px);
+    top: 51%;
+  }
+  #rei-studio .tableArt .deckBack {
+    border-width: 2px;
+  }
+  #rei-studio .inkFace,
+  #rei-studio .reverseFace {
+    border-width: 2px;
+  }
+  #rei-studio .inkFace .lineTitle {
+    font-size: clamp(13px, 3.9cqw, 17px);
+  }
+  #rei-studio .inkFace .cardResource {
+    font-size: 11px;
+    line-height: 1.3;
+  }
+  #rei-studio .reverseFace {
+    gap: clamp(8px, 2.5cqw, 16px);
+  }
+  #rei-studio .reverseFace b {
+    font-size: clamp(19px, 5.45cqw, 24px);
+  }
+  #rei-studio .reverseFace span {
+    font-size: 12px;
+  }
+  #rei-studio .reverseFace i {
+    font-size: 20px;
+  }
+  #rei-studio .tableArt .tactics {
+    width: min(88%, 360px);
+    left: 50%;
+    top: 1.6cqw;
+    height: calc(100% - 44px - 1.8cqw);
+  }
+  #rei-studio .gameShelf[data-active='1'] .tableArt .chartTable {
+    top: 45%;
+    height: 84%;
+    pointer-events: none;
+  }
+  #rei-studio .tableArt figcaption {
+    left: 50%;
+    bottom: 0;
+  }
+  #rei-studio .tableArt .revealRule {
+    font-size: 13px;
+  }
+  #rei-studio .gameCopy {
+    order: 2;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    padding: 0 8cqw max(20px, 5cqw);
+    gap: 2.3cqw 2cqw;
+  }
+  #rei-studio .gameName {
+    order: -1;
+  }
+  #rei-studio .gameName h1 {
+    font-size: clamp(30px, 9.8cqw, 43px);
+    line-height: 1.12;
+  }
+  #rei-studio .gameName div {
+    font-size: clamp(11px, 2.75cqw, 15px);
+    letter-spacing: 0.065em;
+    line-height: 1.25;
+    margin-top: 1.3cqw;
+  }
+  #rei-studio .gameSynopsis {
+    grid-column: 1/-1;
+  }
+  #rei-studio .gameSynopsis p {
+    max-width: none;
+    font-size: clamp(13px, 3.46cqw, 16px);
+    line-height: 1.64;
+  }
+  #rei-studio .crest {
+    justify-self: end;
+    text-align: right;
+    font-size: clamp(12px, 2.82cqw, 15px);
+    letter-spacing: 0.015em;
+    flex-direction: column;
+    gap: 0.25em;
+    align-items: flex-end;
+    white-space: nowrap;
+  }
+  #rei-studio .crest svg {
+    width: 2.5em;
+  }
+  #rei-studio .gameSynopsis .readOn {
+    margin: 0;
+  }
+  #rei-studio .gameTabs button,
+  #rei-studio .bookTabs button {
+    gap: 0.52em;
+    font-size: clamp(13px, 3.65cqw, 16px);
+  }
+  #rei-studio .gameTabs svg {
+    width: 1.37em;
+  }
+  #rei-studio .gameTabs small {
+    font-size: 11px;
+  }
+}
+/* The cat's shelf is a collection. The open book remains part of the room. */
+#rei-studio .record[data-part='1'] {
+  --grid: #25463f;
+  --wire: #ffdb89;
+  --display: #102a2b;
+}
+#rei-studio .record[data-part='2'] {
+  --grid: #373541;
+  --wire: #ffd1a8;
+  --display: #201b2c;
+}
+#rei-studio .catCabinet {
+  min-height: 0;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  background: #e5bf87;
+  position: relative;
+}
+#rei-studio .catCabinet header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 3cqw;
+  border-bottom: 0.8cqw solid #905539;
+  padding: 1.8cqw 5cqw 1.4cqw;
+  background: linear-gradient(100deg, #f6db9f, #ebbc84);
+  position: relative;
+}
+#rei-studio .catCabinet header:after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -0.79cqw;
+  width: 100%;
+  height: 0.3cqw;
+  background: #693b31;
+}
+#rei-studio .catCabinet h1 {
+  font: 800 4cqw/1.37 var(--ui);
+  margin: 0.22cqw 0 0;
+}
+#rei-studio .catCabinet header svg {
+  width: 20.3cqw;
+  min-width: 130px;
+  margin-bottom: -1.79cqw;
+}
+#rei-studio .catCabinet .volumes {
+  display: grid;
+  position: relative;
+  isolation: isolate;
+  min-height: 0;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 3.2cqw;
+  padding: 3.2cqw 5.25cqw 2.35cqw;
+  background: repeating-linear-gradient(
+      90deg,
+      #e9925e08 0 1px,
+      transparent 1px 10px
+    ),
+    linear-gradient(185deg, #251828, #492934 55%, #261b2c 100%);
+  box-shadow: inset 0 1.5cqw 3.6cqw #190f1c90;
+  color: #ffedc0;
+}
+#rei-studio .volumes:after {
+  position: absolute;
+  content: '';
+  z-index: -1;
+  inset: auto 0 0;
+  height: 8.5cqw;
+  background: linear-gradient(
+    0deg,
+    #351924 0%,
+    #49222a 74%,
+    #ad5332 74% 77%,
+    #e78b47 78% 82%,
+    #653726 82% 85%,
+    #804332 85% 100%
+  );
+  border-top: 2px solid #221423;
+}
+#rei-studio .catCabinet .volumes a {
+  display: grid;
+  min-height: 0;
+  grid-template-rows: auto 1fr auto;
+  justify-items: center;
+  align-items: center;
+  position: relative;
+  gap: 1.25cqw;
+}
+#rei-studio .volumes .typeTag {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  font: 650 clamp(13px, 1.6cqw, 17px) / 1.4 var(--ui);
+  color: #ffcf87;
+  letter-spacing: 0.12em;
+}
+#rei-studio .volumes .typeTag:before {
+  content: '';
+  display: inline-block;
+  width: 0.55em;
+  height: 0.55em;
+  background: currentColor;
+  transform: rotate(45deg);
+}
+#rei-studio .volumes .sleeve {
+  display: block;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: 85%;
+  aspect-ratio: 0.755;
+  background: #fff1d3;
+  box-shadow: -0.25cqw 0.23cqw #cab58f, -0.48cqw 0.43cqw #f3dfbd,
+    -0.59cqw 0.55cqw #885735, -0.85cqw 0.83cqw 0.8cqw #0c0912d9;
+  transition: transform 0.23s;
+}
+#rei-studio .sleeve:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    #18152863,
+    transparent 4%,
+    #ffffff2e 6%,
+    transparent 7%,
+    transparent 98%,
+    #26182754
+  );
+  pointer-events: none;
+}
+#rei-studio .sleeve img,
+#rei-studio .sleeve svg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+#rei-studio .blossomSleeve span {
+  position: absolute;
+  bottom: 7%;
+  left: 12%;
+  writing-mode: vertical-rl;
+  color: #18151a;
+  background: #fef2df;
+  outline: 1px solid #191926;
+  outline-offset: -0.3cqw;
+  font: 800 2.45cqw/1.06 var(--book);
+  letter-spacing: 0.07em;
+  padding: 0.75cqw;
+}
+#rei-studio .stageSleeve b {
+  position: absolute;
+  top: 7%;
+  left: 10%;
+  font: 900 italic 5.5cqw/1 Georgia, serif;
+  letter-spacing: -0.08em;
+  transform: rotate(-9deg);
+  color: #171827;
+}
+#rei-studio .volumes .spineTitle {
+  font: 750 clamp(15px, 1.95cqw, 21px) / 1.4 var(--ui);
+  letter-spacing: 0.02em;
+  padding-top: 1.45cqw;
+}
+#rei-studio .spineTitle:after {
+  content: '↗';
+  font-family: var(--mono);
+  margin-left: 0.7em;
+  color: #ffbf82;
+}
+#rei-studio .volumes a:is(:hover, :focus-visible) .sleeve {
+  transform: translateY(-1.2cqw) rotate(-2deg);
+}
+#rei-studio .volumes a:is(:hover, :focus-visible) .spineTitle {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+#rei-studio .volumes .sleeve.dustSleeve {
+  aspect-ratio: 225/347;
+  background: #483e36;
+}
+#rei-studio .catCabinet .volumes .dustSleeve {
+  background-size: 373.333% 104%;
+  background-position: 74.96% 92%;
+  background-repeat: no-repeat;
+}
+@container (max-width:650px) {
+  #rei-studio .catCabinet header {
+    padding: 4cqw 5cqw 2.9cqw;
+  }
+  #rei-studio .catCabinet header svg {
+    min-width: 0;
+    width: 31cqw;
+    margin-bottom: -3cqw;
+  }
+  #rei-studio .catCabinet h1 {
+    font-size: clamp(26px, 7cqw, 34px);
+    margin-top: 1cqw;
+  }
+  #rei-studio .catCabinet .volumes {
+    grid-template-columns: 1fr;
+    grid-template-rows: repeat(4, minmax(0, 1fr));
+    gap: 0;
+    padding: 0 6cqw;
+  }
+  #rei-studio .catCabinet .volumes:after {
+    display: none;
+  }
+  #rei-studio .catCabinet .volumes a {
+    display: grid;
+    grid-template-columns: 32% 1fr;
+    grid-template-rows: 1fr 1.2fr;
+    justify-items: start;
+    gap: 0.65em 6cqw;
+    border-bottom: 1px solid #e7bd8480;
+    text-align: left;
+  }
+  #rei-studio .volumes .sleeve {
+    grid-row: 1/-1;
+    align-self: center;
+    justify-self: center;
+    grid-column: 1;
+    height: 76%;
+    width: auto;
+    max-width: 100%;
+    max-height: 140px;
+  }
+  #rei-studio .volumes .typeTag {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: end;
+  }
+  #rei-studio .volumes .spineTitle {
+    grid-column: 2;
+    grid-row: 2;
+    align-self: start;
+    padding-top: 0;
+    font-size: clamp(17px, 4.7cqw, 22px);
+  }
+  #rei-studio .blossomSleeve span {
+    font-size: clamp(11px, 2.4cqw, 13px);
+  }
+  #rei-studio .stageSleeve b {
+    font-size: clamp(20px, 6.1cqw, 28px);
+  }
+}
+#rei-studio .volumes .pixSleeve {
+  background: #9be0d3;
+}
+#rei-studio .pixSleeve .shutter {
+  transition: transform 0.26s;
+}
+#rei-studio .catCabinet header svg path:nth-of-type(3) {
+  transform-origin: 38px 28px;
+  transition: transform 0.46s;
+}
+#rei-studio
+  .catCabinet:has(.volumes a:is(:hover, :focus-visible))
+  header
+  svg
+  path:nth-of-type(3) {
+  transform: rotate(14deg);
+}
+#rei-studio
+  .catCabinet:has(.volumes a:is(:hover, :focus-visible))
+  header
+  svg
+  path:nth-of-type(4) {
+  transform: scaleY(2);
+  transform-origin: 50% 21px;
+}
+#rei-studio .volumes a:is(:hover, :focus-visible) .shutter {
+  transform: translateX(-15px);
+}
+@container (min-width:651px) {
+  #rei-studio .catCabinet .volumes {
+    --shelfEdge: max(56px, 8.5cqw);
+    padding: 1.5cqw 5.25cqw 0;
+  }
+  #rei-studio .catCabinet .volumes:after {
+    height: var(--shelfEdge);
+  }
+  #rei-studio .catCabinet .volumes a {
+    grid-template-rows: 1fr auto var(--shelfEdge);
+    gap: 0;
+  }
+  #rei-studio .catCabinet .volumes .typeTag {
+    align-self: center;
+    padding-top: 1.2cqw;
+  }
+  #rei-studio .volumes .sleeve {
+    width: 96%;
+    transform: translateY(0.16cqw);
+  }
+  #rei-studio .volumes .spineTitle {
+    padding-top: 2.1cqw;
+  }
+  #rei-studio .volumes .sleeve.dustSleeve {
+    width: 82.46%;
+  }
+  #rei-studio .blossomSleeve span {
+    font-size: 2.06cqw;
+  }
+  #rei-studio .stageSleeve b {
+    font-size: 4.41cqw;
+  }
+  #rei-studio .layout article {
+    padding-top: 3cqw;
+  }
+  #rei-studio .layout h1 {
+    margin: 0.72cqw 0 1.67cqw;
+  }
+  #rei-studio .layout .copy {
+    gap: 1.03cqw;
+    padding: 1.34cqw 0;
+  }
+  #rei-studio .layout .picker button {
+    padding-top: 1.45cqw;
+    padding-bottom: 1.45cqw;
+  }
+}
+@container (max-width:650px) {
+  #rei-studio .volumes .sleeve {
+    max-height: 112px;
+    height: 80%;
+  }
+  #rei-studio .record .draft .monitor {
+    height: 78%;
+    top: 46.5%;
+  }
+}
+#rei-studio[lang='en'] .layout h1 {
+  letter-spacing: -0.046em;
+}
+#rei-studio[lang='en'] .layout .copy p {
+  line-height: 1.53;
+}
+#rei-studio[lang='en'] .layout .picker button {
+  grid-template-columns: 3.22em 1fr auto;
+}
+#rei-studio[lang='en'] .gameName h1 {
+  font: 700 6cqw/1.01 Georgia, serif;
+  letter-spacing: -0.052em;
+  white-space: normal;
+  text-wrap: balance;
+}
+#rei-studio[lang='en'] .gameShelf[data-active='1'] .gameName h1 {
+  font-size: 6.35cqw;
+  letter-spacing: 0.018em;
+}
+#rei-studio[lang='en'] .gameSynopsis p {
+  line-height: 1.55;
+}
+@container (max-width:650px) {
+  #rei-studio[lang='en'] .gameName h1 {
+    font-size: clamp(25px, 7.52cqw, 39px);
+  }
+  #rei-studio[lang='en'] .gameShelf[data-active='1'] .gameName h1 {
+    font-size: clamp(26px, 7.7cqw, 39px);
+    letter-spacing: 0.012em;
+  }
+  #rei-studio[lang='en'] .gameCopy {
+    grid-template-columns: 1.08fr 1fr;
+  }
+  #rei-studio[lang='en'] .gameCopy .crest {
+    white-space: normal;
+    text-wrap: balance;
+    letter-spacing: 0;
+  }
+  #rei-studio[lang='en'] .gameType {
+    max-width: 100%;
+  }
+}
+
+@container (max-width:410px) {
+  #rei-studio[lang='en'] .gameTabs small {
+    display: none;
+  }
+}
+
+#rei-studio .os-motion > .paneHead {
+  background: var(--night);
+}
+#rei-studio .record .layout,
+#rei-studio .record .gameShelf,
+#rei-studio .record .catCabinet {
+  min-height: min(56cqw, 765px);
+}
+#rei-studio .field-heading {
+  outline: 0;
+}
+#rei-studio .volumes .sleeve.dustSleeve {
+  background-image: url(/studio/jacket.webp);
+}
+#rei-studio .volumes a {
+  cursor: pointer;
+  color: inherit;
+}
+#rei-studio .layout .draft .partPick {
+  min-height: 44px;
+}
+#rei-studio .catCabinet .volumes a[aria-current] {
+  outline-offset: 4px;
+  outline: 1px dashed currentColor;
+}
+#rei-studio[lang='en'] .layout h1 {
+  font-size: 4.05cqw;
+}
+#rei-studio[lang='en'] .layout .title h1:after {
+  width: 0.32em;
+}
+#rei-studio .layout .draft {
+  min-height: 320px;
+}
+#rei-studio .gameShelf .deckBack,
+#rei-studio .gameShelf .verseCard {
+  max-height: 90%;
+}
+#rei-studio .tableArt .tactics svg {
+  height: 100%;
+  max-height: 100%;
+}
+#rei-studio .os-actions button {
+  min-height: 44px;
+  min-width: 4em;
+}
+#rei-studio .layout .copy .readOn {
+  align-self: flex-start;
+}
+#rei-studio .record .layout .picker button {
+  padding-block: 1.16cqw;
+}
+#rei-studio .layout .copy p {
+  max-width: 41em;
+}
+#rei-studio .layout .picker .more-drawings {
+  display: flex;
+  font-size: 0.89em;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 46px;
+  border-top: 1px solid #85877c;
+  padding: 0 3.3cqw;
+}
+#rei-studio .layout .picker .more-drawings:hover {
+  text-decoration: underline;
+}
+#rei-studio .gameShelf .gameTabs button {
+  min-width: 0;
+}
+#rei-studio .gameShelf .revealRule {
+  min-height: 44px;
+}
+@container (max-width:650px) {
+  #rei-studio .record .layout .draft {
+    min-height: clamp(240px, 62cqw, 325px);
+  }
+  #rei-studio .gameShelf .tableArt {
+    min-height: clamp(315px, 77cqw, 376px);
+  }
+  #rei-studio .layout .copy .readOn {
+    margin-top: 0;
+  }
+  #rei-studio .layout .picker {
+    margin: 0;
+  }
+  #rei-studio[lang='en'] .record .layout h1 {
+    font-size: clamp(19px, 5.4cqw, 27px);
+  }
+  #rei-studio .layout .title > .code {
+    white-space: nowrap;
+  }
+  #rei-studio .record .catCabinet .volumes {
+    grid-auto-rows: minmax(116px, 1fr);
+  }
+  #rei-studio .catCabinet .volumes .sleeve {
+    min-height: 92px;
+  }
+  #rei-studio .catCabinet .volumes a {
+    min-height: 120px;
+  }
+  #rei-studio .record .gameTabs button {
+    padding-inline: 2vw;
+    gap: 0.48em;
+    white-space: normal;
+    font-size: 15px;
+  }
+  #rei-studio .layout .picker .more-drawings {
+    padding: 0 4cqw;
+  }
+}
+@container (max-width:430px) {
+  #rei-studio[lang='en'] .record .layout .title .code {
+    font-size: 10px;
+  }
+  #rei-studio[lang='en'] .record .gameCopy .crest svg {
+    display: none;
+  }
+  #rei-studio .gameShelf .tableArt .verseCard,
+  #rei-studio .gameShelf .tableArt .deckBack {
+    width: min(46%, 154px);
+  }
+  #rei-studio .catCabinet .volumes .spineTitle {
+    font-size: 15px;
+  }
+  #rei-studio .catCabinet .volumes .typeTag {
+    font-size: 13px;
+  }
+}
+
+#rei-studio .field-heading:focus {
+  outline: none;
+}
+#rei-studio .volumes .stageSleeve b {
+  color: #ffedd4;
+  text-shadow: 0.045em 0.045em 0 #181520;
+}
+@container (max-width:650px) {
+  #rei-studio[lang='en'] .layout .title > .code {
+    display: none;
+  }
+  #rei-studio .record .layout .title {
+    min-height: 54px;
+  }
+  #rei-studio .record .layout .title .field-heading:after {
+    display: none;
+  }
+  #rei-studio .gameShelf .tableArt {
+    min-height: clamp(330px, 86cqw, 402px);
+  }
+  #rei-studio .gameShelf .tableArt .verseCard,
+  #rei-studio .gameShelf .tableArt .deckBack {
+    top: 44%;
+    width: min(42cqw, 175px);
+  }
+  #rei-studio .tableArt figcaption {
+    bottom: 0.2em;
+  }
+}

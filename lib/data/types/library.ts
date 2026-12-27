@@ -23,6 +23,8 @@ export type LibraryCategory =
   | 'Case Study'
   | 'Games'
   | 'Essays'
+  | 'Localization'
+  | 'Design'
 
 export type LibraryHeroSlide =
   | {

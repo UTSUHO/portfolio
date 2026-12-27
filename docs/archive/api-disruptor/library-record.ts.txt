@@ -1,0 +1,84 @@
+  {
+    id: 'lib-05',
+    slug: 'api-disruptor',
+    number: '05',
+    title: 'API-Disruptor',
+    subtitle:
+      'A developer tool for stress-testing REST APIs with configurable disruption patterns.',
+    summary:
+      'API-Disruptor is a lightweight developer tool that lets engineers inject latency, errors, and jitter into local REST API calls to observe how clients behave under failure.',
+    date: '2022',
+    year: 2022,
+    type: 'library',
+    category: 'Research Notes',
+    status: 'published',
+    role: 'Solo Engineer',
+    duration: '3 Months',
+    stack: ['TypeScript', 'Node.js', 'React'],
+    tags: ['INTEREST', 'FULLSTACK'],
+    thumbnail: '/images/works/Api-Disruptor.png',
+    heroVisual: '/images/works/Api-Disruptor.png',
+    heroSlides: [
+      {
+        type: 'image',
+        src: '/images/works/Api-Disruptor.png',
+        alt: 'API-Disruptor tool'
+      }
+    ],
+    sections: [
+      {
+        id: 'overview',
+        number: '01',
+        title: 'Overview',
+        body: 'API-Disruptor is a lightweight developer tool that lets engineers inject latency, errors, and jitter into local REST API calls to observe how clients behave under failure.'
+      },
+      {
+        id: 'scenario',
+        number: '02',
+        title: 'Scenario',
+        body: 'Testing distributed failure modes locally usually requires heavy infrastructure. Small teams need a fast, configurable way to simulate bad network behavior without deploying a chaos platform.'
+      },
+      {
+        id: 'solution',
+        number: '03',
+        title: 'Solution',
+        body: 'Created a local proxy server with a declarative rule engine. Rules define match conditions, disruption types, and probability curves. A small React dashboard visualizes live request outcomes.'
+      },
+      {
+        id: 'architecture',
+        number: '04',
+        title: 'Architecture',
+        body: 'The tool is composed of a local proxy, rule engine, dashboard, and config layer.',
+        bullets: [
+          'Proxy: Node.js HTTP interceptor.',
+          'Engine: Rule matcher + disruption scheduler.',
+          'Dashboard: React + real-time event stream.',
+          'Config: YAML/JSON rule files.'
+        ],
+        diagram:
+          'Flow: Capture Request → Match Rules → Apply Disruption → Forward → Log Outcome'
+      },
+      {
+        id: 'challenges',
+        number: '05',
+        title: 'Challenges',
+        body: 'Three design constraints kept the tool usable and safe.',
+        bullets: [
+          'Keeping latency injection deterministic enough for reproducible tests.',
+          'Designing a rule syntax that is expressive but not overwhelming.',
+          'Avoiding side effects on non-target requests.'
+        ]
+      },
+      {
+        id: 'outcome',
+        number: '06',
+        title: 'Outcome',
+        body: 'Functional prototype capable of injecting latency, HTTP errors, and timeout failures. Used internally to harden client retry logic.'
+      }
+    ],
+    related: [
+      { type: 'project', key: '11' },
+      { type: 'library', key: 'codequeen' },
+      { type: 'library', key: 'touhou-m1-comedy-series' }
+    ]
+  },

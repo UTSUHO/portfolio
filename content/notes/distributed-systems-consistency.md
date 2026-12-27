@@ -1,8 +1,8 @@
 # CAP 权衡
 
-Consistency in distributed systems is not a binary property. It is a spectrum of guarantees, each with different costs and failure modes.
+分布式系统提供的一致性保证有很多种。不同的保证对应不同的代价和出错方式。
 
-CAP theorem states that a distributed data store cannot simultaneously guarantee consistency, availability, and partition tolerance. Since partitions are unavoidable, the real choice is between consistency and availability.
+CAP 定理讨论的是网络出现分区时，分布式数据存储能否同时保证线性一致性与可用性。两部分节点彼此失去联系后，如果都需要继续响应请求，就可能有读操作看不到另一边刚完成的写入。
 
 ```
 C -- A -- P
@@ -10,7 +10,7 @@ C -- A -- P
 +---------+
 ```
 
-But this framing is too coarse. Modern systems rarely choose at the system level. They choose per operation.
+把这个问题放回产品里，我更愿意逐个操作地判断。一次读取可以容忍多久的延迟？一次更新又需要谁确认？
 
 ---
 
@@ -18,32 +18,32 @@ But this framing is too coarse. Modern systems rarely choose at the system level
 
 ### 强一致性
 
-Every read sees the most recent write. Simple to reason about, expensive to implement across regions.
+以线性一致性为例，读操作要能看到在它开始前已经完成的写入。对于开发者，这种行为比较容易理解。跨地域协调时，代价也相应增加。
 
 ### 最终一致性
 
-Reads may return stale data, but all replicas converge. This is the default for many large-scale systems.
+读操作可能暂时返回旧数据。新的写入停止后，只要更新能继续传播，副本最终就会收敛。
 
 ### 因果一致性
 
-Operations that are causally related are seen in order. Independent operations may be reordered. This offers a middle ground that matches human intuition about cause and effect.
+有因果关系的操作需要按顺序被观察到。彼此独立的操作可以有不同的顺序。先有提问，再有回答，这和我们对事件先后的直觉很接近。
 
 ---
 
 # 实际影响
 
-When designing a system, ask:
+设计时我会问自己几个问题。
 
-- What is the cost of stale data?
-- Can the user tolerate temporary inconsistency?
-- Is there a single source of truth, or many reconciled views?
+- 读到旧数据会造成多大的损失？
+- 用户能接受多长时间的不一致？
+- 哪一份记录是权威来源？是否有多份视图需要对账？
 
-> The best consistency model is the weakest one your product can tolerate.
+> 先找出产品真正需要的保证，再为这些保证付出成本。
 
 ---
 
 # 延伸阅读
 
-- Designing Data-Intensive Applications by Martin Kleppmann
-- Spanner: Google's Globally-Distributed Database
-- Dynamo: Amazon's Highly Available Key-value Store
+- Martin Kleppmann，《Designing Data-Intensive Applications》
+- Spanner: Google’s Globally-Distributed Database
+- Dynamo: Amazon’s Highly Available Key-value Store

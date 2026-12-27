@@ -29,6 +29,4 @@ export {
   getLibraryEntriesByStatus
 } from './data/library'
 
-export { experience, skills, experienceProfiles } from './data/resume'
-
 export { slugify } from './data/types'

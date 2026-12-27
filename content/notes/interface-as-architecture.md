@@ -1,35 +1,35 @@
 # 01 / 结构先于样式
 
-Interfaces are often treated as decoration applied after the structure is finished. A better analogy is architecture: the interface is the load-bearing surface through which users understand and operate the system.
+人们常在结构定下来以后才开始考虑界面的样子。做得越久，我越觉得界面设计和建筑设计有相通之处。使用者要通过眼前这层结构，理解和操作背后的系统。
 
-Good interface design begins with the underlying structure. What are the entities? What are their relationships? What actions are possible? Only after answering these questions does visual form become meaningful.
+设计开始时，我先问几个问题。系统里有哪些对象？它们之间有什么关系？用户能做哪些操作？想清楚以后，视觉形式才有依据。
 
 ---
 
 # 02 / 工业界面
 
-Industrial control panels are a useful reference. They are dense, hierarchical, and unapologetically functional. Every element exists because an operator needs it.
+工业控制面板对我很有启发。信息密度高，层级明确，面板上每一项都对应操作者的具体需要。
 
-- Borders define zones
-- Labels identify functions
-- Color indicates state
-- Repetition creates rhythm
+- 边框划分区域。
+- 标签标出功能。
+- 颜色说明状态。
+- 重复排列形成节奏。
 
-> An interface should feel like a room you can walk through, not a poster you read.
+> 我希望人能像走进一个房间那样进入界面，知道自己在哪里，下一步可以往哪儿走。
 
 ---
 
 # 03 / 隐喻的应用
 
-For this portfolio, the design system borrows from control panels:
+设计这个作品集时，我借用了控制面板的几种做法。
 
-- Fixed status bars provide global context
-- A 12-column grid creates predictable spatial relationships
-- Panels and dividers replace cards and shadows
-- Motion is limited to state changes and reveals
+- 固定状态栏，保留全局信息。
+- 用十二列网格给不同区域安排稳定的位置。
+- 用面板和分隔线区分内容。
+- 在状态变化和内容显现时使用动效。
 
 ---
 
 # 04 / 结语
 
-When interface and architecture are aligned, the result feels inevitable. Every decision has a reason, and every element has a place.
+当界面与系统结构相互吻合时，每一次排布都有了理由，每一个元素都能找到合适的位置。

@@ -1,90 +1,100 @@
 'use client'
 
-import { ReactNode } from 'react'
-import { NoteEntry } from '@/lib/data'
-import { Heading, NoteFrontmatter } from '@/lib/markdown'
-import ArticleMeta from './article-meta'
-import ArticleTitle from './article-title'
-import ArticleLead from './article-lead'
-import CoverImage from './cover-image'
-import TocPanel from '../../components/toc-panel'
-import Panel from '../../components/panel'
-import BottomNoteNav from './bottom-note-nav'
-
-interface NoteReaderProps {
-  meta: NoteEntry
-  frontmatter: NoteFrontmatter
-  headings: Heading[]
-  children: ReactNode
-  related?: ReactNode
-  prev: NoteEntry | null
-  next: NoteEntry | null
-}
+import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { type Locale, local } from '@/lib/locale'
+import type { Heading } from './blocks'
+import ReadingProgress from '@/app/components/sidebar-visual'
+import { readingLine, readingPercent } from './progress'
 
 export default function NoteReader({
-  meta,
-  frontmatter,
+  lang,
   headings,
-  children,
-  related,
-  prev,
-  next
-}: NoteReaderProps) {
-  const title = frontmatter.titleZh || meta.titleZh || meta.title
-  const displayTitle = frontmatter.title || meta.title
-  const category = (frontmatter.category || meta.category) as string
-  const date = frontmatter.date || meta.date
-  const readingTime = frontmatter.readingTime || meta.readingTime
-  const coverImage = frontmatter.coverImage || meta.coverImage
-  const excerpt = frontmatter.excerpt || meta.excerpt
-
-  const tocItems = headings.map((heading) => ({
-    id: heading.id,
-    number: String(headings.indexOf(heading) + 1).padStart(2, '0'),
-    title: heading.text
-  }))
-
+  children
+}: {
+  lang: Locale
+  headings: Heading[]
+  children: ReactNode
+}) {
+  const grid = useRef<HTMLDivElement>(null)
+  const [current, setCurrent] = useState('')
+  const [percent, setPercent] = useState(0)
+  useEffect(() => {
+    const container = grid.current
+    const body = container?.querySelector<HTMLElement>('.note-body')
+    if (!container || !body) return
+    let timer = 0
+    const mapped = Array.from(
+      body.querySelectorAll<HTMLElement>('[data-section]')
+    )
+    let positions: number[] = []
+    function measure() {
+      const top = body!.getBoundingClientRect().top
+      positions = mapped.map(node => node.getBoundingClientRect().top - top)
+      update()
+    }
+    function reading() {
+      timer = 0
+      const { top, height } = body!.getBoundingClientRect()
+      const line = readingLine(innerHeight) - top
+      let section = positions.length - 1
+      while (section >= 0 && positions[section] > line) section--
+      setCurrent(mapped[section]?.id ?? '')
+      setPercent(readingPercent(top, height, innerHeight))
+    }
+    function update() {
+      if (!timer) timer = requestAnimationFrame(reading)
+    }
+    function restoreHeading() {
+      let hash = location.hash.slice(1)
+      try {
+        hash = decodeURIComponent(hash)
+      } catch {
+        /* Unrecognized URI fragments leave the reader at the top. */
+      }
+      const old = headings.find(h => h.alias === hash)
+      if (hash && old) {
+        history.replaceState(history.state, '', '#' + old.id)
+        window.dispatchEvent(new Event('rei:options'))
+        document.getElementById(old.id)?.scrollIntoView({ behavior: 'instant' })
+      }
+      update()
+    }
+    measure()
+    restoreHeading()
+    const observer = new ResizeObserver(measure)
+    observer.observe(container)
+    observer.observe(body)
+    window.addEventListener('pageshow', measure)
+    window.addEventListener('hashchange', restoreHeading)
+    window.addEventListener('scroll', update, { passive: true })
+    window.addEventListener('resize', measure)
+    return () => {
+      observer.disconnect()
+      cancelAnimationFrame(timer)
+      window.removeEventListener('pageshow', measure)
+      window.removeEventListener('hashchange', restoreHeading)
+      window.removeEventListener('scroll', update)
+      window.removeEventListener('resize', measure)
+    }
+  }, [headings])
+  const title = local(lang, '本文目录', 'Contents')
   return (
-    <article className="grid grid-cols-1 lg:grid-cols-[1fr_280px] gap-6 items-start">
-      <div className="min-w-0">
-        <header className="mb-10 space-y-6">
-          <ArticleMeta
-            date={date}
-            category={category}
-            readingTime={readingTime}
-          />
-          <ArticleTitle title={displayTitle} titleZh={title} />
-          <ArticleLead>{excerpt}</ArticleLead>
-          {coverImage && (
-            <CoverImage src={coverImage} alt={title || displayTitle} />
-          )}
-        </header>
-
-        <div className="max-w-[780px]">{children}</div>
-
-        {related}
-
-        <BottomNoteNav prev={prev} next={next} />
-      </div>
-
-      <aside
-        className="order-first lg:order-none lg:sticky lg:top-[calc(var(--height-status)+24px)] lg:max-h-[calc(100vh-var(--height-status)-48px)] lg:overflow-y-auto space-y-4"
-      >
-        <Panel title="TAGS">
-          <div className="flex flex-wrap gap-2 p-4">
-            {meta.tags.map((tag) => (
-              <span
-                key={tag}
-                className="text-[10px] font-mono uppercase tracking-wider border border-border px-2 py-1 text-text-secondary"
-              >
-                [{tag}]
-              </span>
-            ))}
-          </div>
-        </Panel>
-
-        <TocPanel items={tocItems} title="TABLE OF CONTENTS" />
-      </aside>
-    </article>
+    <div className="reader-grid" ref={grid}>
+      <nav className="reader-toc" aria-label={title}>
+        <span>{title}</span>
+        {headings.map(h => (
+          <a
+            href={'#' + h.id}
+            key={h.id}
+            data-level={h.level}
+            aria-current={current === h.id ? 'location' : undefined}
+          >
+            {h.text}
+          </a>
+        ))}
+      </nav>
+      <ReadingProgress lang={lang} percent={percent} />
+      {children}
+    </div>
   )
 }

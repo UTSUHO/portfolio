@@ -5,7 +5,7 @@ export default function NotesHero() {
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-0 border border-border bg-bg-primary">
       <div className="p-6 lg:p-8 border-b lg:border-b-0 lg:border-r border-border">
         <div className="text-xs font-mono uppercase tracking-wider text-text-secondary mb-6">
-          // NOTES INDEX
+          {'//'} NOTES INDEX
         </div>
         <h1 className="font-display text-5xl lg:text-6xl font-medium text-text leading-none mb-8">
           THOUGHTS

@@ -1,4 +1,14 @@
-左侧导航栏背景色随 Section 动态变化的布局设计
+# 左侧导航栏背景色随 Section 动态变化的布局设计
+
+> ⚠️ **实现状态：未实装（保留为预留方案）。**
+> 当前 `SidebarVisual`（`app/components/sidebar-visual.tsx`）的实际实现为：64px 透明固定栏 + 竖排标签 `REI_UTSUHO_SYS // VISUAL_MODULE` + difference 混合边线 + 仅 notes 详情页的阅读进度条。
+> 本文档描述的 IntersectionObserver 颜色联动方案未实现，但 `Section` 组件（`app/_components/section.tsx`）仍输出 `data-section-id` / `data-section-color` 属性作为未来钩子。
+> 现行设计规范见根目录 `websiteDesign.md`。
+
+---
+
+原始设计方案如下：
+
 1. 需求概述
 左侧导航栏与主内容区各 Section 的 边框互不覆盖（垂直 border-right 与水平 border-top 完整显示）。
 

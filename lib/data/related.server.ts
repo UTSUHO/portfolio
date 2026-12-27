@@ -1,40 +1,31 @@
 import 'server-only'
-import { getProjectById } from './projects'
-import { getLibraryEntryBySlug } from './library'
-import { getNoteBySlug } from './notes'
-import { ContentType, RelatedRef } from './related'
+import { workById, type Work } from './works'
+import { getLibraryEntryBySlug, type LibraryRecord } from './library'
+import { getNoteBySlug, type NoteEntry } from './notes'
+import type { ContentType, RelatedRef } from './related'
 
 export type RelatedItem =
-  | { type: 'project'; data: NonNullable<ReturnType<typeof getProjectById>> }
-  | {
-      type: 'library'
-      data: NonNullable<ReturnType<typeof getLibraryEntryBySlug>>
-    }
-  | { type: 'note'; data: NonNullable<ReturnType<typeof getNoteBySlug>> }
+  | { type: 'project'; data: Work }
+  | { type: 'library'; data: LibraryRecord }
+  | { type: 'note'; data: NoteEntry }
 
 export function resolveRelated(refs: RelatedRef[]): RelatedItem[] {
-  return refs
-    .map((ref): RelatedItem | null => {
-      switch (ref.type) {
-        case 'project': {
-          const data = getProjectById(ref.key)
-          return data ? { type: 'project', data } : null
-        }
-        case 'library': {
-          const data = getLibraryEntryBySlug(ref.key)
-          return data ? { type: 'library', data } : null
-        }
-        case 'note': {
-          const data = getNoteBySlug(ref.key)
-          return data ? { type: 'note', data } : null
-        }
-        default: {
-          const _exhaustive: never = ref.type
-          return null
-        }
+  return refs.map((ref): RelatedItem => {
+    switch (ref.type) {
+      case 'project':
+        return { type: 'project', data: workById(ref.key) }
+      case 'library': {
+        const data = getLibraryEntryBySlug(ref.key)
+        if (!data) throw new Error('Missing library item ' + ref.key)
+        return { type: 'library', data }
       }
-    })
-    .filter((item): item is RelatedItem => item !== null)
+      case 'note': {
+        const data = getNoteBySlug(ref.key)
+        if (!data) throw new Error('Missing note ' + ref.key)
+        return { type: 'note', data }
+      }
+    }
+  })
 }
 
 export function getRelatedLabel(type: ContentType): string {

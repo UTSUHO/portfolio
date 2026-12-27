@@ -1,34 +1,34 @@
 # 01 / 设计概要
 
-The Mead-of-Poetry board game prototype is now mechanically complete. This marks the end of the core design phase and the beginning of structured playtesting.
+《诗之蜜酒》的核心机制已经做完。接下来可以围绕明确的问题，组织一轮轮试玩。
 
-Players are poets competing to compose the most powerful stanzas. The core loop is simple:
+每位玩家都是一名诗人。要比对手先写完三节诗，一回合里需要做这些事。
 
-1. Draft verse cards
-2. Build meter patterns
-3. Invoke rhetorical devices
-4. Score completed stanzas
+1. 挑选诗句卡。
+2. 把诗句排成韵律。
+3. 触发修辞效果。
+4. 结算写完的诗节。
 
 ---
 
 # 02 / 独特之处
 
-Most resource-management games use wood, stone, or gold. Mead-of-Poetry uses language. Each card is both a resource and a piece of text. This means the theme is not painted on top of the mechanics; it is the mechanics.
+在很多资源管理游戏里，玩家收集木材、石头或金币。《诗之蜜酒》里，玩家收集的是语言。同一张牌既要放进诗里读，也要算进手头的资源。为了一点记忆留下的那句话，可能会决定整节诗的走向。
 
-> A card that reads "The raven's wing" is not just +1 memory. It is also the thing you are writing.
+> 「The raven’s wing」让你多一点记忆。读到这里时，你写的诗里也有了渡鸦的翅膀。
 
 ---
 
 # 03 / 测试结果
 
-After thirty sessions, the strongest feedback was about clarity. Players loved the concept but needed clearer signals for device triggers. The next iteration will focus on:
+三十场试玩里，玩家很喜欢选诗句和组合诗句，却常常拿不准修辞效果什么时候可以发动。我准备先改三个地方。
 
-- Better device iconography
-- A reference sheet that does not overwhelm
-- Smaller starting hand to reduce analysis paralysis
+- 重画修辞效果的触发图标。
+- 做一张简明速查表，把最常查的规则放在手边。
+- 减少起手牌，让第一次选牌更容易。
 
 ---
 
 # 04 / 下一步
 
-The prototype will enter a revision pass, then art direction begins. The goal is a print-and-play release before pursuing manufacturing.
+原型还要再改一轮，接着才进入美术设计。我希望先做出可以自行打印的试玩版本，再考虑生产。

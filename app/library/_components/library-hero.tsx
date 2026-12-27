@@ -30,7 +30,7 @@ export default function LibraryHero() {
       {/* IntroPanel */}
       <div className="lg:col-span-4 p-6 lg:p-8 border-b lg:border-b-0 lg:border-r border-border">
         <div className="text-xs font-mono uppercase tracking-wider text-text-secondary mb-6">
-          // LIBRARY INDEX
+          {'//'} LIBRARY INDEX
         </div>
         <h1 className="font-display text-5xl lg:text-6xl font-medium text-text leading-none mb-8">
           ENGINEERING

@@ -1,121 +1,33 @@
-"use client";
-
-import Link from "next/link";
-import { useState } from "react";
-import { usePathname } from "next/navigation";
-import { Grip } from "lucide-react";
-import {
-  Sheet,
-  SheetTrigger,
-  SheetContent,
-  SheetHeader,
-  SheetTitle,
-} from "@/components/ui/sheet";
+'use client'
+import { usePathname } from 'next/navigation'
+import { local, pathFor, word, type Locale } from '@/lib/locale'
 
 const tabs = [
-  { href: "/", label: "HOME", anchor: "dashboard" },
-  { href: "/projects", label: "PROJECTS"},
-  { href: "/resume", label: "RESUME" },
-  { href: "/library", label: "LIBRARY" },
-  { href: "/notes", label: "NOTES" },
-];
+  ['/', ['工作室', 'Studio']],
+  ['/projects', ['作品目录', 'Works']],
+  ['/library', ['资料库', 'Library']],
+  ['/notes', ['笔记', 'Notes']],
+  ['/papers', ['论文工作', 'Research']]
+] as const
 
-export default function TabNav() {
-  const [open, setOpen] = useState(false);
-  const pathname = usePathname();
-  const isHome = pathname === "/";
-
+export default function TabNav({ lang = 'zh' }: { lang?: Locale }) {
+  const path = usePathname()?.replace(/^\/en(?=\/|$)/, '') || '/'
   return (
     <nav
-      className="grid grid-cols-6 w-full box-border border-b bg-bg-primary"
-      style={{ height: "var(--height-navbar)" }}
+      className="archive-nav"
+      aria-label={local(lang, '站点导航', 'Site navigation')}
     >
-      {tabs.map((tab, index) => {
-        const isActive =
-          tab.href === "/"
-            ? pathname === "/"
-            : pathname.startsWith(tab.href);
-        const baseClass =
-          "flex items-center justify-center gap-2 text-xs font-mono uppercase tracking-wider border-r border-t border-b border-border hover:text-text transition-colors duration-150";
-        const activeClass = isActive
-          ? "bg-accent text-text"
-          : "text-text-secondary";
-
-        return isHome && tab.anchor ? (
-          <a
-            key={tab.href}
-            href={`#${tab.anchor}`}
-            className={`${baseClass} ${activeClass}`}
-          >
-            <div className="text-3xl bg-transparent">
-              <span>0{index + 1}</span>
-              <br />
-              <span>{tab.label}</span>
-            </div>
-          </a>
-        ) : (
-          <Link
-            key={tab.href}
-            href={tab.href}
-            className={`${baseClass} ${activeClass}`}
-          >
-            <div className="text-3xl bg-transparent">
-              <span>0{index + 1}</span>
-              <br />
-              <span>{tab.label}</span>
-            </div>
-          </Link>
-        );
-      })}
-
-      {/* Default block - opens sheet menu */}
-      <Sheet open={open} onOpenChange={setOpen}>
-        <SheetTrigger
-          render={
-            <button
-              type="button"
-              className="flex items-center justify-center gap-2 bg-bg-invert text-text-invert border-r border-t border-b border-border hover:opacity-90 transition-opacity duration-150 cursor-pointer"
-            >
-              <Grip className="w-20 h-20" />
-            </button>
+      {tabs.map(([href, label]) => (
+        <a
+          key={href}
+          href={pathFor(lang, href)}
+          aria-current={
+            path === href || path.startsWith(href + '/') ? 'page' : undefined
           }
-        />
-        <SheetContent
-          side="bottom"
-          className="bg-bg-primary border-t border-border"
         >
-          <SheetHeader>
-            <SheetTitle className="text-xs font-mono uppercase tracking-wider text-text-secondary">
-              NAVIGATION_MENU
-            </SheetTitle>
-          </SheetHeader>
-          <div className="grid grid-cols-1 gap-0 p-4">
-            {tabs.map((tab) =>
-              isHome && tab.anchor ? (
-                <a
-                  key={tab.href}
-                  href={`#${tab.anchor}`}
-                  onClick={() => setOpen(false)}
-                  className="flex items-center gap-2 px-4 h-12 text-xs font-mono uppercase tracking-wider text-text-secondary border-b border-border hover:text-text hover:bg-bg transition-colors"
-                >
-                  <span className="inline-block w-2 h-2 bg-accent" />
-                  {tab.label}
-                </a>
-              ) : (
-                <Link
-                  key={tab.href}
-                  href={tab.href}
-                  onClick={() => setOpen(false)}
-                  className="flex items-center gap-2 px-4 h-12 text-xs font-mono uppercase tracking-wider text-text-secondary border-b border-border hover:text-text hover:bg-bg transition-colors"
-                >
-                  <span className="inline-block w-2 h-2 bg-accent" />
-                  {tab.label}
-                </Link>
-              )
-            )}
-          </div>
-        </SheetContent>
-      </Sheet>
+          {word(lang, label)}
+        </a>
+      ))}
     </nav>
-  );
+  )
 }

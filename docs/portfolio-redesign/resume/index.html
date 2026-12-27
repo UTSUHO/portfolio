@@ -1,0 +1,719 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>个人简历 · 双语样稿</title>
+<style>
+body{margin:0;background:#101421}
+main{width:min(100%,1024px);margin-inline:auto}
+#rei-studio{container-type:inline-size}
+#rei-studio .studio{--night:#16172a;--milk:#ffefc5;--warm:#ffbb66;--cold:#8ae5d2;--mono:Consolas,"Courier New",monospace;--ui:Arial,"Microsoft YaHei","PingFang SC",sans-serif;--small:clamp(11px,1.3cqw,14px);background:var(--night);color:var(--milk);font:500 clamp(14px,1.65cqw,17px)/1.55 var(--ui);position:relative;isolation:isolate;overflow:hidden;color-scheme:dark}
+#rei-studio .studio *{box-sizing:border-box}
+#rei-studio .studio button{border:0;background:none;border-radius:0;padding:0;color:inherit;font:inherit;letter-spacing:inherit;min-height:44px;min-width:44px}
+#rei-studio .studio button:focus-visible{outline:3px double currentColor;outline-offset:-4px}
+#rei-studio .studio [hidden]{display:none!important}
+#rei-studio .studio :where(h2,h3,p,figure,ol){margin:0;padding:0;text-align:left}
+#rei-studio .studio svg{display:block}
+#rei-studio .bar,#rei-studio .tools,#rei-studio .links,#rei-studio .tools>div,#rei-studio .sight,#rei-studio .links button,#rei-studio .paneHead,#rei-studio .bar .signature{display:flex;align-items:center}
+#rei-studio .bar{min-height:max(56px,6.9cqw);gap:1em;justify-content:space-between;padding:0 3cqw;border-bottom:2px solid var(--warm)}
+#rei-studio .record{--paper:#f3efdf;--ink:#18192a;--red:#ff6541;--grid:#203444;--wire:#88ebdb;--display:#111d30;position:absolute;inset:0;z-index:8;display:grid;grid-template-rows:auto 1fr auto;background:var(--paper);color:var(--ink);color-scheme:light}
+#rei-studio .record .paneHead{background:var(--night);color:var(--milk)}
+#rei-studio .record .back{display:inline-flex;align-items:center;font-weight:700;gap:.68em;padding:0 .6em;font-size:clamp(14px,1.6cqw,18px)}
+#rei-studio .back svg{width:1.65em;stroke:currentColor;stroke-width:1.8;fill:none}
+#rei-studio .back:hover{color:var(--warm)}
+@container (max-width:650px){
+#rei-studio .bar{min-height:60px;padding:0 3.7cqw;gap:1cqw}
+}
+#rei-studio .studio{--book:Georgia,"Songti SC","Noto Serif CJK SC","Source Han Serif SC",SimSun,serif;--editor:#a42f32;--gold:#f7cf8a;--felt:#173d39;--nightfelt:#10292a}
+#rei-studio .cvFile{--carbon:#151c2e;--verm:#e44a29;--rust:#a13518;--rule:#80857b;color:var(--carbon);padding:2.55cqw 4cqw 2.5cqw;display:flex;flex-direction:column}
+#rei-studio .cvHeading{display:grid;grid-template-columns:minmax(0,1fr) 27%;gap:2.5cqw;align-items:center;border-bottom:2px solid var(--carbon);padding:0 0 2.3cqw}
+#rei-studio .cvSeal canvas{width:100%;height:auto;display:block}
+#rei-studio .cvPlate{display:none;align-items:center;gap:.9em;font-size:clamp(13px,1.54cqw,16px);line-height:1.3}
+#rei-studio .cvPlate i{width:1em;height:1em;background:var(--red);transform:rotate(45deg);margin-left:.2em}
+#rei-studio .cvPlate span{padding-left:1.1em;border-left:1px solid var(--warm);color:var(--warm);font:700 clamp(11px,1.35cqw,14px)/1.15 var(--mono);letter-spacing:.09em}
+#rei-studio .record[data-part="4"] .cvPlate{display:flex}
+#rei-studio .record[data-part="4"] .back svg{order:1;transform:rotate(180deg)}
+#rei-studio .cvFile .cvHeading h1{font:900 clamp(36px,6.8cqw,72px)/1.18 var(--ui);margin:0 0 .19em;display:flex;flex-wrap:wrap;align-items:baseline;gap:.07em .39em;text-align:left}
+#rei-studio .cvName span{white-space:nowrap;line-height:1.42}
+#rei-studio .cvName [lang="zh-CN"]{letter-spacing:.035em}
+#rei-studio .cvName [lang="en"]{letter-spacing:-.055em}
+#rei-studio .cvName span+span{font:700 clamp(17px,3.15cqw,34px)/1.32 var(--ui);letter-spacing:-.03em;color:var(--rust)}
+#rei-studio .cvName span+span[lang="zh-CN"]{letter-spacing:.08em}
+#rei-studio .cvContact{display:flex;flex-wrap:wrap;align-items:center;gap:0 1.7em;margin-top:.32em;grid-column:1/-1;font:600 clamp(13px,1.55cqw,16px)/1.45 var(--mono)}
+#rei-studio .cvContact a{display:inline-flex;align-items:center;gap:.6em;min-height:44px;letter-spacing:-.035em;color:var(--rust);text-decoration-thickness:1px;text-underline-offset:4px}
+#rei-studio .cvContact a:hover{color:var(--carbon)}
+#rei-studio .cvContact svg{flex:none;width:1.23em;height:1.23em;stroke:currentColor;fill:none;stroke-width:1.55}
+#rei-studio .cvContact a:focus-visible{outline:2px solid var(--rust);outline-offset:3px}
+@container(max-width:540px){#rei-studio .cvContact{gap:0 1.23em;margin-top:.46em}}
+@container(max-width:390px){#rei-studio .cvContact a+a{border-top:1px dashed var(--rule);flex-basis:100%}}
+@container(max-width:680px){
+#rei-studio .cvFile .cvHeading .cvName{align-items:flex-start;flex-direction:column;line-height:1.13;font-size:clamp(34px,7.7cqw,50px);margin-bottom:.25em}
+#rei-studio[lang="en"] .cvFile .cvHeading .cvName{font-size:clamp(29px,8cqw,51px)}
+#rei-studio .cvName span+span{font-size:clamp(18px,3.9cqw,24px)}
+#rei-studio .cvPlate span{display:none}
+}
+#rei-studio .cvIntro p{font-size:clamp(15px,1.85cqw,19px);font-weight:500;line-height:1.68;text-wrap:pretty}
+#rei-studio[lang="zh-CN"] .cvIntro p span{display:inline-block}
+#rei-studio .cvSort{display:flex;align-items:stretch;justify-content:space-between;border-bottom:1px solid var(--carbon)}
+#rei-studio .cvSort h3{font:750 clamp(17px,2.25cqw,24px)/1.4 var(--ui);margin:0;align-self:center}
+#rei-studio .cvSort>div{display:flex}
+#rei-studio .cvSort button{display:inline-flex;align-items:center;justify-content:center;gap:.55em;border-left:1px solid var(--carbon);padding:0 1.53em;font:700 clamp(13px,1.45cqw,16px)/1.4 var(--ui);min-height:clamp(48px,5.45cqw,58px)}
+#rei-studio .cvSort button:last-child{border-right:1px solid var(--carbon)}
+#rei-studio .cvSort button svg{width:1.05em;height:1.05em;fill:currentColor}
+#rei-studio .cvSort button[aria-pressed=true]{background:var(--carbon);color:#faf1d4}
+#rei-studio .cvSort button[aria-pressed=true] svg{fill:#ff9168}
+#rei-studio .cvSort button:hover,#rei-studio .cvWork:is(a):hover .cvWorkTitle{text-decoration:underline;text-underline-offset:.3em}
+#rei-studio .cvList{flex:1;display:flex;flex-direction:column;border-bottom:1.7px solid var(--carbon)}
+#rei-studio .cvList h4{font-family:var(--ui);margin:0;text-align:left}
+#rei-studio .cvList>section{display:grid;gap:2.6cqw;align-items:center;border-bottom:1px solid var(--rule);flex:1 0 auto}
+#rei-studio .cvList>section:last-child{border-bottom:0}
+#rei-studio .cvGroup{grid-template-columns:minmax(0,20fr) minmax(0,45fr) minmax(0,35fr);padding:1.18cqw 0}
+#rei-studio .cvTenure{display:flex;align-items:baseline;flex-wrap:wrap;gap:.2em 1.1em;padding:.86em 0;color:#37404a;font:500 clamp(13px,1.52cqw,16px)/1.55 var(--ui);border-bottom:1px solid var(--rule)}
+#rei-studio .cvTenure strong{font-size:1.08em;color:var(--carbon)}
+#rei-studio .cvFile[data-sort="field"] .cvProject .cvTrack{color:var(--rust)}
+#rei-studio .cvList .cvProject{grid-template-columns:minmax(0,14fr) minmax(0,10fr) minmax(0,76fr);gap:2.1cqw;align-items:center}
+#rei-studio .cvList .cvProject .cvWork{grid-template-columns:33% minmax(0,1fr) 1em}
+#rei-studio .cvList .cvProject .cvTrack{overflow-wrap:anywhere}
+#rei-studio .cvList .cvOther,#rei-studio .cvEarly{font:700 clamp(14px,1.6cqw,17px)/1.4 var(--ui);border-top:1.5px solid var(--carbon)}
+#rei-studio .cvList .cvOther{padding:.74em 0 .42em;color:var(--rust)}
+#rei-studio .cvEarly summary{padding:.9em .05em;color:var(--rust);min-height:46px}
+#rei-studio .cvEarly summary:hover{text-decoration:underline;text-underline-offset:.28em}
+#rei-studio .cvEarly .cvProject{display:grid;min-height:47px;border-bottom:0;border-top:1px dashed var(--rule)}
+#rei-studio .cvFile .cvChild{color:var(--rust);text-decoration:none;display:flex;align-items:center;gap:.5em;min-height:44px;font:650 clamp(13px,1.43cqw,15px)/1.4 var(--ui)}
+#rei-studio .cvChild i{font:700 1.2em/1 var(--ui)}
+#rei-studio .cvChild:hover{text-decoration:underline;text-underline-offset:.25em}
+#rei-studio .cvList >.cvShort{min-height:45px;border-bottom-style:dashed}
+#rei-studio .cvList .cvShort .cvWork{font-size:clamp(13px,1.45cqw,15px);font-weight:600}
+#rei-studio .cvList .cvShort .cvTrack{color:#37404a}
+@container(max-width:715px){
+#rei-studio .cvList .cvProject{grid-template-columns:max(26%,82px) minmax(0,1fr)}
+#rei-studio .cvList .cvProject .cvWork{grid-template-columns:minmax(0,1fr) 1em}
+#rei-studio .cvFile[data-sort="field"] .cvProject .cvTrack{align-self:end}
+#rei-studio .cvFile[data-sort="field"] .cvProject .cvDate{align-self:start}
+#rei-studio .cvList .cvProject .cvTrack{font-size:13px}
+#rei-studio .cvList .cvShort .cvWork .cvWorkTitle{font-size:15px}
+}
+#rei-studio .cvDomain h4{font-size:clamp(17px,2.32cqw,24px);line-height:1.33;font-weight:800;letter-spacing:-.035em}
+#rei-studio .cvIndex,#rei-studio .cvDate{font:700 clamp(11px,1.33cqw,14px)/1.3 var(--mono);color:var(--rust);letter-spacing:.055em}
+#rei-studio .cvJob{font:500 clamp(14px,1.51cqw,16px)/1.68 var(--ui)}
+#rei-studio .cvJob strong{display:block;text-wrap:balance;line-height:1.55;margin:0 0 .27em;font-weight:700}
+#rei-studio .cvJob p{text-wrap:pretty;color:#37404a}
+#rei-studio .cvRefs{border-left:1px solid var(--rule);padding-left:2.15cqw}
+#rei-studio .cvRefs>a+a{border-top:1px dashed var(--rule)}
+#rei-studio .cvList .cvWork{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:.65em;align-items:center;width:100%;font:700 clamp(14px,1.54cqw,16px)/1.44 var(--ui);text-align:left;padding:.33em .1em;min-width:0}
+#rei-studio .cvWorkTitle{overflow-wrap:anywhere}
+#rei-studio .cvWork .cvWhen{font:500 clamp(12px,1.32cqw,14px)/1.5 var(--mono);color:#444b51;white-space:nowrap;letter-spacing:-.03em}
+#rei-studio .cvWork .cvArrow{font:700 1.17em/1 var(--ui);color:var(--rust);transition:transform .22s}
+#rei-studio .cvWork:hover .cvArrow{transform:translate(1px,-2px)}
+#rei-studio .cvWork:is(a):hover{color:var(--rust)}
+#rei-studio .cvYear{grid-template-columns:13% 15% minmax(0,1fr);min-height:clamp(54px,6.04cqw,63px);padding:.24cqw 0;position:relative}
+#rei-studio .cvYear .cvDate{font-size:clamp(12px,1.41cqw,15px);line-height:1.48;letter-spacing:-.04em}
+#rei-studio .cvTrack{font-size:clamp(13px,1.46cqw,15px);line-height:1.5;font-weight:650}
+#rei-studio .cvYear .cvWork{grid-template-columns:36% minmax(0,1fr) 1em;gap:1.95cqw}
+#rei-studio .cvNote{font:500 clamp(13px,1.39cqw,15px)/1.5 var(--ui);color:#333d49}
+@container(max-width:865px){
+#rei-studio .cvGroup{grid-template-columns:minmax(0,19fr) minmax(0,44fr) minmax(0,37fr)}
+#rei-studio .cvYear{grid-template-columns:14% 14% minmax(0,1fr)}
+#rei-studio .cvYear .cvWork{grid-template-columns:42% minmax(0,1fr) 1em}
+#rei-studio .cvIntro p{max-width:28em}
+}
+@container(max-width:715px){
+#rei-studio .cvFile{padding:4.4cqw}
+#rei-studio .cvHeading{padding:0 0 3.4cqw;gap:1.1cqw}
+#rei-studio .cvFile .cvHeading h1{font-size:clamp(32px,8.25cqw,58px);margin:0}
+#rei-studio .cvIntro p{font-size:clamp(14px,3.32cqw,16px);line-height:1.58}
+#rei-studio .cvSort button{padding:0 1.3em}
+#rei-studio .cvList .cvGroup{padding:3.1cqw 0;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2.4cqw 4cqw}
+#rei-studio .cvDomain{grid-column:1/-1;display:flex;align-items:center;gap:1em}
+#rei-studio .cvDomain h4{font-size:clamp(20px,4.2cqw,24px)}
+#rei-studio .cvRefs{padding-left:2.7cqw}
+#rei-studio .cvList .cvYear{grid-template-columns:26% minmax(0,1fr);grid-template-rows:auto auto;gap:1.3cqw 3cqw;padding:2.3cqw 0}
+#rei-studio .cvYear .cvWork{grid-column:2;grid-row:1/-1;grid-template-columns:minmax(0,1fr) 1em;row-gap:.2em}
+#rei-studio .cvYear .cvWork .cvWorkTitle{font-size:16px}
+#rei-studio .cvYear .cvArrow{grid-column:2;grid-row:1/3}
+#rei-studio .cvYear .cvDate{align-self:end}
+#rei-studio .cvYear .cvTrack{align-self:start}
+#rei-studio .cvYear .cvNote{grid-column:1;grid-row:2;font-size:14px;text-wrap:pretty}
+#rei-studio .cvYear .cvWork:not(a){grid-template-columns:1fr;grid-template-rows:auto auto}
+#rei-studio .cvIntro p{text-wrap:balance}
+}
+@container(max-width:520px){
+#rei-studio .cvHeading{grid-template-columns:minmax(0,1fr) 32%;gap:0 1cqw}
+#rei-studio .cvIntro{display:contents}
+#rei-studio .cvHeading h1{grid-column:1;grid-row:1/3}
+#rei-studio .cvFile .cvHeading h1{font-size:clamp(33px,9.82cqw,53px)}
+#rei-studio .cvPlate{gap:.68em}
+#rei-studio .cvPlate span{padding-left:.78em;letter-spacing:.01em}
+#rei-studio .cvSeal{grid-area:1/2/3/3;align-self:center}
+#rei-studio .cvIntro p{grid-column:1/-1;max-width:none;margin-top:1.8cqw;text-wrap:balance}
+#rei-studio .cvSort button{min-height:46px;gap:.38em;padding:0 .85em}
+#rei-studio .cvSort h3{font-size:16px}
+#rei-studio .cvList .cvGroup{grid-template-columns:1fr;gap:.55em;padding:1.2em 0 .34em}
+#rei-studio .cvRefs{border-left:0;padding-left:0}
+#rei-studio .cvJob p{line-height:1.64}
+#rei-studio .cvList .cvWork{font-size:15px}
+#rei-studio .cvList .cvYear{grid-template-columns:max(25%,81px) minmax(0,1fr);gap:1.25cqw 3cqw;padding:3.1cqw 0}
+}
+@container(min-width:716px){
+#rei-studio .cvYear .cvWork:not(a) .cvNote{grid-column:2/-1;text-wrap:balance}
+}
+#rei-studio .cvSchool{display:flex;align-items:baseline;flex-wrap:wrap;gap:.2em .85em;font:500 clamp(13px,1.44cqw,15px)/1.42 var(--ui);padding:1.13em 0;border-bottom:1px solid var(--rule)}
+#rei-studio .cvSchool .cvStudyYears{margin-left:auto;font:650 clamp(12px,1.35cqw,14px)/1.25 var(--mono);color:var(--rust)}
+#rei-studio .cvSchool b{color:var(--rust)}
+#rei-studio .cvPapers{border-bottom:2px solid var(--carbon)}
+#rei-studio .cvPapers h3{display:flex;align-items:center;gap:.8em;font:800 clamp(17px,2.22cqw,23px)/1.35 var(--ui);margin:0;padding:.6em 0 .46em}
+#rei-studio .cvPapers h3:after{content:"";flex:1;height:.65em;background:repeating-linear-gradient(-60deg,#1d293356 0 1px,transparent 1px 6px)}
+#rei-studio .cvPapers h3 small{color:var(--rust);font:700 clamp(11px,1.34cqw,14px)/1.2 var(--mono);letter-spacing:.07em}
+#rei-studio .cvPapers .cvRole{font:580 clamp(14px,1.56cqw,16px)/1.55 var(--ui);margin:.12em 0 .48em;padding-left:.77em;border-left:3px solid var(--rust);color:var(--carbon);text-wrap:pretty}
+#rei-studio .cvCitations{display:grid;grid-template-columns:1fr 1fr;gap:4cqw;padding:.35em 0 1.3em}
+#rei-studio .cvCitations a{display:grid;grid-template-columns:1fr auto;align-content:start;gap:.42em .8em;position:relative;color:var(--carbon);text-decoration:none;font:500 clamp(14px,1.5cqw,16px)/1.4 var(--ui);padding-block:.35em}
+#rei-studio .cvCitations a+a:before{content:"";position:absolute;inset:.35em auto .35em -2cqw;border-left:1px solid var(--rule)}
+#rei-studio .cvCitations a:is(:focus-visible,:hover) b{text-decoration:underline;text-underline-offset:.12em;color:var(--rust)}
+#rei-studio .cvCitations a:focus-visible{outline:2px solid var(--rust);outline-offset:3px}
+#rei-studio .cvCitations a b{font:900 clamp(26px,3.37cqw,36px)/1.28 Arial,sans-serif;letter-spacing:-.04em}
+#rei-studio .cvCitations a span{color:var(--rust);align-self:center;display:grid;grid-template-columns:auto auto;align-items:center;text-align:right;column-gap:.65em;font:700 clamp(12px,1.36cqw,15px)/1.25 var(--mono)}
+#rei-studio .cvCitations time{font-weight:500;color:#3d4550;font-variant-numeric:tabular-nums}
+#rei-studio .cvCitations a i{grid-column:2;grid-row:1/3;font:500 1.45em/1 var(--ui)}
+#rei-studio .cvCitations a strong,#rei-studio .cvCitations a cite{grid-column:1/-1;text-wrap:pretty}
+#rei-studio .cvCitations a strong{text-wrap:balance;font-weight:650;font-size:1.07em}
+#rei-studio .cvCitations a cite{font:500 .96em/1.43 var(--ui);color:#3d4550}
+@container(max-width:715px){
+#rei-studio .cvSchool{display:grid;grid-template-columns:1fr auto;gap:.2em .7em}
+#rei-studio .cvSchool strong,#rei-studio .cvSchool span:not(.cvStudyYears){grid-column:1/-1}
+#rei-studio .cvSchool .cvStudyYears{grid-area:1/2}
+}
+@container(max-width:590px){
+#rei-studio .cvCitations{grid-template-columns:1fr;gap:.6em;padding:.16em 0 .72em}
+#rei-studio .cvCitations a{gap:.38em 1em}
+#rei-studio .cvCitations a+a{border-top:1px solid var(--rule);padding-top:1em}
+#rei-studio .cvCitations a+a:before{display:none}
+}
+#rei-studio .cvCross{display:flex;justify-content:flex-end}
+#rei-studio .cvCross a{font:700 clamp(14px,1.55cqw,16px)/1.4 var(--ui);padding:0 .15em;color:var(--rust);display:inline-flex;align-items:center;gap:.8em}
+#rei-studio .cvCross a span{font-size:1.3em}
+#rei-studio .cvCross a:hover{text-decoration:underline;text-underline-offset:.3em}
+#rei-studio .cvChapter{display:flex;align-items:center;justify-content:space-between;gap:.5em;border-bottom:1.5px solid var(--carbon);padding:.47cqw 0}
+#rei-studio .cvChapter:not(:first-child){margin-top:1.8cqw;border-top:2px solid var(--carbon)}
+#rei-studio .cvList>:has(+.cvChapter){border-bottom:0}
+#rei-studio .cvChapter h3{display:flex;align-items:center;gap:.66em;font:800 clamp(17px,2.23cqw,24px)/1.4 var(--ui)}
+#rei-studio :is(.cvChapter,.folioShelves) i{display:block;width:.9em;height:.9em;background:var(--verm);flex:none}
+#rei-studio :is(.cvChapter,button)[data-shelf="personal"] i{border-radius:50%;background:linear-gradient(160deg,var(--verm) 0 48%,transparent 49% 56%,var(--verm) 57%)}
+#rei-studio .cvChapter[data-shelf="work"] i,#rei-studio .folioShelves [data-shelf="work"] i{background:repeating-linear-gradient(115deg,var(--verm) 0 18%,transparent 18% 26%)}
+#rei-studio :is(.cvChapter,.folioShelves) small{font:700 clamp(11px,1.26cqw,13px)/1.3 var(--mono);letter-spacing:.08em}
+#rei-studio .cvChapter small{color:var(--rust)}
+#rei-studio .cvList .cvGroup:last-child{border-bottom:0}
+@container(max-width:520px){#rei-studio .cvChapter small{display:none}}
+#rei-studio .bar .languageKeys{display:flex;align-items:center;flex:none;gap:1px;margin-inline-start:auto;position:relative}
+#rei-studio .languageKeys button{display:grid;align-items:center;position:relative;font:700 clamp(14px,1.55cqw,17px)/1 var(--ui);padding:0 .8em;letter-spacing:.03em;isolation:isolate}
+#rei-studio .languageKeys button:before{content:"";position:absolute;inset:4px 0;z-index:-1;box-shadow:inset 0 0 0 1px #a5acbd78}
+#rei-studio .languageKeys button[aria-pressed=true]{color:var(--night)}
+#rei-studio .languageKeys button[aria-pressed=true]:before{background:var(--warm);box-shadow:none;clip-path:polygon(0 0,calc(100% - 6px) 0,100% 6px,100% 100%,0 100%)}
+#rei-studio .languageKeys button:hover{text-decoration:underline;text-underline-offset:.22em}
+#rei-studio .languageKeys button:focus-visible{outline:2px solid var(--cold);outline-offset:0}
+#rei-studio .bar .back,#rei-studio .bar .links{flex:none;padding-inline-end:0}
+#rei-studio[lang="en"] :is(.folioCode,.folioShelves small,.cvChapter small,.cvIndex,.gameName div,.pressTitle span){display:none}
+#rei-studio[lang="en"] .cvDomain h4{font-size:clamp(17px,2.18cqw,23px);line-height:1.14;text-wrap:balance}
+#rei-studio[lang="en"] .cvYear .cvWork{line-height:1.25}
+#rei-studio[lang="en"] .cvJob{line-height:1.44}
+#rei-studio[lang="en"] .cvRefs .cvWork{line-height:1.25}
+#rei-studio[lang="en"] .cvWork .cvWhen{letter-spacing:-.052em}
+@container(max-width:815px){
+#rei-studio .languageKeys button{padding:0 .62em}
+#rei-studio[lang="en"] .cvYear .cvWork{grid-template-columns:38% minmax(0,1fr) 1em}
+}
+@container(max-width:715px){
+#rei-studio[lang="en"] .cvList .cvYear .cvWork{grid-template-columns:minmax(0,1fr) 1em}
+}
+@container(max-width:650px){
+#rei-studio .bar .languageKeys button{padding:0 .28em}
+#rei-studio .bar .languageKeys button:before{inset:6px 0}
+#rei-studio[lang="en"] .cvDate{letter-spacing:-.035em}
+}
+@container(max-width:540px){
+#rei-studio .bar .back{padding:0 .1em;gap:.39em;font-size:13px}
+#rei-studio .bar .back svg{width:1.35em}
+#rei-studio[lang="en"] .cvDomain h4{font-size:20px}
+#rei-studio[lang="en"] .cvSort h3{font-size:16px}
+}
+@container(max-width:410px){
+#rei-studio .bar{padding:0 2.4cqw}
+#rei-studio[lang="en"] .cvSort button{padding:0 .77em}
+}
+#rei-studio .record{position:relative;background:#f2efde}
+#rei-studio .studio button{cursor:pointer}
+#rei-studio :is(.cvWork,.cvCross a,.back){text-decoration:none;color:inherit;min-height:44px}
+#rei-studio :is(.cvWork,.cvCross a,.back):focus-visible{outline:3px double currentColor;outline-offset:-4px}
+#rei-studio .cvCross a{color:var(--rust)}
+</style>
+</head>
+<body>
+<main>
+<div id="rei-studio" lang="zh-CN">
+<div class="studio">
+<section class="record" data-part="4">
+<header class="paneHead bar">
+<div class="cvPlate"><i aria-hidden="true"></i><strong>个人简历</strong><span lang="en">CURRICULUM VITAE</span></div>
+<div class="languageKeys" role="group" aria-label="语言 / Language">
+<button type="button" data-language="zh-CN" aria-pressed="true" lang="zh-CN" aria-label="简体中文">中文</button>
+<button type="button" data-language="en" aria-pressed="false" lang="en" aria-label="English">EN</button>
+</div>
+<a class="back" href="../workshop-motion.html" rel="noreferrer"><svg viewBox="0 0 30 16" aria-hidden="true"><path d="M2 8H29M9 1 2 8 9 15"/></svg><span>工作室</span></a>
+</header>
+<article class="cvFile" aria-label="个人简历选摘">
+<header class="cvHeading">
+<div class="cvIntro">
+<h1 class="cvName"><span lang="zh-CN">陈丰逸</span> <span lang="en">Fengyi Chen</span></h1>
+<p><span>前端与平台技术负责人。</span> <span>也做桌游设计和日中翻译。</span></p>
+<address class="cvContact" aria-label="联系方式">
+<a class="cursor-interaction" href="mailto:rei_utsuho@outlook.com"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M1.5 3.5h17v13h-17zM2 4l8 7 8-7"/></svg>rei_utsuho@outlook.com</a>
+<a class="cursor-interaction" href="https://github.com/UTSUHO" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="5" cy="4" r="2.2"/><circle cx="15" cy="5" r="2.2"/><circle cx="5" cy="16" r="2.2"/><path d="M5 6v8m10-7c0 6-10 2-10 7"/></svg>github.com/UTSUHO</a>
+</address>
+</div>
+<div class="cvSeal" aria-hidden="true"><canvas width="660" height="432"></canvas></div>
+</header>
+<div class="cvSort">
+<h3>经历与作品</h3>
+<div role="group" aria-label="简历排列方式">
+<button type="button" data-cv-sort="field" aria-pressed="true">
+<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M1 1H7V7H1ZM10 1H16V7H10ZM1 10H7V16H1ZM10 10H16V16H10Z"/></svg>按领域</button>
+<button type="button" data-cv-sort="year" aria-pressed="false">
+<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 1H4V17H2ZM0 1H6V6H0ZM0 11H6V16H0ZM8 2H17V4H8ZM8 12H17V14H8Z"/></svg>按时间</button>
+</div>
+</div>
+<div class="cvList" aria-live="polite" aria-label="履历选摘"></div>
+<section class="cvPapers">
+<h3>研究论文<small>arXiv · 首次提交</small></h3>
+<p class="cvRole">我在两项研究中都负责执行对照实验和参考实验。</p>
+<div class="cvCitations">
+<a href="https://arxiv.org/abs/2606.05724" target="_blank" rel="noopener noreferrer">
+<b lang="en">NKW</b><span lang="en"><time datetime="2026-06-04">2026.06.04</time>arXiv 2606.05724<i aria-hidden="true">↗</i></span>
+<strong>检索故事线索，推断事件的前因后果</strong>
+<cite lang="en">Narrative Knowledge Weaver: Narrative-Centric Retrieval-Augmented Reasoning for Long-Form Text Understanding</cite>
+</a>
+<a href="https://arxiv.org/abs/2601.08510" target="_blank" rel="noopener noreferrer">
+<b lang="en">STAGE</b><span lang="en"><time datetime="2026-01-13">2026.01.13</time>arXiv 2601.08510<i aria-hidden="true">↗</i></span>
+<strong>用完整剧本测试模型能否跟上剧情变化</strong>
+<cite lang="en">STAGE: A Full-Screenplay Benchmark for Reasoning over Evolving Stories</cite>
+</a>
+</div>
+</section>
+<div class="cvSchool"><b>教育背景</b><strong lang="en">Rochester Institute of Technology</strong><span>网络与移动计算 · 理学学士</span><span class="cvStudyYears">2016.08 – 2022.01</span></div>
+</article>
+</section>
+</div>
+</div>
+</main>
+<script>
+(()=>{
+"use strict"
+const root=document.getElementById("rei-studio")
+const find=selector=>root.querySelector(selector)
+const group=selector=>Array.from(root.querySelectorAll(selector))
+const originalPhrases=new WeakMap()
+const quiet=matchMedia("(prefers-reduced-motion:reduce)")
+const shelfLabel={work:"工作与商用",personal:"非商用创作"}
+const projects={pix:"pix-engineering",cad:"cad-file",agent:"agent-file",mead:"mead-handbook",srpg:"srpg-handbook",sakura:"sakura-notes",m1:"subtitle-notes"}
+const featured=new Set(["pix","cad","mead","sakura"])
+function moveInk(el,frames,duration){
+ if(!quiet.matches&&el.animate)el.animate(frames,{duration,easing:"ease-out"})
+}
+function linkOut(link,destination){
+ link.dataset.destination=destination
+ link.rel="noreferrer"
+ const english=root.lang==="en"
+ const hash=destination?("#"+(english?"english-":"")+destination):english?"#english-home":""
+ link.href="../workshop-motion.html"+hash
+}
+function remember(){
+ document.documentElement.lang=root.lang
+ document.title=root.lang==="en"?"Résumé · Design study":"个人简历 · 双语样稿"
+ group("[data-destination]").forEach(a=>linkOut(a,a.dataset.destination))
+ localize(root)
+}
+const directions=Array.from({length:6},(_,j)=>[Math.cos(j*Math.PI/3),Math.sin(j*Math.PI/3)])
+function hexagon(path,x,y,r){
+ path.moveTo(x+r,y)
+ for(let k=1;k<6;k++)path.lineTo(x+directions[k][0]*r,y+directions[k][1]*r)
+ path.closePath()
+}
+
+const cvDomains=[
+ ["软件工程","ENGINEERING","中科南京信息高铁研究院","2022.09 加入研究院，2024.10 起任前端负责人、项目技术负责人。"],
+ ["计算机图形学","GRAPHICS","三维可视化与交互","用 Three.js 做浏览器里的三维模型拾取、分组和标注。"],
+ ["游戏设计","GAME DESIGN","战棋与桌游设计","2022 至 2025 年设计并组织试玩多款原型。我和一位搭档用 Godot 独立开发战棋游戏 SRPG。"],
+ ["日中翻译","LOCALIZATION","游戏汉化与字幕翻译","与团队统一界面和对白的用词，按台词节奏调整字幕。"]
+]
+const cvItems=[
+ {key:"agent",scope:"work",date:"2026",domain:0,title:"智能体开发平台",text:"前端架构与工作台集成",route:[0,1]},
+ {key:"pix",scope:"personal",date:"2026",domain:0,title:"Pix",text:"命令行工具 · 独立开发中",route:[0,2]},
+ {key:"cad",scope:"work",date:"2025",domain:1,title:"CAD 模型面片标注工具",text:"三维模型拾取与面片分组",route:[0,0]},
+ {key:"srpg",scope:"personal",date:"2026",domain:2,title:"SRPG",text:"两人团队独立开发 · Godot 战棋",route:[1,1]},
+ {key:"mead",scope:"personal",date:"2023",domain:2,title:"诗之蜜酒",text:"桌游规则与原型设计",route:[1,0]},
+ {key:"lab",scope:"work",date:"2022.09 起",domain:0,title:"中科南京信息高铁研究院",text:"前端工程师，2024.10 起任前端负责人、项目技术负责人"},
+ {key:"m1",scope:"personal",date:"2021 起",domain:3,title:"Touhou M-1",text:"字幕翻译、校对与时间轴",route:[2,1]},
+ {key:"sakura",scope:"personal",date:"2019 – 2021",domain:3,title:"东方斑樱",text:"协调界面、对白和说明书汉化",route:[2,0]}
+]
+let cvSort="field"
+let cvEarlyOpen=false
+const cvFile=find(".cvFile")
+const cvTabs=group("[data-cv-sort]")
+function printSeal(){
+ const plate=find(".cvSeal canvas")
+ if(plate.dataset.ready)return
+ const c=plate.getContext("2d")
+ c.fillStyle="#e44a29"
+ c.beginPath();c.arc(393,209,195,0,Math.PI*2);c.fill()
+ c.fillStyle="#f2efde"
+ for(let n=0;n<8;n++)c.fillRect(140,258+n*19,472,3+n*1.6)
+ c.save()
+ c.translate(286,215);c.scale(181,181)
+ const points=[[0.0626,-0.41075],[-0.2044,0.1566],[-0.4397,0.342],[-0.4848,0.17365],[-0.5,0],[-0.4848,-0.17365],[-0.4397,-0.342],[-0.36605,-0.5],[-0.26605,-0.6428],[-0.1428,-0.76605],[0,-0.86605],[0.158,-0.9397],[0.32635,-0.9848],[0.5,-1],[0.67365,-0.9848],[0.842,-0.9397],[0.42445,-0.58645]],frame={hubs:new Path2D()}
+ const line=(shape,style,w)=>{c.lineWidth=w/181;c.strokeStyle=style;c.stroke(shape)}
+ const net=new Path2D(),nodes=new Path2D(),outline=new Path2D()
+ for(const [co,si] of directions){
+  const xy=([x,y])=>[x*co-y*si,x*si+y*co]
+  const [a,b]=xy(points[0])
+  outline.lineTo(a,b);hexagon(frame.hubs,a,b,.05)
+  for(const j of [2,5,9,13,16]){
+   const [x,y]=xy(points[j])
+   net.moveTo(a,b);net.lineTo(x,y)
+   hexagon(nodes,x,y,.041)
+  }
+ }
+ outline.closePath()
+ c.fillStyle="#151c2e";c.fill(nodes)
+ line(net,"#151c2e",4);line(outline,"#151c2e",5)
+ c.beginPath();c.arc(0,0,1,0,Math.PI*2);c.strokeStyle="#151c2e";c.lineWidth=3/181;c.stroke()
+ c.fillStyle="#ffe4a8";c.fill(frame.hubs);line(frame.hubs,"#11192f",5)
+ c.restore()
+ c.strokeStyle="#151c2e";c.lineWidth=2.5
+ c.beginPath();c.moveTo(0,215);c.lineTo(629,215);c.moveTo(286,0);c.lineTo(286,432);c.stroke()
+ for(const [x,y] of [[41,42],[618,42],[41,388],[618,388]]){
+  c.beginPath();c.moveTo(x-17,y);c.lineTo(x+17,y);c.moveTo(x,y-17);c.lineTo(x,y+17);c.stroke()
+ }
+ plate.dataset.ready="true"
+}
+function cvBlock(holder,tag,cl,copy){
+ const self=document.createElement(tag)
+ self.className=cl
+ if(copy)self.textContent=copy
+ holder.append(self)
+ return self
+}
+function cvLink(holder,item,withDetail){
+ const key=cvBlock(holder,item.route?"a":"div","cvWork"+(item.route?" cursor-interaction":""))
+ if(item.route){
+  key.dataset.cvEntry=item.key
+  linkOut(key,projects[item.key])
+ }
+ cvBlock(key,"span","cvWorkTitle",!withDetail&&item.key==="pix"?"Pix · 个人工具":item.title)
+ if(withDetail)cvBlock(key,"span","cvNote",item.text)
+ else cvBlock(key,"span","cvWhen",item.date)
+ if(item.route)cvBlock(key,"i","cvArrow","↗").setAttribute("aria-hidden","true")
+}
+function careerRows(container){
+ const items=[
+  ["agent","2026","平台架构","智能体开发平台","负责前端架构，把会话、文件和远程桌面接入同一工作台。"],
+  ["gateway","2026","平台架构","Agent 聚合网关","设计容器内的网关架构，统一不同智能体的协议适配与事件回传。"],
+  ["hpc","2025","工程交付","超算云运维管理平台","负责前端架构和任务拆分，指导 5 名研究生按期交付。"],
+  ["cad","2025","三维图形","工热所 CAD 特征识别","制定技术路线，调研 STEP 解析并指导识别实验。"],
+  ["ai","2024","工程交付","AI 训推平台","主导从 Webpack 迁移到 Vite，开发服务器启动从约 3 分钟缩短至约 20 秒。"],
+  ["emergency","2024","系统维护","国家级应急信息报送系统","接手系统，修复历史缺陷并维护渲染模块。"],
+  ["desktop","2023","桌面应用","小易云桌面","开发 GTK3 界面，搭建 Windows 交叉编译流程。"],
+  ["isbahn","2022","开发工具","Isbahn 开发者平台","与后端同事工余协作，独立负责前端架构与交互设计。"],
+  ["warehouse","校内","数据工程","企业级数据仓库系统","设计多维数据模型，用 Kettle 清洗和导入数据。"],
+  ["erp","实习","业务系统","法律 ERP 系统","梳理律所业务，设计数据模型并交付工作流原型。"]
+ ]
+ const field=cvSort==="field"
+ const job=cvBlock(container,"div","cvTenure")
+ cvBlock(job,"strong","",cvDomains[0][2])
+ cvBlock(job,"span","",cvDomains[0][3])
+ let holder=container
+ for(const i of field?[0,1,2,4,3,5,6,7,8,9]:items.keys()){
+  if(i===5&&field)cvBlock(container,"h4","cvOther","其他工程项目")
+  if(i===8){
+   if(field){
+    holder=cvBlock(container,"details","cvEarly")
+    holder.open=cvEarlyOpen
+    const early=holder
+    early.addEventListener("toggle",()=>{if(early.isConnected)cvEarlyOpen=early.open})
+    cvBlock(holder,"summary","cursor-interaction","校内与实习 · 2 项")
+   }else cvBlock(container,"h4","cvOther","校内与实习")
+  }
+  const [key,date,track,title,text]=items[i]
+  const row=cvBlock(holder,"section","cvYear cvProject"+(field&&i>=5?" cvShort":""))
+  row.dataset.cvProject=key
+  if(field)cvBlock(row,"h4","cvTrack",track)
+  cvBlock(row,"span","cvDate",date)
+  if(!field)cvBlock(row,"h4","cvTrack",track)
+  const route=cvItems.find(item=>item.key===key)?.route
+  cvLink(row,{key,date,title,text,route:key==="cad"?null:route},true)
+  if(key==="cad"){
+   const work=row.querySelector(".cvWorkTitle")
+   const link=cvBlock(work,"a","cvChild cursor-interaction","面片标注工具")
+   link.dataset.cvEntry=key
+   linkOut(link,projects[key])
+   cvBlock(link,"i","","↗").setAttribute("aria-hidden","true")
+  }
+ }
+}
+function cvDivider(holder,scope){
+ const head=cvBlock(holder,"header","cvChapter")
+ head.dataset.shelf=scope
+ const title=cvBlock(head,"h3","")
+ cvBlock(title,"i","").setAttribute("aria-hidden","true")
+ cvBlock(title,"span","",shelfLabel[scope])
+ cvBlock(title,"small","",scope==="work"?"PROFESSIONAL":"NON-COMMERCIAL")
+ const action=cvBlock(head,"div","cvCross")
+ const link=cvBlock(action,"a","cursor-interaction","查看作品")
+ linkOut(link,scope==="work"?"professional":"portfolio")
+ link.dataset.directory=scope
+ link.setAttribute("aria-label","查看"+shelfLabel[scope]+"作品目录")
+ cvBlock(link,"span","","↗").setAttribute("aria-hidden","true")
+
+}
+function renderCV(animate=false){
+ printSeal()
+ cvTabs.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.cvSort===cvSort)))
+ const container=find(".cvList")
+ const early=container.querySelector(".cvEarly")
+ if(early)cvEarlyOpen=early.open
+ container.replaceChildren();cvFile.dataset.sort=cvSort
+ for(const scope of ["work","personal"]){
+  cvDivider(container,scope)
+  if(scope==="work"){careerRows(container);continue}
+  const entries=cvItems.filter(item=>item.scope===scope)
+  if(cvSort==="year"){
+   for(const item of entries){
+    const row=cvBlock(container,"section","cvYear")
+    cvBlock(row,"span","cvDate",item.date)
+    cvBlock(row,"h4","cvTrack",cvDomains[item.domain][0])
+    cvLink(row,item,true)
+   }
+   continue
+  }
+  cvDomains.forEach(([name,en,role,summary],id)=>{
+   const references=entries.filter(item=>item.domain===id&&item.route)
+   if(!references.length)return
+   const row=cvBlock(container,"section","cvGroup")
+   const label=cvBlock(row,"div","cvDomain")
+   cvBlock(label,"h4","",name)
+   cvBlock(label,"span","cvIndex",en)
+   const job=cvBlock(row,"div","cvJob")
+   if(scope==="personal"&&id===0){
+    role="个人开发工具"
+    summary="为自己写一款命令行工具，让 Pi 在 WSL2 和 Docker 之间切换运行环境。"
+   }
+   cvBlock(job,"strong","",role)
+   cvBlock(job,"p","",summary)
+   const works=cvBlock(row,"div","cvRefs")
+   const rank=item=>Number(featured.has(item.key))
+   references.sort((a,b)=>rank(b)-rank(a))
+   for(const item of references)cvLink(works,item,false)
+  })
+ }
+ if(animate)moveInk(container,[{opacity:.55,transform:"translateY(-3px)"},{opacity:1,transform:"none"}],205)
+}
+cvTabs.forEach(b=>b.addEventListener("click",()=>{
+ if(cvSort===b.dataset.cvSort)return
+ cvSort=b.dataset.cvSort;renderCV(true);remember()
+}))
+const captions={
+ "平台架构": "Architecture",
+ "工程交付": "Delivery",
+ "三维图形": "3D graphics",
+ "系统维护": "Maintenance",
+ "桌面应用": "Desktop",
+ "开发工具": "Dev tools",
+ "数据工程": "Data",
+ "业务系统": "Business apps",
+ "校内": "Academic",
+ "实习": "Internship",
+ "其他工程项目": "Other engineering projects",
+ "校内与实习": "Coursework and internship",
+ "校内与实习 · 2 项": "Coursework and internship · 2 projects",
+ "负责前端架构，把会话、文件和远程桌面接入同一工作台。": "Designed the frontend and brought chats, files and remote desktops into one workspace.",
+ "Agent 聚合网关": "Agent Gateway",
+ "设计容器内的网关架构，统一不同智能体的协议适配与事件回传。": "Designed an in-container gateway to adapt agent protocols and stream events back through a common interface.",
+ "超算云运维管理平台": "HPC Cloud Operations",
+ "负责前端架构和任务拆分，指导 5 名研究生按期交付。": "Led frontend design, divided the work and mentored five graduate students to deliver on schedule.",
+ "工热所 CAD 特征识别": "CAD Feature Recognition",
+ "制定技术路线，调研 STEP 解析并指导识别实验。": "Set the technical direction, evaluated STEP parsing and supervised recognition experiments.",
+ "AI 训推平台": "AI Training and Inference",
+ "主导从 Webpack 迁移到 Vite，开发服务器启动从约 3 分钟缩短至约 20 秒。": "Led the move from Webpack to Vite. Dev server startup fell from about 3 minutes to about 20 seconds.",
+ "国家级应急信息报送系统": "Emergency Reporting System",
+ "接手系统，修复历史缺陷并维护渲染模块。": "Took over maintenance, fixed legacy issues and supported rendering.",
+ "小易云桌面": "Xiaoyi Cloud Desktop",
+ "开发 GTK3 界面，搭建 Windows 交叉编译流程。": "Built a GTK3 interface and a cross-compilation workflow for Windows.",
+ "Isbahn 开发者平台": "Isbahn Developer Platform",
+ "与后端同事工余协作，独立负责前端架构与交互设计。": "Worked with a backend colleague outside work hours. Owned the frontend and UX.",
+ "企业级数据仓库系统": "Data Warehouse",
+ "设计多维数据模型，用 Kettle 清洗和导入数据。": "Designed multidimensional models and used Kettle to clean and load data.",
+ "法律 ERP 系统": "Law Firm ERP",
+ "梳理律所业务，设计数据模型并交付工作流原型。": "Mapped legal workflows, modeled data and delivered a prototype.",
+ "我在两项研究中都负责执行对照实验和参考实验。": "I ran control and reference experiments for both studies.",
+ "作品目录": "Portfolio",
+ "个人简历": "Résumé",
+ "游戏设计": "Game design",
+ "工作与商用": "Professional",
+ "非商用创作": "Non-commercial",
+ "诗之蜜酒": "Mead of Poetry",
+ "游戏汉化": "Localization",
+ "东方斑樱": "Madarazakura",
+ "字幕翻译": "Subtitles",
+ "个人工具": "Dev tool",
+ "汉化": "Localization",
+ "个人简历选摘": "Résumé highlights",
+ "前端与平台技术负责人。": "I lead frontend and platform engineering.",
+ "也做桌游设计和日中翻译。": "I also design board games and translate from Japanese into Chinese.",
+ "教育背景": "Education",
+ "网络与移动计算 · 理学学士": "B.Sc. in Web & Mobile Computing",
+ "研究论文": "Papers",
+ "联系方式": "Contact",
+ "arXiv · 首次提交": "arXiv · First submitted",
+ "检索故事线索，推断事件的前因后果": "Tracing cause and effect across a story by retrieving clues from the text",
+ "用完整剧本测试模型能否跟上剧情变化": "Testing how well models track characters and plot across full screenplays",
+ "经历与作品": "Experience",
+ "简历排列方式": "Résumé view",
+ "按领域": "By field",
+ "按时间": "Timeline",
+ "履历选摘": "Selected experience",
+ "CAD 模型面片标注工具": "CAD Face Annotator",
+ "智能体开发平台": "AI Agent Workbench",
+ "软件工程": "Software engineering",
+ "中科南京信息高铁研究院": "Nanjing Institute of Information Superbahn",
+ "2022.09 加入研究院，2024.10 起任前端负责人、项目技术负责人。": "Joined in September 2022. Frontend lead and project technical lead since October 2024.",
+ "计算机图形学": "Computer graphics",
+ "三维可视化与交互": "Interactive 3D",
+ "用 Three.js 做浏览器里的三维模型拾取、分组和标注。": "Built browser tools to select, group and label faces in Three.js.",
+ "战棋与桌游设计": "Tactics and tabletop games",
+ "2022 至 2025 年设计并组织试玩多款原型。我和一位搭档用 Godot 独立开发战棋游戏 SRPG。": "Designed prototypes and ran playtests from 2022 to 2025. I’m part of the two-person indie team building SRPG in Godot.",
+ "日中翻译": "Translation",
+ "游戏汉化与字幕翻译": "Japanese to Chinese",
+ "与团队统一界面和对白的用词，按台词节奏调整字幕。": "Worked with a team to keep terms consistent across menus and dialogue, and timed subtitles to speech.",
+ "前端架构与工作台集成": "Frontend architecture and integration",
+ "命令行工具 · 独立开发中": "Solo CLI project · In progress",
+ "三维模型拾取与面片分组": "3D picking and face grouping",
+ "两人团队独立开发 · Godot 战棋": "Two-person indie team · Godot tactics RPG",
+ "桌游规则与原型设计": "Board game rules and prototyping",
+ "2022.09 起": "Sep 2022–",
+ "前端工程师，2024.10 起任前端负责人、项目技术负责人": "Frontend engineer. Frontend and project technical lead since October 2024",
+ "2021 起": "2021–",
+ "字幕翻译、校对与时间轴": "Subtitles, review and timing",
+ "协调界面、对白和说明书汉化": "Coordinated UI, dialogue and manual localization",
+ "Pix · 个人工具": "Pix · CLI",
+ "查看作品": "View work",
+ "查看": "View ",
+ "个人开发工具": "Developer tools",
+ "为自己写一款命令行工具，让 Pi 在 WSL2 和 Docker 之间切换运行环境。": "I built a command-line tool to switch Pi between WSL2 and Docker.",
+ "技术": "Stack",
+ "工作台": "Workspace",
+ "桌游设计": "Tabletop design",
+ "两人团队独立开发": "Two-person indie team",
+ "字幕": "Subs",
+ "界面": "Interface",
+ "对白": "Dialogue",
+ "时间轴": "Timing",
+ "校对": "Review",
+ "工作室": "Studio",
+ "CAD 模型": "CAD Face ",
+ "面片标注工具": "Annotator",
+ "查看工作与商用作品目录": "Browse professional work",
+ "查看非商用创作作品目录": "Browse non-commercial work"
+}
+const templates=Object.keys(captions).filter(t=>t.length<=46).sort((a,b)=>b.length-a.length)
+let editionLang="zh-CN"
+function englishCopy(text){
+ if(!/[一-龥]/.test(text))return text
+ const t=text.trim()
+ if(Object.hasOwn(captions,t))return text.replace(t,captions[t])
+ const frame=/^(开机|载入) ([0-9]+)( 帧)?$/.exec(t)
+ if(frame)return (frame[1]==="开机"?"Boot":"Load")+(frame[3]?", frame ":" ")+frame[2]
+ let line=text
+ for(const key of templates){
+  if(line.includes(key))line=line.replaceAll(key,captions[key])
+  if(!/[一-龥]/.test(line))break
+ }
+ return line.replaceAll("　"," ").replaceAll("，",", ")
+}
+function setPhrase(node){
+ const last=originalPhrases.get(node)
+ const raw=last&&node.nodeValue===last.output?last.raw:node.nodeValue
+ if(!raw||!/[一-龥]/.test(raw))return
+ const output=editionLang==="en"?englishCopy(raw):raw
+ if(node.nodeValue===output)return
+ originalPhrases.set(node,{raw,output})
+ node.nodeValue=output
+}
+const words=["aria-label","aria-valuetext","alt"]
+function localize(part){
+ if(part.nodeType===3){
+  if(!part.parentElement||!part.data.trim()||part.parentElement.closest(".languageKeys,.cvName"))return
+  setPhrase(part)
+  return
+ }
+ if(part.nodeType!==1||part.matches("style,script,.languageKeys,.cvName"))return
+ for(const attr of words){
+  const node=part.getAttributeNode(attr)
+  if(node)setPhrase(node)
+ }
+ if(!part.matches("svg,canvas"))for(const child of part.childNodes)localize(child)
+}
+const editionObserver=new MutationObserver(records=>{
+ editionObserver.disconnect()
+ for(const record of records){
+  if(record.type==="attributes"){
+   const node=record.target.getAttributeNode(record.attributeName)
+   if(node)setPhrase(node)
+  }else if(record.type==="characterData")localize(record.target)
+  else for(const node of record.addedNodes)localize(node)
+ }
+ watchEdition()
+})
+function watchEdition(){
+ if(editionLang==="en")editionObserver.observe(root,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:words})
+}
+function selectLanguage(target){
+ editionObserver.disconnect()
+ editionLang=target==="en"?"en":"zh-CN"
+ root.lang=editionLang
+ const names=find(".cvName")
+ const primary=names.querySelector('[lang="'+editionLang+'"]')
+ if(names.firstElementChild!==primary)names.replaceChildren(primary," ",names.firstElementChild)
+ group("[data-language]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.language===editionLang)))
+ localize(root)
+ watchEdition()
+}
+group("[data-language]").forEach(b=>b.addEventListener("click",()=>{
+ if(editionLang===b.dataset.language)return
+ selectLanguage(b.dataset.language)
+ remember()
+}))
+
+find(".back").dataset.destination=""
+const last=history.state
+cvEarlyOpen=last?.early===true
+cvSort=last?.sort==="year"?"year":"field"
+renderCV()
+selectLanguage(last?.lang)
+remember()
+function restoreReading(){
+ const key=history.state?.active
+ if(key){
+  const source=group("[data-destination]").find(a=>a.dataset.destination===key)
+  if(source)source.focus({preventScroll:true})
+ }
+}
+root.addEventListener("click",e=>{
+ const anchor=e.target.closest("a[data-destination]")
+ if(!anchor)return
+ try{history.replaceState({sort:cvSort,lang:root.lang,early:find(".cvEarly")?.open??cvEarlyOpen,active:anchor.dataset.destination}, "")}catch{}
+})
+window.addEventListener("pageshow",restoreReading)
+})()
+</script>
+</body>
+</html>

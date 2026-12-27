@@ -1,36 +1,13 @@
 ---
-title: "1984" Dust Jacket Design
+title: 《1984》书衣设计
 ---
 
-## Overview
+2020 年新媒体设计课个人作品。原图保存在 public/images/works/1984-jacket.png。
 
-A dust jacket redesign that treats surveillance and language control as visual systems rather than imagery. The final piece uses constrained typography and repeated structural units.
+## 封面与封底
 
-## Scenario
+同一个人影在两面奔跑。封面上，一只眼睛从黑色三角里看着他。那束光穿过书脊，一直照到封底的时钟。两边的人影方向相反，仍然都在光束里。
 
-Many 1984 covers rely on predictable eye or surveillance imagery. I wanted to communicate the book's themes through layout and typographic restraint.
+## 在架上与展开时
 
-## Solution
-
-Created a modular grid system where each cover panel is composed of identical typographic cells. The spine interrupts the grid with a single red accent line, representing the fracture of language.
-
-## Architecture
-
-Design System
-
-- **Grid**: 6×12 modular cell system
-- **Type**: Monospaced primary, grotesque secondary
-- **Color**: Black, white, single red accent
-- **Materials**: Matte stock with spot varnish
-
-Flow: Concept → Grid Study → Type Lockup → Material Mockup
-
-## Challenges
-
-- Conveying oppression without relying on dark imagery.
-- Maintaining readability while using extreme typographic repetition.
-- Producing a physical mockup with limited print resources.
-
-## Outcome
-
-Completed a printed mockup and digital spreads. Selected for a student exhibition on book design.
+书脊上方的小眼睛在书插回架上后仍可见。打开书衣，封底的表盘在 12 和 1 之间多出一个 13，回应奥威尔写在开篇的十三声钟响。

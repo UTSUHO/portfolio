@@ -4,7 +4,7 @@ title: 东方斑樱汉化 Madarazakura
 
 ## Overview
 
-A fan localization project for a Touhou shooting-game title. Scope included in-game UI, story dialogue, spell card names, and the instruction manual.
+Madarazakura is a Touhou Project fan shooter starring Yuyuko Saigyouji. The team translated the interface, story dialogue, spell card names and manual into Chinese. The portfolio cover depicts the Saigyou Ayakashi, a cherry tree whose curving trunk separates night from day. The illustration was created for this portfolio.
 
 ## Scenario
 
