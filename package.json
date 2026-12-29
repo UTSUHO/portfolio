@@ -2,6 +2,9 @@
   "name": "reiutsuho-portfolio",
   "version": "1.0.0",
   "description": "Rei Utsuho's Portfolio",
+  "engines": {
+    "node": "24.x || 26.x"
+  },
   "scripts": {
     "dev": "next dev --webpack -H 0.0.0.0 -p 4070",
     "build": "next build --webpack",
