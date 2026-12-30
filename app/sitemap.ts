@@ -13,16 +13,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     resolveRelated(item.related ?? [])
   const paths = [
     '/',
-    '/projects',
     '/library',
     '/notes',
     '/papers',
     '/ai-training-showcase',
     ...works.map(work => workPath('zh', work)),
-    ...libraryEntries.map(entry => '/library/' + entry.slug),
-    ...notes.map(note => '/notes/' + note.slug)
+    ...libraryEntries.map(entry => '/library/' + entry.slug)
   ]
-  return paths.flatMap(path => {
+  const bilingual = paths.flatMap(path => {
     const languages = {
       'zh-CN': new URL(path, origin).href,
       en: new URL(pathFor('en', path), origin).href
@@ -32,4 +30,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       alternates: { languages }
     }))
   })
+  return [
+    ...bilingual,
+    ...notes.map(note => ({ url: new URL('/notes/' + note.slug, origin).href }))
+  ]
 }

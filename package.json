@@ -43,6 +43,7 @@
     "eslint-config-next": "^12.1.5",
     "postcss": "^8.5.15",
     "prettier": "^2.6.2",
+    "sharp": "^0.34.5",
     "tailwindcss": "^4.3.0",
     "typescript": "6.0.3"
   }

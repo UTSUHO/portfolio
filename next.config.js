@@ -1,6 +1,9 @@
+import { withdrawnNotes } from './lib/data/withdrawn-notes.js'
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  allowedDevOrigins: ['127.0.0.1'],
   turbopack: { root: process.cwd() },
   devIndicators: false,
   experimental: {
@@ -11,9 +14,11 @@ const nextConfig = {
   },
   async redirects() {
     const changes = [
-      ['/library/api-disruptor', '/projects', false],
+      ['/projects', '/library', true],
+      ['/library/api-disruptor', '/library', false],
       ['/library/codequeen', '/library/srpg', true],
-      ['/notes/project-queen-plan-phase', '/notes/srpg-devlog', true]
+      ['/notes/project-queen-plan-phase', '/notes', false],
+      ...withdrawnNotes.map(slug => ['/notes/' + slug, '/notes', false])
     ]
     return ['', '/en'].flatMap(prefix =>
       changes.map(([source, destination, permanent]) => ({

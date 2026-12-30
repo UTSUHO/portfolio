@@ -4,7 +4,6 @@ import { local, pathFor, word, type Locale } from '@/lib/locale'
 
 const tabs = [
   ['/', ['工作室', 'Studio']],
-  ['/projects', ['作品目录', 'Works']],
   ['/library', ['资料库', 'Library']],
   ['/notes', ['笔记', 'Notes']],
   ['/papers', ['论文工作', 'Research']]

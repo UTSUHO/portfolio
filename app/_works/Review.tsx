@@ -1,4 +1,4 @@
-import { type Locale, word, pathFor } from '@/lib/locale'
+import { type Locale, word } from '@/lib/locale'
 
 const chapters = [
   [
@@ -64,10 +64,6 @@ export default function Review({ lang }: { lang: Locale }) {
             <span className="ruleRole">
               {zh ? '策略游戏测评' : 'Strategy game review'}
             </span>
-            <a className="nextBook" href={pathFor(lang, '/projects?view=list')}>
-              <span>{zh ? '作品目录' : 'All works'}</span>
-              <i>↗</i>
-            </a>
           </div>
           <div className="rulesInk">
             <div className="manualOverline">

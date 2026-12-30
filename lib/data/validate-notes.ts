@@ -6,12 +6,17 @@ function empty(value: InlineText) {
     !value.length ||
     value.some(part => {
       if (typeof part === 'string') return !part.length
+      if ('href' in part) {
+        if (!part.label.trim() || !URL.canParse(part.href)) return true
+        const url = new URL(part.href)
+        return url.protocol !== 'https:' || !!url.username || !!url.password
+      }
       return !('strong' in part ? part.strong : part.code).trim()
     })
   )
 }
 
-// Fail on editorial mistakes before generating either language.
+// The seven archived drafts keep their old format, outside this list.
 export function validateNotes(notes: NoteEntry[]) {
   const slugs = new Set<string>()
   for (const note of notes) {
@@ -31,8 +36,10 @@ export function validateNotes(notes: NoteEntry[]) {
       fail('invalid date')
     if (!Number.isInteger(note.minutes) || note.minutes < 1)
       fail('invalid reading time')
+    if (note.title.length !== 1 || note.excerpt.length !== 1)
+      fail('published notes must have Chinese metadata only')
     if (
-      [...note.title, ...note.excerpt, ...note.tags].some(empty) ||
+      [note.title[0], note.excerpt[0], ...note.tags].some(empty) ||
       new Set(note.tags).size !== note.tags.length
     )
       fail('empty metadata or duplicate tag')
@@ -44,28 +51,26 @@ export function validateNotes(notes: NoteEntry[]) {
       if (!/^section-[1-9]\d*$/.test(id) || ids.has(id))
         fail('invalid or duplicate anchor ' + id)
       ids.add(id)
-      if (section.title.some(empty)) fail('missing heading ' + id)
+      if (section.title.length !== 1 || section.en)
+        fail('published sections must be Chinese only at ' + id)
+      if (empty(section.title[0])) fail('missing heading ' + id)
       const group = section.level !== 3 && note.sections[i + 1]?.level === 3
-      for (const lang of ['zh', 'en'] as const) {
-        const where = id + ' ' + lang
-        const blocks = section[lang]
-        if (!blocks.length && !group) fail('missing body at ' + where)
-        for (const block of blocks) {
-          if (typeof block === 'string') {
-            if (empty(block)) fail('empty paragraph at ' + where)
-          } else if ('items' in block) {
-            if (!block.items.length || block.items.some(empty))
-              fail('empty list or item at ' + where)
-          } else if (block.type === 'figure') {
-            if (
-              empty(block.alt) ||
-              !/^\/images\/notes\/[\w-]+(?:\/[\w-]+)*\.(?:png|jpe?g|webp|avif)$/i.test(
-                block.src
-              )
+      if (!section.zh.length && !group) fail('missing body at ' + id)
+      for (const block of section.zh) {
+        if (typeof block === 'string') {
+          if (empty(block)) fail('empty paragraph at ' + id)
+        } else if ('items' in block) {
+          if (!block.items.length || block.items.some(empty))
+            fail('empty list or item at ' + id)
+        } else if (block.type === 'figure') {
+          if (
+            empty(block.alt) ||
+            !/^\/images\/notes\/[\w-]+(?:\/[\w-]+)*\.(?:png|jpe?g|webp|avif)$/i.test(
+              block.src
             )
-              fail('invalid figure at ' + where)
-          } else if (empty(block.text)) fail('empty text at ' + where)
-        }
+          )
+            fail('invalid figure at ' + id)
+        } else if (empty(block.text)) fail('empty text at ' + id)
       }
     }
   }

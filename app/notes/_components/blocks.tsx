@@ -1,6 +1,5 @@
 import { Fragment } from 'react'
 import type { InlineText, NoteBlock, NoteSection } from '@/lib/data/types/notes'
-import { type Locale, word } from '@/lib/locale'
 
 export type Heading = {
   text: string
@@ -9,9 +8,9 @@ export type Heading = {
   alias: string
 }
 
-export function headingsFor(sections: NoteSection[], lang: Locale): Heading[] {
+export function headingsFor(sections: NoteSection[]): Heading[] {
   return sections.map(section => {
-    const text = word(lang, section.title)
+    const text = section.title[0]
     // Historical links used the localized heading as the fragment.
     const alias = text
       .trim()
@@ -28,6 +27,12 @@ function Inline({ text }: { text: InlineText }) {
   if (typeof text === 'string') return text
   return text.map((part, i) => {
     if (typeof part === 'string') return part
+    if ('href' in part)
+      return (
+        <a key={i} href={part.href} rel="noreferrer">
+          {part.label}
+        </a>
+      )
     return 'strong' in part ? (
       <strong key={i}>{part.strong}</strong>
     ) : (
@@ -81,7 +86,13 @@ function Block({ block }: { block: NoteBlock }) {
     case 'figure':
       return (
         <figure>
-          <img src={block.src} alt={block.alt} loading="lazy" />
+          <img
+            src={block.src}
+            width={block.width}
+            height={block.height}
+            alt={block.alt}
+            loading="lazy"
+          />
           {block.caption && <figcaption>{block.caption}</figcaption>}
         </figure>
       )
@@ -92,13 +103,7 @@ function Block({ block }: { block: NoteBlock }) {
   }
 }
 
-export function NoteBody({
-  sections,
-  lang
-}: {
-  sections: NoteSection[]
-  lang: Locale
-}) {
+export function NoteBody({ sections }: { sections: NoteSection[] }) {
   return (
     <div className="note-body">
       {sections.map((section, i) => {
@@ -107,9 +112,9 @@ export function NoteBody({
           <Fragment key={section.id}>
             {i > 0 && Title === 'h2' && <hr />}
             <Title data-section="" id={section.id}>
-              {word(lang, section.title)}
+              {section.title[0]}
             </Title>
-            {section[lang].map((block, j) => (
+            {section.zh.map((block, j) => (
               <Block key={j} block={block} />
             ))}
           </Fragment>

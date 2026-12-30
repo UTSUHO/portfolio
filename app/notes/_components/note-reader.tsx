@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { type Locale, local } from '@/lib/locale'
 import type { Heading } from './blocks'
 import ReadingProgress from '@/app/components/sidebar-visual'
-import { readingLine, readingPercent } from './progress'
+import { readingPosition } from './progress'
 
 export default function NoteReader({
   lang,
@@ -27,19 +27,24 @@ export default function NoteReader({
       body.querySelectorAll<HTMLElement>('[data-section]')
     )
     let positions: number[] = []
+    let target = -1
+    const bounds = () => body.getBoundingClientRect()
     function measure() {
-      const top = body!.getBoundingClientRect().top
+      const { top } = bounds()
       positions = mapped.map(node => node.getBoundingClientRect().top - top)
       update()
     }
     function reading() {
       timer = 0
-      const { top, height } = body!.getBoundingClientRect()
-      const line = readingLine(innerHeight) - top
-      let section = positions.length - 1
-      while (section >= 0 && positions[section] > line) section--
+      const { section, percent } = readingPosition(
+        bounds(),
+        innerHeight,
+        scrollY,
+        positions,
+        target
+      )
       setCurrent(mapped[section]?.id ?? '')
-      setPercent(readingPercent(top, height, innerHeight))
+      setPercent(percent)
     }
     function update() {
       if (!timer) timer = requestAnimationFrame(reading)
@@ -57,6 +62,7 @@ export default function NoteReader({
         window.dispatchEvent(new Event('rei:options'))
         document.getElementById(old.id)?.scrollIntoView({ behavior: 'instant' })
       }
+      target = mapped.findIndex(node => node.id === (old?.id || hash))
       update()
     }
     measure()
@@ -77,6 +83,22 @@ export default function NoteReader({
       window.removeEventListener('resize', measure)
     }
   }, [headings])
+  // A long outline can scroll inside its own column. Keep the active link
+  // visible without moving the article or stealing the reader's focus.
+  useEffect(() => {
+    const toc = grid.current?.querySelector<HTMLElement>('.reader-toc')
+    const active = toc?.querySelector<HTMLElement>('[aria-current]')
+    if (!toc || toc.scrollHeight <= toc.clientHeight) return
+    if (!active || active === toc.querySelector('a')) {
+      toc.scrollTop = 0
+      return
+    }
+    const top = active.offsetTop
+    const bottom = top + active.offsetHeight
+    if (top < toc.scrollTop) toc.scrollTop = top
+    else if (bottom > toc.scrollTop + toc.clientHeight)
+      toc.scrollTop = bottom - toc.clientHeight
+  }, [current])
   const title = local(lang, '本文目录', 'Contents')
   return (
     <div className="reader-grid" ref={grid}>

@@ -13,11 +13,6 @@ export const callouts: Record<string, Callouts> = {
     ['实例连接', 'Connection'],
     ['智能体容器', 'Agent container']
   ],
-  pix: [
-    ['同步文件', 'File sync'],
-    ['直接运行', 'WSL shell'],
-    ['容器沙箱', 'Sandbox']
-  ],
   '15': [
     ['容器入口', 'Gateway'],
     ['请求转发', 'Requests'],

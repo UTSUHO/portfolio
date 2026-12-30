@@ -123,18 +123,10 @@ export const cv = {
   ],
   personal: [
     {
-      key: 'pix',
-      id: 'pix',
-      date: ['2026', '2026'],
-      area: 0,
-      title: ['Pix', 'Pix'],
-      text: ['命令行工具 · 独立开发中', 'Solo CLI project · In progress']
-    },
-    {
       key: 'srpg',
       id: 'srpg',
       date: ['2026', '2026'],
-      area: 2,
+      area: 1,
       title: ['SRPG', 'SRPG'],
       text: [
         '两人团队独立开发 · Godot 战棋',
@@ -145,40 +137,31 @@ export const cv = {
       key: 'mead',
       id: 'mead-of-poetry',
       date: ['2023', '2023'],
-      area: 2,
+      area: 1,
       title: ['诗之蜜酒', 'Mead of Poetry'],
       text: ['桌游规则与原型设计', 'Board game rules and prototyping']
     },
     {
       key: 'm1',
       id: 'touhou-m1-comedy-series',
-      date: ['2021 起', '2021–'],
-      area: 3,
+      date: ['共 9 届', '9 editions'],
+      area: 2,
       title: ['Touhou M-1', 'Touhou M-1'],
-      text: ['字幕翻译、校对与时间轴', 'Subtitles, review and timing']
+      text: ['主要负责日中双语字幕时间轴', 'Japanese–Chinese subtitle timing']
     },
     {
       key: 'sakura',
       id: 'madarazakura',
-      date: ['2019 – 2021', '2019 – 2021'],
-      area: 3,
+      date: ['2015', '2015'],
+      area: 2,
       title: ['东方斑樱', 'Madarazakura'],
       text: [
-        '协调界面、对白和说明书汉化',
-        'Coordinated UI, dialogue and manual localization'
+        '负责游戏程序脱壳，使中文译文能替换原文',
+        'Unpacked the game executable to enable text replacement'
       ]
     }
   ],
   areas: [
-    {
-      title: ['软件工程', 'Software engineering'],
-      en: 'ENGINEERING',
-      desc: ['个人开发工具', 'Developer tools'],
-      note: [
-        '为自己写一款命令行工具，让 Pi 在 WSL2 和 Docker 之间切换运行环境。',
-        'I built a command-line tool to switch Pi between WSL2 and Docker.'
-      ]
-    },
     {
       title: ['计算机图形学', 'Computer graphics'],
       en: 'GRAPHICS',
@@ -198,12 +181,12 @@ export const cv = {
       ]
     },
     {
-      title: ['日中翻译', 'Translation'],
+      title: ['日中本地化', 'Localization'],
       en: 'LOCALIZATION',
-      desc: ['游戏汉化与字幕翻译', 'Japanese to Chinese'],
+      desc: ['游戏汉化与双语字幕', 'Game localization and subtitles'],
       note: [
-        '与团队统一界面和对白的用词，按台词节奏调整字幕。',
-        'Worked with a team to keep terms consistent across menus and dialogue, and timed subtitles to speech.'
+        '负责《东方斑樱》的程序脱壳，让汉化组能替换游戏文本。参与多届《东方 M-1》的汉化，主要负责字幕时间轴。',
+        'I unpacked Madarazakura so the team could replace the game text. My main role on Touhou M-1 was timing the bilingual subtitles.'
       ]
     }
   ]

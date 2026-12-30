@@ -31,9 +31,10 @@ export default function RelatedLinks({
             <Link
               prefetch={false}
               key={'note-' + item.data.slug}
-              href={pathFor(lang, '/notes/' + item.data.slug)}
+              lang="zh-CN"
+              href={'/notes/' + item.data.slug}
             >
-              {word(lang, item.data.title)} ↗
+              {item.data.title[0]} ↗
             </Link>
           )
         if (item.type === 'library')

@@ -2,7 +2,14 @@
 
 import { useEffect } from 'react'
 import Link from 'next/link'
-import { local, pathFor, type Locale } from '@/lib/locale'
+import {
+  local,
+  pathFor,
+  scopes,
+  word,
+  type Locale,
+  type Scope
+} from '@/lib/locale'
 import {
   useOptions,
   option,
@@ -10,6 +17,7 @@ import {
   rememberFocus
 } from '../_shared/location'
 import { category, tagName } from './tags'
+import { ProjectTag } from './ProjectTag'
 import { IndexHeading, IndexRule } from '../_shared/IndexHeading'
 import { ArchiveShell } from './ArchiveShell'
 import type { PlateName } from '@/lib/data/types/notes'
@@ -28,6 +36,8 @@ export type Entry = {
   plate?: PlateName
   status?: string
   minutes?: number
+  scope?: Scope
+  archive?: string
 }
 type RecordKey = 'date' | 'category' | 'type' | 'status' | 'minutes'
 const orderLabels = {
@@ -37,7 +47,91 @@ const orderLabels = {
   status: ['状态', 'Status'],
   minutes: ['阅读时间', 'Reading time']
 } as const
-const size = 4
+
+function IndexEntry({
+  entry,
+  lang,
+  query
+}: {
+  entry: Entry
+  lang: Locale
+  query: string
+}) {
+  const zh = lang === 'zh'
+  const notes = !entry.scope
+  const id = 'entry-' + entry.slug
+  const presentation = (
+    <Link
+      prefetch={false}
+      id={id}
+      className="index-entry"
+      href={
+        notes
+          ? '/notes/' + entry.slug + '?' + query
+          : pathFor(lang, '/projects/' + entry.slug + '?' + query)
+      }
+      onClick={() => rememberFocus(id)}
+    >
+      <div className="entry-dateline">
+        <span>{(notes ? 'N' : entry.archive ? 'L' : 'P') + entry.number}</span>
+        <b>{category(lang, entry.category)}</b>
+        <time dateTime={entry.date.replaceAll('.', '-')}>{entry.date}</time>
+      </div>
+      <Cover
+        lang={lang}
+        slug={entry.slug}
+        image={entry.image}
+        plate={entry.plate}
+      />
+      <h2 lang={notes ? 'zh-CN' : undefined}>
+        {entry.title}
+        <span aria-hidden="true">↗</span>
+      </h2>
+      <p lang={notes ? 'zh-CN' : undefined}>{entry.description}</p>
+      <div className="annotations">
+        {entry.status && <strong>{category(lang, entry.status)}</strong>}
+        {entry.minutes && (
+          <strong>
+            {entry.minutes}
+            {zh ? ' 分钟' : ' min'}
+          </strong>
+        )}
+        {entry.tags.slice(0, 3).map(t =>
+          notes ? (
+            <span key={t}>{tagName(lang, t)}</span>
+          ) : (
+            <ProjectTag key={t} tag={t} lang={lang} />
+          )
+        )}
+      </div>
+    </Link>
+  )
+  if (notes) return presentation
+  const fileId = 'archive-' + entry.slug
+  return (
+    <article className="catalog-item">
+      {presentation}
+      {entry.archive && (
+        <Link
+          id={fileId}
+          className="catalog-file"
+          prefetch={false}
+          href={pathFor(
+            lang,
+            '/library/' + entry.slug + '?' + query + '&focus=archive'
+          )}
+          onClick={() => rememberFocus(fileId)}
+          aria-label={(zh ? '查阅档案 · ' : 'Read file · ') + entry.archive}
+        >
+          <i className="folioFlag" data-mark="library" aria-hidden="true" />
+          <span>{zh ? '档案' : 'File'}</span>
+          <strong>{entry.archive.split('·').at(-1)?.trim()}</strong>
+          <span aria-hidden="true">→</span>
+        </Link>
+      )}
+    </article>
+  )
+}
 
 export default function SearchIndex({
   lang,
@@ -51,25 +145,37 @@ export default function SearchIndex({
   const zh = lang === 'zh',
     path = notes ? '/notes' : '/library'
   const params = useOptions()
-  const types = [...new Set(entries.map(e => e.category))]
+  const selected = params.get('item')
+  const scope = option(
+    params,
+    'scope',
+    ['personal', 'work'] as const,
+    entries.find(e => e.slug === selected)?.scope ?? 'personal'
+  )
+  const group = notes ? entries : entries.filter(e => e.scope === scope)
+  const types = [...new Set(group.map(e => e.category))]
   const facets = [
-    ...new Set(entries.flatMap(e => (notes ? e.tags : [e.status!])))
+    ...new Set(
+      group.flatMap(e => (notes ? e.tags : e.status ? [e.status] : []))
+    )
   ]
   const type = option(params, 'type', types, '')
   const facetKey = notes ? 'tag' : 'status'
   const facet = option(params, facetKey, facets, '')
   const keys: RecordKey[] = notes
     ? ['date', 'category', 'minutes']
-    : ['date', 'category', 'type', 'status']
+    : facets.length
+    ? ['date', 'category', 'type', 'status']
+    : ['date', 'category']
   const sort = option(params, 'sort', keys, 'date')
   const asc = params.get('dir') === 'asc'
   const display = option(
     params,
     'display',
     ['list', 'grid'] as const,
-    notes ? 'list' : 'grid'
+    notes || params.get('view') === 'list' ? 'list' : 'grid'
   )
-  const filtered = entries.filter(
+  const filtered = group.filter(
     e =>
       (!type || e.category === type) &&
       (!facet || (notes ? e.tags.includes(facet) : e.status === facet))
@@ -80,9 +186,9 @@ export default function SearchIndex({
     const cmp = x < y ? -1 : x > y ? 1 : 0
     return asc ? cmp : -cmp
   })
+  const size = !notes && display === 'list' ? Math.max(1, group.length) : 4
   const pages = Math.max(1, Math.ceil(filtered.length / size))
   // Deep links have no saved page. An item can also move after a new publication.
-  const selected = params.get('item')
   const index = selected ? filtered.findIndex(e => e.slug === selected) : -1
   const page =
     index >= 0
@@ -92,15 +198,20 @@ export default function SearchIndex({
           Math.min(pages, Math.trunc(Number(params.get('page'))) || 1)
         )
   const visible = filtered.slice((page - 1) * size, page * size)
+  const focusFile = !notes && params.get('focus') === 'archive'
   useEffect(() => {
     if (!selected) return
-    const frame = requestAnimationFrame(() =>
-      document.getElementById('entry-' + selected)?.focus()
-    )
+    const frame = requestAnimationFrame(() => {
+      const file = focusFile
+        ? document.getElementById('archive-' + selected)
+        : null
+      const link = file ?? document.getElementById('entry-' + selected)
+      link?.focus()
+    })
     return () => cancelAnimationFrame(frame)
-  }, [selected, page])
+  }, [selected, page, focusFile])
   function patch(key: string, value: string | null) {
-    changeOptions({ page: null, item: null, [key]: value })
+    changeOptions({ page: null, item: null, focus: null, [key]: value })
   }
   const setPage = (n: number) => {
     patch('page', String(n))
@@ -116,6 +227,8 @@ export default function SearchIndex({
     dir: asc ? 'asc' : 'desc',
     page: String(page)
   })
+  if (!notes) paramsOut.set('scope', scope)
+  if (notes && lang === 'en') paramsOut.set('indexLang', 'en')
   if (type) paramsOut.set('type', type)
   if (facet) paramsOut.set(facetKey, facet)
   const groupHeading = notes
@@ -124,7 +237,25 @@ export default function SearchIndex({
   const labelCategory = (key: string) =>
     key ? category(lang, key) : local(lang, '全部', 'All')
   const clear = () =>
-    changeOptions({ type: null, [facetKey]: null, page: null, item: null })
+    changeOptions({
+      type: null,
+      [facetKey]: null,
+      page: null,
+      item: null,
+      focus: null
+    })
+  function selectGroup(next: Scope) {
+    if (scope === next) return
+    changeOptions({
+      scope: next,
+      type: null,
+      status: null,
+      item: null,
+      focus: null,
+      page: null,
+      sort: sort === 'category' ? sort : null
+    })
+  }
   return (
     <ArchiveShell lang={lang} path={path}>
       <div className="folioIndex archive-index">
@@ -134,25 +265,52 @@ export default function SearchIndex({
           list={display === 'list'}
         />
         <div className="folioDivider">
-          <div
-            className="folioShelves categories"
-            role="group"
-            aria-label={zh ? '分类' : 'Category'}
-          >
-            {['', ...types].map(item => (
-              <button
-                type="button"
-                key={item}
-                aria-pressed={type === item}
-                onClick={() => patch('type', item)}
-              >
-                {labelCategory(item)}
-                <span>
-                  {entries.filter(e => !item || e.category === item).length}
-                </span>
-              </button>
-            ))}
-          </div>
+          {notes ? (
+            <div
+              className="folioShelves categories"
+              role="group"
+              aria-label={zh ? '分类' : 'Category'}
+            >
+              {['', ...types].map(item => (
+                <button
+                  type="button"
+                  key={item}
+                  aria-pressed={type === item}
+                  onClick={() => patch('type', item)}
+                >
+                  {labelCategory(item)}
+                  <span>
+                    {entries.filter(e => !item || e.category === item).length}
+                  </span>
+                </button>
+              ))}
+            </div>
+          ) : (
+            <div
+              className="folioShelves catalog-shelves"
+              role="group"
+              aria-label={zh ? '按作品性质分组' : 'Type of work'}
+            >
+              {(['personal', 'work'] as const).map(s => (
+                <button
+                  type="button"
+                  key={s}
+                  data-shelf={s}
+                  aria-pressed={scope === s}
+                  onClick={() => selectGroup(s)}
+                >
+                  <i aria-hidden="true" />
+                  {word(lang, scopes[s])}
+                  <span>
+                    {String(entries.filter(e => e.scope === s).length).padStart(
+                      2,
+                      '0'
+                    )}
+                  </span>
+                </button>
+              ))}
+            </div>
+          )}
         </div>
         <IndexRule />
         <section
@@ -172,8 +330,8 @@ export default function SearchIndex({
                   )
                 : local(
                     lang,
-                    '份档案',
-                    filtered.length === 1 ? 'file' : 'files'
+                    scope === 'work' ? '项工作' : '件创作',
+                    filtered.length === 1 ? 'project' : 'projects'
                   )}
             </span>
             {(type || facet) && (
@@ -186,25 +344,43 @@ export default function SearchIndex({
                 <span>{zh ? '清除筛选' : 'Clear filters'}</span> ×
               </button>
             )}
-            <label className="facet">
-              <span className="sr-only">{groupHeading}</span>
-              <select
-                value={facet}
-                onChange={e => patch(facetKey, e.target.value)}
-              >
-                <option value="">
-                  {notes
-                    ? local(lang, '全部标签', 'All tags')
-                    : local(lang, '全部状态', 'All statuses')}
-                </option>
-                {facets.map(t => (
-                  <option value={t} key={t}>
-                    {notes ? tagName(lang, t) : category(lang, t)}
+            {!notes && (
+              <label className="facet">
+                <span className="sr-only">{zh ? '分类' : 'Category'}</span>
+                <select
+                  value={type}
+                  onChange={e => patch('type', e.target.value)}
+                >
+                  <option value="">{zh ? '全部分类' : 'All categories'}</option>
+                  {types.map(key => (
+                    <option key={key} value={key}>
+                      {labelCategory(key)}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            )}
+            {facets.length > 0 && (
+              <label className={notes ? 'facet' : 'state-filter'}>
+                <span className="sr-only">{groupHeading}</span>
+                <select
+                  value={facet}
+                  onChange={e => patch(facetKey, e.target.value)}
+                >
+                  <option value="">
+                    {notes
+                      ? local(lang, '全部标签', 'All tags')
+                      : local(lang, '全部状态', 'All statuses')}
                   </option>
-                ))}
-              </select>
-            </label>
-            <label>
+                  {facets.map(t => (
+                    <option value={t} key={t}>
+                      {notes ? tagName(lang, t) : category(lang, t)}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            )}
+            <label className="order-field">
               <span className="sr-only">{zh ? '排序' : 'Sort by'}</span>
               <select
                 value={sort}
@@ -233,50 +409,12 @@ export default function SearchIndex({
           {visible.length ? (
             <div className="index-entries" data-mode={display}>
               {visible.map(entry => (
-                <Link
-                  prefetch={false}
-                  id={'entry-' + entry.slug}
+                <IndexEntry
                   key={entry.slug}
-                  className="index-entry"
-                  href={pathFor(
-                    lang,
-                    path + '/' + entry.slug + '?' + paramsOut
-                  )}
-                  onClick={() => rememberFocus('entry-' + entry.slug)}
-                >
-                  <div className="entry-dateline">
-                    <span>{(notes ? 'N' : 'L') + entry.number}</span>
-                    <b>{category(lang, entry.category)}</b>
-                    <time dateTime={entry.date.replaceAll('.', '-')}>
-                      {entry.date}
-                    </time>
-                  </div>
-                  <Cover
-                    lang={lang}
-                    slug={entry.slug}
-                    image={entry.image}
-                    plate={entry.plate}
-                  />
-                  <h2>
-                    {entry.title}
-                    <span aria-hidden="true">↗</span>
-                  </h2>
-                  <p>{entry.description}</p>
-                  <div className="annotations">
-                    {entry.status && (
-                      <strong>{category(lang, entry.status)}</strong>
-                    )}
-                    {entry.minutes && (
-                      <strong>
-                        {entry.minutes}
-                        {zh ? ' 分钟' : ' min'}
-                      </strong>
-                    )}
-                    {entry.tags.slice(0, 3).map(t => (
-                      <span key={t}>{tagName(lang, t)}</span>
-                    ))}
-                  </div>
-                </Link>
+                  entry={entry}
+                  lang={lang}
+                  query={paramsOut.toString()}
+                />
               ))}
             </div>
           ) : (
@@ -324,11 +462,25 @@ export default function SearchIndex({
         </section>
         <noscript>
           <nav className="text-index">
-            {entries.map(entry => (
-              <a key={entry.slug} href={pathFor(lang, path + '/' + entry.slug)}>
-                {entry.title}
-              </a>
-            ))}
+            {entries.map(entry =>
+              notes ? (
+                <a key={entry.slug} lang="zh-CN" href={'/notes/' + entry.slug}>
+                  {entry.title}
+                </a>
+              ) : (
+                <span key={entry.slug}>
+                  <a href={pathFor(lang, '/projects/' + entry.slug)}>
+                    {entry.title}
+                  </a>
+                  {entry.archive && (
+                    <a href={pathFor(lang, '/library/' + entry.slug)}>
+                      {' '}
+                      · {entry.archive}
+                    </a>
+                  )}
+                </span>
+              )
+            )}
           </nav>
         </noscript>
       </div>

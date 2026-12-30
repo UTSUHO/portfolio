@@ -1,12 +1,33 @@
-// The same line selects the current heading and starts the progress ruler.
-// At the other end the last line must fit inside the viewport, above its edge.
-// Tags, related reading and site navigation never enter the measurement.
-export const readingLine = height => height * 0.28
-
-export function readingPercent(top, height, viewport) {
-  const passed = readingLine(viewport) - top
-  if (passed <= 0) return 0
+// Use the space the body occupies. A tablet can show the first heading above
+// the reading line even before the first scroll. In that case start at zero.
+export function readingPosition(
+  { top, height },
+  viewport,
+  scroll,
+  offsets,
+  target = -1
+) {
+  const line = viewport * 0.28
+  const passed = Math.min(scroll, line - top)
   const remaining = top + height - (viewport - 24)
-  if (remaining <= 0) return 100
-  return Math.floor((100 * passed) / (passed + remaining))
+  const percent =
+    passed <= 0
+      ? 0
+      : remaining <= 0
+      ? 100
+      : Math.floor((100 * passed) / (passed + remaining))
+
+  // Respect a chapter selected from the contents when several headings fit on
+  // the last screen. Otherwise the final readout belongs to the last section.
+  let section = offsets.length - 1
+  if (
+    target >= 0 &&
+    offsets[target] + top >= -1 &&
+    offsets[target] + top <= line
+  ) {
+    section = target
+  } else if (percent < 100) {
+    while (section >= 0 && offsets[section] + top > line) section--
+  }
+  return { percent, section }
 }

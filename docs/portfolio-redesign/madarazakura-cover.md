@@ -1,33 +1,23 @@
-# 《东方斑樱》水墨封面
+# 《东方斑樱》原作封面重绘
 
-[月夜](../../public/studio/saigyou-ayakashi-moon.webp) · [朝日](../../public/studio/saigyou-ayakashi-sun.webp)
+[静态封面](../../public/studio/madarazakura.webp) · [仓库中的方版原图](../../public/images/works/TH-ikaruga.jpeg)
 
-两幅插画由内置图像生成工具为作品集生成，均为 1086 × 1448 像素。月夜版是原始构图，朝日版以它为底稿调整阴阳两侧的光色。未使用游戏原画。题签与少量飘落的花瓣由页面叠加。
+以作者提供的 135 × 191 竖版为构图依据，参考 300 × 300 方版的服饰线条和题字，用内置图像生成工具调整月光、明暗和笔触。保留左右相背的幽幽子、青绿与深紫两套衣裙，以及中央黑底竖排的「東方斑桜」。题字已包含在图内。
 
-## 粉青设色
+网站通过 `journalCovers.madarazakura` 引用同一张 1055 × 1491 的 WebP。作品页在桌面和手机端都保留竖幅。原作文件单独留存。
 
-配色只取自作者提供的游戏截图中央区域。较鲜明的冷粉约为 `#E683F2`，亮青约为 `#7BDBF0`。两色用于花簇、月光、飞白、薄雾和双蝶，页面飘落的花瓣也沿用这组颜色。构图仍由浓墨与纸白划分阴阳。下方保留水墨底稿和本次设色的提示词，便于后续维护。
+作品页在封面两侧叠加粉色的樱花瓣，保留中央题字。工作室暂停或系统启用减弱动态效果时，花瓣不会飘动。收藏、目录和资料库沿用静态图。
 
-### 月夜版设色提示词
+## 最终绘图提示词
 
-对所附的水墨西行妖「月夜」版做一次精确的局部设色。保留原画 3:4 整张竖幅、月轮位置和大小、树干曲线和宽度、树皮枯笔飞白、细枝、花瓣、注连绳、纸垂、两只蝴蝶和留白的位置。保持左边浓墨、右边纸白的阴阳构图。不要重画或移动这些形状，只为水墨加彩。
-
-本次的核心是让冷粉与清亮的青色成为同时醒目、面积相当的两处主色，缩到小封面也立刻看到两色。第一色为偏紫的亮樱粉 #E683F2，明处近白，深处偏鲜艳玫粉。将原先灰淡肉粉、红色的樱花全部换成清澈冷粉花簇，在左上月前、中间树弯处、伸向右边的枝头形成几团有分量的粉色水彩，零星飘落的花瓣为鲜粉。第二色为冰青 #7BDBF0，亮处近薄荷白，暗处用少量饱和的湖青。月心近纸白、外缘沁出一层冰青月晕，青色从左边深墨的月下向树干的亮面流淌，沿弯曲的树身以几道粗细不同的干刷飞白延伸到根部，并在树根墨雾里晕开几大片鲜明的透明青色。两只蝶的薄翼也染青，墨线清晰。树干中段与枝头必须同时见到明亮粉青，不要只在角落点两笔。
-
-仍是一张真实有笔锋的手绘水墨设色画，在原来的墨迹上薄染透明矿物颜料，保持强烈的墨黑、纸白与干湿笔触，大片右侧空白保持干净，颜色不要覆盖全画。绝不要加圆点、抛射物、光束、霓虹灯线、发光粒子、花纹、文字、印鉴或水印，保持原稿的简洁与静谧。
-
-### 朝日版设色提示词
-
-为同一幅水墨西行妖封面做第二个「朝日」色版。图 1 是已完成的粉青月夜稿，也是要改色的目标图；图 2 仅示范需要实现的阴阳反转关系、太阳位置和背景明暗，勿照搬图 2 的红色。输出一张完整的 3:4 无字竖幅画，绝不要把两个版本拼在一起。
-
-必须与图 1 对位：严格固定树根、树干的反曲、所有枝条、樱花、风中落瓣、两只小蝴蝶、纸垂和注连绳的位置、大小和笔触。保留图 1 的粉青两色和原本的枯笔飞白。只改变阴阳光色。左侧从浓墨变为亮白纸面，左上同样位置的月轮原位换成一轮饱满明亮的冷玫粉色朝日，带真实水彩晕边，颜色为粉紫胭脂而非传统朱红；右侧从留白变为和图 2 相似的大片墨黑晕染，花枝在浓墨前留出精细的淡色边缘。保持樱花的主色是冷亮粉 #E683F2，朝日下少量鲜粉透染花丛，右侧的花簇用浅粉和冷白点亮深墨。画心的树身与根部朝右的飞白仍然是图 1 的鲜明冰青 #7BDBF0，让青色沿虬曲笔锋流进右边墨雾，点亮右侧两只冰青蝴蝶。根部一缕薄薄的青雾。黑白灰仍为主调，冷粉和冰青同时显眼，色调清透，墨色有深浅层次。不要增加新内容，不要文字、签名、印章、水印、粒子、发光线或任何装饰，不改变视角和画幅。
-
-## 水墨底稿
-
-### 月夜版提示词
-
-原创日本水墨樱花绘画，竖版 3:4 无字书封。黑白和一抹胭脂红。手工毛笔作画，极强的书写性。主体是一株被注连绳封印的巨型古樱，立在生与死的分界。树下盘根入雾，向上生长的树干以有力的反曲贯穿画心，树梢向左右横扫出画框。左半画面为层层浓墨泼开的夜色，左上约四分之一高度藏一轮纸白月亮，细枝掩月。右边大片纸白留空，近乎无色。深浅两界相互抱合，古樱的树干就是阴阳之间的曲线，绝不要画太极图标。树干下半围一圈细细的注连绳，挂雪白纸垂，树旁有两只小小的墨蝶。樱花以水、淡墨、极淡的绯色成片点染，散落的鲜明胭脂红花瓣穿过留白。用粗阔枯笔表现古木，毫尖拉出飘逸灵动的细枝，树干有大面积飞白，笔锋处有自然散开的墨点，湿墨在生纸上形成烟雾般的边缘。笔意利落，幽玄、苍劲、轻盈，约九成为黑白灰，花朵只在几处稍作细绘。远观是一幅有强烈黑白构成的水墨画，近看笔触变化丰富。横裁中央仍可读出主干曲线与花枝。右上角与左下角留白供网站另放题签。画满画幅，不出现文字、印鉴、签名、人物、建筑、装饰框或界面。
-
-### 朝日版提示词
-
-这是我新绘制的水墨樱花封面，请仅作同构图的第二张「朝日」版，作阴阳反转。画幅严格保持竖版 3:4。所有枝条、虬曲的主树干、根、花朵、注连绳与纸垂、小蝶、落瓣、月轮的位置和轮廓固定不动，让两幅图能原位切换。只调换光影：原先左侧浓墨的背景化入明净的米白色纸面和淡墨薄雾；左上纸白的月亮原位变成一轮朱砂红的朝日，保留掩映的细枝。原先右半的白底留白反转为饱满而有层次的浓墨夜空，墨晕向纸面扩散，右侧细枝与樱花用浅色飞白提亮，两只蝴蝶化为白蝶。让整张画仍是古朴有力的手绘水墨，焦墨枯笔、湿墨洇染、烟岚、飞白和淡淡胭脂点染。只用黑白灰与少量朱红、淡樱粉。维持宽阔的明暗对比和干净的留白。不要镜像翻转，不增加新物件、文字、印章、签名、水印或边框。
+```text
+Edit the supplied cover artwork, producing a single finely finished high-resolution portrait cover. Reference 1 is the user's preferred original portrait crop and the authority for composition and proportions. Reference 2 is a slightly clearer, wider square copy of the same original, for checking the line art, hair, eyes, hats, gestures, clothing, colors and especially exact spelling of the central title. The square is NOT the target composition. Give the final image the tall aspect of an A5 booklet, width to height about 0.707, edge to edge.
+Please faithfully restore and beautify this exact Touhou Madarazakura cover by relighting and refining the illustration. This is an edit with a strong composition lock. Keep the immediately recognizable original quirky early Touhou doujin character design, compact faces in exact opposing TRUE SIDE PROFILE, eyes open and lowered a little, two almost mirrored versions of Yuyuko Saigyouji back to back, looking outward, hand-painted in a delicate Japanese doujin illustration style, tactile hand ink with selective dark line weights and layered watercolor and gouache. Preserve the shapes, silhouette, scale, pose, visible sliver of face, expressions, gestures and precise placement of both figures. Keep both head tops at approximately 23% of frame height, eye line at 36%, obi at about 65%, flared skirts cut off at bottom corners, cropped at the same points as the original. Neither figure faces the viewer. Both have short silvery ash-pink layered hair with wispy bangs, frilled soft caps with tiny vertical triangular spirit emblems with a red swirl on the left, plum swirl on right, and small colored eyes as in the original. The left dress and cap are luminous pale turquoise and celadon with deep blue obi, white ruffles, slender blue ribbon streaming to the left. Right dress and cap are deep plum-black with a muted scarlet obi and narrow red ribbon streaming to the right. Short gathered sleeves to the elbow, ruffled white cuffs, arms held behind them exactly as in the source, no visible hands needed. Keep the broad curving white hems sweeping out of frame and the original high collar detail.
+The very important graphic anchor is the perfectly straight near-black vertical stripe that runs from the very top edge to the very bottom through the exact center, about 12.5 percent of the image width, IN FRONT OF both illustrations, solid and continuous. In its center reproduce the same white vertical Japanese title inside the original very thin ivory rectangle, four crisp, large Mincho characters, in this exact order from top to bottom:
+東
+方
+斑
+桜
+The four glyphs must be exact, not simplified Chinese. The text block starts at 32 percent and ends at 68 percent of the image height, occupying nearly the full width of that black band, as in the original. Absolutely no other writing or glyphs anywhere. As on the portrait reference, no corner credits.
+Keep the quiet lavender-to-smoky-blue evening sky, little off-white full moon at upper left, the large single softly billowing pale pink flowering canopy behind the two hats and a low, nearly black distant hillside silhouette as in source. Preserve the empty sky above their heads and the delicate sparse drifting petals. Enhance only the finish: a dewy, luminous atmosphere, sheer pearl moonlight drifting in from the upper left, elegantly catching the cap edges and the outermost strands of pink-white hair. A restrained reflected blush from the pink blossoms, subtly cooler rim light on the far right side, glints along the edges of the white frills, hand-painted lucid turquoise shadows in left fabric, deep aubergine-violet shadows in right fabric, lively nuanced folds, quiet gradation of colored light and velvety deep blacks. Visible gentle brush grain, disciplined ink, detailed serene faces, no plastic shine. Preserve simplicity, recognizable silhouette, the original gentle melancholy. No added objects, no tree trunk or branches, no butterflies, no extra insignia, no border around the artwork, no rays, no magical effects, no bullets, no flare, no dramatic fake bokeh or dense particles, no new background scenery. This should feel like the original small jewel of a cover brought into focus for print.
+```

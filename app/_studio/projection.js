@@ -9,7 +9,7 @@ function surface(w, h) {
   node.height = h
   return node
 }
-export function project(canvas, bytes, language, origin, mountain) {
+export function project(canvas, bytes, language, getTarget, mountain) {
   const pen = canvas.getContext('2d')
   if (!pen) throw new Error('No canvas')
   const bridge = canvas
@@ -26,12 +26,6 @@ export function project(canvas, bytes, language, origin, mountain) {
     const { width: w, height: h } = bounds
     const top = 0,
       whole = { x: 0, y: 0, w, h }
-    const start = {
-      x: w * origin.x,
-      y: h * origin.y,
-      w: w * origin.w,
-      h: h * origin.h
-    }
     const scale = Math.min(2, devicePixelRatio || 1)
     bridge.width = round(w * scale)
     bridge.height = round(h * scale)
@@ -41,7 +35,6 @@ export function project(canvas, bytes, language, origin, mountain) {
     const midX = small ? w * 0.5 : w * 0.72
     const midY = small ? h * 0.433 : h * 0.5
     return {
-      start,
       whole,
       end: whole,
       w,
@@ -88,9 +81,12 @@ export function project(canvas, bytes, language, origin, mountain) {
     const t = 0.6 * (1 - departure)
     const n = Math.min(249, Math.floor(unit(ms / cycle) * 250))
     const strength = 1 - ease(0.02, 0.23, departure)
-    const { start, whole, w, h, top, palette } = scene
+    const { whole, w, h, top, palette } = scene
     const spread = ease(0.018, 0.47, t)
-    const frame = boxBetween(start, whole, spread)
+    const frame =
+      spread === 1
+        ? whole
+        : boxBetween(getTarget(canvas.getBoundingClientRect()), whole, spread)
 
     pen.clearRect(0, 0, w, h)
     if (t < 0.5) {

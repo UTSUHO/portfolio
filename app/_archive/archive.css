@@ -1,4 +1,4 @@
-/* The archive uses the same sheet, type scale and controls as the works index. */
+/* The library and notes share a paper sheet, type scale and controls. */
 #rei-studio .records {
   --carbon: #151c2e;
   --verm: #e44a29;
@@ -22,6 +22,15 @@
   display: flex;
   flex-wrap: wrap;
   gap: 4px;
+}
+#rei-studio .catalog-shelves button span {
+  color: var(--rust);
+  font: 700 0.82em/1.1 var(--mono);
+  padding-left: 0.8em;
+  border-left: 1px solid currentColor;
+}
+#rei-studio .catalog-shelves [aria-pressed='true'] span {
+  color: #ffac84;
 }
 #rei-studio .records .categories button {
   gap: 0.83em;
@@ -168,6 +177,9 @@
 #rei-studio .archive-image.image-srpg {
   background: radial-gradient(ellipse, #30575a, #142135);
 }
+#rei-studio .archive-image .mesh-still {
+  transition: none;
+}
 #rei-studio .archive-image.image-1984-dust-jacket-design {
   background: #d7d2c4;
 }
@@ -200,7 +212,7 @@
 #rei-studio
   .index-entry:is(:hover, :focus-visible)
   .archive-image
-  :is(img, svg) {
+  :is(img, svg):not(.mesh-still) {
   transform: scale(1.045);
 }
 #rei-studio .index-entry p {
@@ -220,9 +232,22 @@
 #rei-studio .annotations strong {
   color: var(--rust);
 }
-#rei-studio .annotations span:before {
+#rei-studio .annotations > span:not(.project-tag):before {
   content: '#';
   color: #716d62;
+}
+#rei-studio .project-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.34em;
+  white-space: nowrap;
+  color: var(--carbon);
+}
+#rei-studio .project-tag i {
+  display: inline-grid;
+  grid-template-columns: repeat(3, 0.42em);
+  gap: 1px;
+  height: 0.86em;
 }
 #rei-studio .index-entries[data-mode='grid'] {
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -273,6 +298,111 @@
 }
 #rei-studio [data-mode='list'] p {
   max-width: 56em;
+}
+#rei-studio .catalog-item {
+  min-width: 0;
+  display: grid;
+  grid-template-rows: 1fr auto;
+}
+#rei-studio .catalog-item h2 {
+  font-size: clamp(18px, 1.76cqw, 22px);
+  text-wrap: balance;
+}
+#rei-studio .catalog-file {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  min-height: 44px;
+  color: var(--rust);
+  font: 700 clamp(13px, 1.4cqw, 16px)/1.4 var(--ui);
+}
+#rei-studio .catalog-file .folioFlag {
+  width: 1.1em;
+  height: 1.1em;
+  flex: none;
+}
+#rei-studio .catalog-file strong {
+  color: var(--carbon);
+  font-weight: 600;
+}
+#rei-studio .catalog-file span:last-child {
+  margin-left: auto;
+  font: 700 1.25em/1 var(--mono);
+}
+#rei-studio .catalog-file:is(:hover, :focus-visible) strong {
+  color: var(--rust);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+#rei-studio .catalog-file:focus-visible {
+  outline-color: var(--rust);
+}
+#rei-studio [data-mode='grid'] .catalog-file {
+  border-top: 1px solid var(--rule);
+  margin-top: 0.65em;
+}
+#rei-studio [data-mode='grid'] .catalog-item .annotations {
+  border: none;
+  padding-top: 0;
+}
+#rei-studio [data-mode='list'] .catalog-item {
+  grid-template: auto / minmax(0, 1fr) auto;
+  align-items: center;
+  border-bottom: 1px solid var(--rule);
+}
+#rei-studio [data-mode='list'] .catalog-item .index-entry {
+  border-bottom: none;
+}
+#rei-studio [data-mode='list'] .catalog-file {
+  width: 21cqw;
+  margin-left: 2.2cqw;
+  padding-left: 1.5cqw;
+  border-left: 1px solid var(--rule);
+}
+@container (min-width: 761px) {
+  #rei-studio [data-mode='list'] .catalog-item .index-entry {
+    grid-template: auto auto / clamp(40px,3.55cqw,48px) minmax(0,1fr) minmax(0,1fr);
+    align-items: center;
+    gap: 0.36em 1.8cqw;
+    padding: clamp(9px,0.8cqw,11px) 0;
+  }
+  #rei-studio [data-mode='list'] .catalog-item .archive-image {
+    grid-area: 1/1/3/2;
+    aspect-ratio: 4/5;
+  }
+  #rei-studio [data-mode='list'] .catalog-item .entry-dateline {
+    grid-area: 1/2;
+    align-self: end;
+  }
+  #rei-studio [data-mode='list'] .catalog-item h2 {
+    grid-area: 2/2;
+    justify-content: flex-start;
+    align-self: start;
+    font-size: clamp(17px,1.8cqw,22px);
+  }
+  #rei-studio [data-mode='list'] .catalog-item p {
+    grid-area: 1/3;
+    align-self: end;
+    line-height: 1.45;
+  }
+  #rei-studio [data-mode='list'] .catalog-item .annotations {
+    grid-area: 2/3;
+    align-self: start;
+  }
+}
+@container (max-width: 760px) {
+  #rei-studio [data-mode='list'] .catalog-item {
+    grid-template: auto / minmax(0, 1fr);
+  }
+  #rei-studio [data-mode='list'] .catalog-file {
+    width: auto;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  #rei-studio [data-mode='list'] .catalog-item:has(.catalog-file) .index-entry {
+    padding-bottom: 0;
+  }
 }
 #rei-studio .archive-pages {
   display: flex;
@@ -392,6 +522,26 @@
   }
 }
 @container (max-width: 600px) {
+  #rei-studio .catalog-item {
+    border-bottom: 1px solid var(--rule);
+  }
+  #rei-studio [data-mode='grid'] .catalog-item .index-entry {
+    border-bottom: none;
+  }
+  #rei-studio [data-mode='grid'] .catalog-item:has(.catalog-file) .index-entry {
+    padding-bottom: 0;
+  }
+  #rei-studio [data-mode='grid'] .catalog-file {
+    border: none;
+    margin: 0 0 0 33%;
+  }
+  #rei-studio .records .catalog-shelves button {
+    gap: 0.48em;
+    padding-inline: 0.25em 0.7em;
+  }
+  #rei-studio .catalog-shelves button span {
+    padding-left: 0.48em;
+  }
   #rei-studio .records .categories {
     gap: 2px;
   }
@@ -469,6 +619,13 @@
   }
 }
 @container (max-width: 385px) {
+  #rei-studio .catalog-shelves i {
+    display: none;
+  }
+  #rei-studio .records .catalog-shelves button {
+    gap: 0.3em;
+    font-size: 13px;
+  }
   #rei-studio .records .categories button {
     font-size: 12px;
   }
@@ -487,6 +644,42 @@
   }
   #rei-studio .sort-line select {
     max-width: 7em;
+  }
+}
+@container (max-width: 560px) {
+  #rei-studio [data-collection='library'] .sort-line {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) 44px;
+    gap: 0 4px;
+  }
+  #rei-studio [data-collection='library'] .sort-line .result-count {
+    grid-area: 1/1;
+  }
+  #rei-studio [data-collection='library'] .sort-line .clear {
+    grid-area: 1/2;
+  }
+  #rei-studio [data-collection='library'] .sort-line .order-field {
+    grid-area: 1/3;
+    justify-self: end;
+  }
+  #rei-studio [data-collection='library'] .sort-line .direction {
+    grid-area: 1/4;
+  }
+  #rei-studio [data-collection='library'] .sort-line .facet {
+    grid-area: 2/1/3/3;
+    margin: 0;
+  }
+  #rei-studio [data-collection='library'] .sort-line:not(:has(.state-filter)) .facet {
+    grid-column: 1/-1;
+  }
+  #rei-studio [data-collection='library'] .sort-line .state-filter {
+    grid-area: 2/3/3/5;
+  }
+  #rei-studio [data-collection='library'] .sort-line select {
+    max-width: none;
+  }
+  #rei-studio [data-collection='library'] :is(.facet, .state-filter) {
+    border-top: 1px dotted var(--rule);
   }
 }
 

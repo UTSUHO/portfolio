@@ -1,9 +1,8 @@
 import 'server-only'
 import type { LibraryCategory, LibraryStatus, LibraryType } from './types'
 import type { RelatedRef } from './related'
-import { workById } from './works'
+import { journalCovers, workById } from './works'
 import type { ProjectRecord } from './records/types'
-import pix from './records/pix'
 import srpg from './records/srpg'
 import poetry from './records/mead-of-poetry'
 import subtitles from './records/touhou-m1-comedy-series'
@@ -29,16 +28,6 @@ type RecordInfo = {
   file: ProjectRecord
 }
 const entries: Record<string, RecordInfo> = {
-  pix: {
-    id: 'lib-12',
-    file: pix,
-    status: 'in-progress',
-    category: 'Tools',
-    type: 'tool',
-    tags: ['Node.js', 'WSL2', 'Docker', 'Mutagen'],
-    thumbnail: '/studio/room.webp',
-    related: []
-  },
   srpg: {
     id: 'lib-11',
     file: srpg,
@@ -47,10 +36,7 @@ const entries: Record<string, RecordInfo> = {
     type: 'games',
     tags: ['Godot', 'SRPG'],
     thumbnail: '/images/contents/vegvisir.jpg',
-    related: [
-      { type: 'library', key: 'mead-of-poetry' },
-      { type: 'note', key: 'srpg-devlog' }
-    ]
+    related: [{ type: 'library', key: 'mead-of-poetry' }]
   },
   'mead-of-poetry': {
     id: 'lib-07',
@@ -62,8 +48,7 @@ const entries: Record<string, RecordInfo> = {
     thumbnail: '/studio/raven.webp',
     related: [
       { type: 'library', key: 'srpg' },
-      { type: 'library', key: 'humankind' },
-      { type: 'note', key: 'mead-of-poetry-prototype' }
+      { type: 'library', key: 'humankind' }
     ]
   },
   'touhou-m1-comedy-series': {
@@ -73,7 +58,7 @@ const entries: Record<string, RecordInfo> = {
     category: 'Localization',
     type: 'library',
     tags: ['JA–ZH', 'Subtitles'],
-    thumbnail: '/images/works/TH-M1.png',
+    thumbnail: journalCovers['touhou-m1-comedy-series'],
     related: [
       { type: 'library', key: 'madarazakura' },
       { type: 'library', key: 'humankind' }
@@ -112,7 +97,7 @@ const entries: Record<string, RecordInfo> = {
     category: 'Localization',
     type: 'library',
     tags: ['JA–ZH', 'STG'],
-    thumbnail: '/studio/saigyou-ayakashi-moon.webp',
+    thumbnail: journalCovers.madarazakura,
     related: [
       { type: 'library', key: 'touhou-m1-comedy-series' },
       { type: 'library', key: 'srpg' }

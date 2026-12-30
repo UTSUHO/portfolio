@@ -21,7 +21,12 @@ export type Work = {
 const engineering: Copy = ['软件工程', 'Engineering']
 const graphics: Copy = ['计算机图形学', 'Computer graphics']
 const game: Copy = ['游戏设计', 'Game design']
-const translation: Copy = ['日中翻译', 'JA–ZH translation']
+
+export const journalCovers = {
+  madarazakura: '/studio/madarazakura.webp',
+  'touhou-m1-comedy-series': '/studio/touhou-m1-stage.webp'
+} as const
+
 function project(
   id: string,
   year: number,
@@ -129,19 +134,6 @@ export const professional: Work[] = [
 ]
 export const personal: Work[] = [
   {
-    id: 'pix',
-    year: 2026,
-    scope: 'personal',
-    field: engineering,
-    format: 'drawing',
-    domain: 'engineering',
-    title: ['Pix · 个人工具', 'Pix · CLI'],
-    intro: [
-      '独立开发命令行工具，让 Pi 在 WSL2 和 Docker 之间切换环境后继续同一会话。',
-      'I built a CLI that keeps a Pi session going when you switch between WSL2 and Docker.'
-    ]
-  },
-  {
     id: 'srpg',
     year: 2026,
     scope: 'personal',
@@ -169,15 +161,16 @@ export const personal: Work[] = [
   },
   {
     id: 'touhou-m1-comedy-series',
-    year: 2021,
+    // Latest dated translation sheet (edition 19), not a start date.
+    year: 2025,
     scope: 'personal',
-    field: translation,
+    field: ['双语字幕', 'Subtitling'],
     format: 'journal',
     domain: 'collection',
     title: ['Touhou M-1 字幕', 'Touhou M-1 Subtitles'],
     intro: [
-      '参与日语喜剧字幕的翻译和校对，调整每句字幕的出入点，让观众跟得上包袱。',
-      'I translated and proofread subtitles for Japanese comedy, adjusting cues to keep the punchlines on time.'
+      '我参与了《东方 M-1 漫才大赛》第 8、10、13 至 19 回的汉化，主要负责日中双语字幕的时间轴。',
+      'I worked on editions 8, 10 and 13–19 of Touhou M-1 Grand Prix, primarily timing the Japanese and Chinese subtitles.'
     ]
   },
   {
@@ -208,15 +201,15 @@ export const personal: Work[] = [
   },
   {
     id: 'madarazakura',
-    year: 2019,
+    year: 2015,
     scope: 'personal',
-    field: translation,
+    field: ['游戏汉化', 'Game localization'],
     format: 'journal',
     domain: 'collection',
     title: ['《东方斑樱》汉化', 'Madarazakura'],
     intro: [
-      '参与协调《东方斑樱》的汉化。这款东方 Project 同人游戏以西行寺幽幽子为主角。',
-      'I helped coordinate the Chinese localization of Madarazakura, a Touhou Project fan game starring Yuyuko Saigyouji.'
+      '我负责游戏程序脱壳，让汉化组能把程序里的日文原文替换成中文译文。',
+      'I unpacked the game executable so the localization team could replace the embedded Japanese text with Chinese.'
     ]
   }
 ]
@@ -229,8 +222,3 @@ export function workById(id: string) {
 export function workPath(lang: Locale, work: Work) {
   return pathFor(lang, '/projects/' + work.id)
 }
-// Editorial order is independent of both publication date and the full list.
-export const features = {
-  personal: ['pix', 'mead-of-poetry', 'madarazakura'],
-  work: ['11']
-} as const

@@ -7,7 +7,7 @@ export const metadata = {
 }
 export default function Missing() {
   return (
-    <html lang="zh-CN">
+    <html lang="zh-CN" suppressHydrationWarning>
       <body className="missing">
         <main>
           <span>REI/OS　·　404</span>

@@ -1,9 +1,44 @@
-// Pixel sprites use the 1672 × 941 coordinates of the illustrated desk.
-// World motion is masked to the glass before the four foreground reactions are drawn.
-export function createPainter(home, matte, front, tube) {
+// Sky effects follow the local vista, while desk sprites follow the 1672 × 941 room.
+const reactions = ['engineering', 'games', 'cat', 'papers']
+const round = Math.round
+
+function brush(ctx, step) {
+  function rect(x, y, w, h, color, opacity = 1) {
+    ctx.globalAlpha = opacity
+    ctx.fillStyle = color
+    ctx.fillRect(
+      round(x / step),
+      round(y / step),
+      Math.max(1, round(w / step)),
+      Math.max(1, round(h / step))
+    )
+  }
+  function poly(points, color, alpha = 1, edge = false) {
+    ctx.globalAlpha = alpha
+    ctx.beginPath()
+    points.forEach(([x, y], i) =>
+      i
+        ? ctx.lineTo(round(x / step), round(y / step))
+        : ctx.moveTo(round(x / step), round(y / step))
+    )
+    if (edge) {
+      ctx.strokeStyle = color
+      ctx.stroke()
+    } else {
+      ctx.fillStyle = color
+      ctx.fill()
+    }
+  }
+  return { rect, poly }
+}
+
+export function createPainter(home, front, tube, origin, backdrop, vistaRect) {
   const objects = front.getContext('2d'),
-    crt = tube.getContext('2d')
-  if (!objects || !crt) throw new Error('Canvas 2D unavailable')
+    output = tube.getContext('2d'),
+    crt = surface(184, 156).getContext('2d')
+  if (!objects || !output || !crt) throw new Error('Canvas 2D unavailable')
+  const { rect, poly } = brush(objects, 2)
+  const sky = brush(backdrop, 1)
   let current = -1,
     focusAt = 0,
     powerAt = 0
@@ -13,33 +48,6 @@ export function createPainter(home, matte, front, tube) {
     node.width = w
     node.height = h
     return node
-  }
-  const round = Math.round
-  function rect(x, y, w, h, color, opacity = 1) {
-    objects.globalAlpha = opacity
-    objects.fillStyle = color
-    objects.fillRect(
-      round(x / 2),
-      round(y / 2),
-      Math.max(1, round(w / 2)),
-      Math.max(1, round(h / 2))
-    )
-  }
-  function poly(points, color, alpha = 1, edge = false) {
-    objects.globalAlpha = alpha
-    objects.beginPath()
-    points.forEach(([x, y], i) =>
-      i
-        ? objects.lineTo(round(x / 2), round(y / 2))
-        : objects.moveTo(round(x / 2), round(y / 2))
-    )
-    if (edge) {
-      objects.strokeStyle = color
-      objects.stroke()
-    } else {
-      objects.fillStyle = color
-      objects.fill()
-    }
   }
   let seed = 22741
   function rand() {
@@ -61,6 +69,7 @@ export function createPainter(home, matte, front, tube) {
   const sin = Math.sin,
     cos = Math.cos
   function train(x, y, night) {
+    const { rect, poly } = sky
     for (let n = 0; n < 4; n++) {
       const a = x - n * 85
       const body = night ? '#4777a7' : '#914454',
@@ -107,10 +116,10 @@ export function createPainter(home, matte, front, tube) {
   }
   function flock(t, y, ink) {
     for (let i = 0; i < 6; i++) {
-      const u = ((t * 43 + 835) % 1580) + 230 - 32 * i,
+      const u = ((t * 43 + 689) % 1640) - 20 - 32 * i,
         v = y + sin(t * 1.6 + i) * 4 + (i % 3) * 10 - i * 2
       const flap = sin(t * 7.1 + i * 0.7) * 5
-      poly(
+      sky.poly(
         [
           [u - 9, v - flap],
           [u - 5, v - 3],
@@ -125,7 +134,8 @@ export function createPainter(home, matte, front, tube) {
     }
   }
   function airship(t) {
-    const x = 230 + ((t * 41 + 780) % 1500),
+    const { rect } = sky
+    const x = ((t * 41 + 774) % 1500) - 160,
       y = 141 + 5 * sin(t * 0.92)
     const blimp = [
       '    rr            nnnnnnnnn         ',
@@ -152,13 +162,14 @@ export function createPainter(home, matte, front, tube) {
     rect(x + 68, y + 48, 6, 3, '#ffe740', 0.5 + 0.48 * cos(t * 4))
   }
   function seasons(t, k) {
+    const { rect, poly } = sky
     if (state.season === 0 || state.season === 2) {
       const pink = state.season === 0
       for (let n = 0; n < (pink ? 72 : 44); n++) {
         const [a, b, d, s] = flakes[n]
         const y = ((b + (24 + 47 * d) * t) % 560) - 32
         const x =
-          338 + ((a + 41 * t + 52 * sin(s + t * 1.22) + y * 0.42 + 94) % 1350)
+          ((a + 41 * t + 52 * sin(s + t * 1.22) + y * 0.42 + 94) % 1350) - 58
         const l = (pink ? 15 : 18) * (0.55 + 0.64 * d),
           dy = sin(2.1 * t + s) * l * 0.48,
           tilt = cos(3 * t + s) * l * 0.46
@@ -182,7 +193,7 @@ export function createPainter(home, matte, front, tube) {
     } else if (state.season === 1 && k === 1) {
       for (const [a, b, d] of flakes) {
         const y = ((b + (290 + 415 * d) * t) % 570) - 32
-        const x = 355 + ((a - y * 0.23 + 1390) % 1360)
+        const x = ((a - y * 0.23 + 1390) % 1360) - 41
         poly(
           [
             [x, y],
@@ -195,7 +206,7 @@ export function createPainter(home, matte, front, tube) {
       }
     } else if (state.season === 1 && k === 0) {
       for (const [a, b, s, j] of shine) {
-        const x = 410 + a * 1150 + sin(s + t) * 16,
+        const x = 14 + a * 1150 + sin(s + t) * 16,
           y = 315 + b * 168 + cos(t * 0.8 + j * 27) * 11
         const glow = Math.max(0, sin(t * 2 + s))
         rect(x - 4, y - 4, 12, 12, '#ffe81f', glow * 0.22)
@@ -206,7 +217,7 @@ export function createPainter(home, matte, front, tube) {
     } else if (state.season === 3) {
       for (const [a, b, d, s] of flakes) {
         const y = ((b + (15 + 46 * d) * t) % 552) - 18
-        const x = 380 + ((a + 9 * t + 13 * sin(s + t * 1.15) + y * 0.18) % 1320)
+        const x = ((a + 9 * t + 13 * sin(s + t * 1.15) + y * 0.18) % 1320) - 16
         const v = 1
         rect(
           x,
@@ -223,61 +234,101 @@ export function createPainter(home, matte, front, tube) {
       }
     }
   }
+  // Coordinates are measured on the four 1276 × 502 landscapes. Keep reflections
+  // off the sunset warehouses, the city embankments and the ice in the foreground.
+  const water = [
+    [451, 440, 605, 59],
+    [37, 415, 1188, 82],
+    [230, 390, 890, 56],
+    [25, 389, 1205, 107]
+  ]
+  const cityLights = [
+    [270, 358],
+    [305, 357],
+    [348, 359],
+    [469, 357],
+    [529, 355],
+    [561, 353],
+    [609, 357],
+    [788, 357],
+    [852, 353],
+    [892, 355],
+    [921, 358],
+    [968, 357],
+    [1004, 358]
+  ]
+  const stationLights = [
+    [94, 347],
+    [117, 349],
+    [146, 349],
+    [163, 347],
+    [212, 349],
+    [233, 349],
+    [246, 349],
+    [276, 345],
+    [355, 349],
+    [369, 348],
+    [438, 350],
+    [490, 351]
+  ]
+  const neon = [201, 224, 745, 942, 1095, 1142]
+  const gold = [
+    77, 125, 147, 267, 286, 469, 516, 609, 788, 892, 968, 1067, 1212
+  ]
   function skyMotion(t) {
-    objects.clearRect(0, 0, 836, 471)
+    backdrop.save()
+    backdrop.scale(vistaRect[2] / 1276, vistaRect[3] / 502)
+    backdrop.lineWidth = 2
+    const { rect } = sky
     const k = state.sky
     if (k === 0) {
-      train(((t * 110 + 940) % 1940) + 35, 371, false)
+      train(((t * 110 + 639) % 1940) - 60, 374, false)
       flock(t, 148, '#402a49')
     } else if (k === 1) {
-      train(((t * 153 + 790) % 1920) + 130, 352, true)
-      rect(790, 65, 6, 4, '#ff546e', 0.57 + 0.42 * sin(3.4 * t))
-      for (let n = 0; n < 13; n++)
-        rect(
-          470 + n * 83,
-          330 + sin(16 * n) * 10,
-          4,
-          2,
-          '#fffcc1',
-          Math.max(0, sin(2 * t + n))
-        )
+      // The train runs behind the buildings at both ends of the steel viaduct.
+      backdrop.save()
+      backdrop.beginPath()
+      backdrop.rect(184, 286, 935, 26)
+      backdrop.clip()
+      train(((t * 153 + 584) % 1920) - 60, 311, true)
+      backdrop.restore()
+      rect(359, 8, 5, 4, '#ff7380', 0.57 + 0.42 * sin(3.4 * t))
+      cityLights.forEach(([x, y], n) =>
+        rect(x - 2, y - 1, 4, 2, '#fffcc1', Math.max(0, sin(2 * t + n)))
+      )
     } else if (k === 2) {
       const pulse = Math.pow(0.5 + 0.5 * sin(t * 2.2), 4)
-      rect(857, 98, 9, 4, '#fff6da', pulse)
-      rect(861, 96, 2, 9, '#ffffff', pulse)
-      for (let n = 0; n < 12; n++)
+      rect(456, 81, 9, 4, '#fff6da', pulse)
+      rect(459, 79, 2, 9, '#ffffff', pulse)
+      stationLights.forEach(([x, y], n) =>
         rect(
-          620 + n * 25,
-          356,
+          x - 2,
+          y - 1,
           4,
           3,
           '#fff4b9',
           Math.max(0, cos(1.95 * t + n * 0.6))
         )
+      )
     } else if (k === 3) {
       airship(t)
     }
     seasons(t, k)
+    const [left, top, width, height] = water[k]
     for (const [a, b, phase, j] of shine) {
-      const x = k === 0 ? 656 + a * 481 : 529 + a * 993,
-        y = 416 + b * 80
-      const light =
-        k === 1
-          ? j > 0.65
-            ? '#ff92bf'
-            : '#75defd'
-          : k >= 2
-          ? '#ffffff'
-          : j > 0.5
-          ? '#ff9c62'
-          : '#ffdf9c'
+      let x = left + a * width
+      const y = top + b * height
+      let light = k === 0 ? (j > 0.5 ? '#ff9c62' : '#ffdf9c') : '#ffffff'
+      if (k === 1) {
+        const bands = j > 0.65 ? neon : gold
+        x = j < 0.13 ? 366 : bands[Math.floor(a * bands.length)]
+        light = j < 0.13 ? '#ff92bf' : j > 0.65 ? '#75defd' : '#ffdf9c'
+      }
       const op = (1 + sin(t * (3 + j * 2) + phase)) * 0.29
-      rect(x + sin(t + phase) * 6, y, 4 + 15 * j, 2, light, op)
+      const size = 4 + 15 * j
+      rect(x + sin(t + phase) * 6 - size / 2, y, size, 2, light, op)
     }
-    objects.globalAlpha = 1
-    objects.globalCompositeOperation = 'destination-in'
-    objects.drawImage(matte, 0, 0, 836, 253)
-    objects.globalCompositeOperation = 'source-over'
+    backdrop.restore()
   }
   function wakeCat(t) {
     const blink = t % 3.3 > 3.12
@@ -360,7 +411,9 @@ export function createPainter(home, matte, front, tube) {
     const read = surface(184, 156).getContext('2d', {
       willReadFrequently: true
     })
-    read.drawImage(home, 244, 422, 184, 156, 0, 0, 184, 156)
+    // The CRT is positioned in desk coordinates, but home is just the computer.
+    const [left, top] = origin
+    read.drawImage(home, 244 - left, 422 - top, 184, 156, 0, 0, 184, 156)
     const raw = read.getImageData(0, 0, 184, 156).data
     for (let x = 0; x < 184; x++) {
       ridge[x] = 83
@@ -463,11 +516,32 @@ export function createPainter(home, matte, front, tube) {
   function monitor(t) {
     const on = current === 0
     if (!on) {
-      if (tube.classList.contains('powered')) tube.classList.remove('powered')
+      tube.classList.remove('powered')
+      // The location's palette changes the casing, never the cyan phosphor.
+      if (home && state.sky && !tube.classList.contains('standby')) {
+        tube.classList.add('standby')
+        crt.clearRect(0, 0, 184, 156)
+        crt.save()
+        crt.clip(glassShape)
+        crt.drawImage(
+          home,
+          244 - origin[0],
+          422 - origin[1],
+          184,
+          156,
+          0,
+          0,
+          184,
+          156
+        )
+        crt.restore()
+        display()
+      }
       return
     }
     if (!tube.classList.contains('powered')) {
       powerAt = state.paused ? t - 1.13 : t
+      tube.classList.remove('standby')
       tube.classList.add('powered')
     }
     const time = Math.max(0, t - powerAt)
@@ -496,6 +570,11 @@ export function createPainter(home, matte, front, tube) {
     crt.fillStyle = '#18002d20'
     for (let y = 6; y < 156; y += 3) crt.fillRect(0, y, 184, 1)
     crt.restore()
+    display()
+  }
+  function display() {
+    output.clearRect(0, 0, tube.width, tube.height)
+    output.drawImage(crt.canvas, 0, 0, tube.width, tube.height)
   }
   function turnLeaf(f) {
     const hold = state.paused,
@@ -503,20 +582,24 @@ export function createPainter(home, matte, front, tube) {
     const u = Math.min(t / 1.32, 1),
       p = u * u * (3 - 2 * u),
       a = p * Math.PI
-    const near = [1376, 734],
-      far = [1307, 644]
+    const near = [1377, 734],
+      far = [1311, 645]
     const lift = Math.sin(a)
     const at = (x, y) => {
       const curl = Math.sin(x * Math.PI) * lift
       const side = Math.cos(a) * x
       return [
-        1307 + 69 * y + (125 + 37 * y) * side - 26 * x * lift - 13 * curl,
-        644 +
-          90 * y -
-          10 * x -
+        far[0] +
+          (near[0] - far[0]) * y +
+          (132 + (side > 0 ? 14 : 28) * y) * side -
+          26 * x * lift -
+          13 * curl,
+        far[1] +
+          (near[1] - far[1]) * y -
+          (1 + 7 * y) * x -
           93 * x * lift -
           40 * curl -
-          8 * Math.sin(x * Math.PI) +
+          8 * Math.sin(x * Math.PI) -
           3 * side
       ]
     }
@@ -576,14 +659,14 @@ export function createPainter(home, matte, front, tube) {
       turnLeaf(f)
       return
     }
-    if (!state.paused && current === 1) {
+    if (current === 1) {
       const route = [
-        [791, 683],
-        [843, 683],
-        [832, 659],
-        [880, 659]
+        [801, 683],
+        [854, 683],
+        [853, 659],
+        [803, 659]
       ]
-      const phase = (f * 1.48) % 4,
+      const phase = state.paused ? 1.3 : (f * 1.48) % 4,
         n = Math.floor(phase),
         u = Math.min(1, (phase - n) * 1.72)
       const a = route[n],
@@ -627,16 +710,22 @@ export function createPainter(home, matte, front, tube) {
     }
     objects.globalAlpha = 1
   }
-  prepareCrt()
+  tube.classList.remove('powered', 'standby')
+  crt.clearRect(0, 0, 184, 156)
+  if (home) prepareCrt()
   return {
     ridge,
     draw(t, focus, options) {
+      const { enabled } = options
+      if (focus >= 0 && enabled && !enabled(reactions[focus])) focus = -1
+      if (!home && focus === 0) focus = -1
       if (current !== focus) {
         current = focus
         focusAt = t
       }
       state = options
-      skyMotion(t)
+      objects.clearRect(0, 0, 836, 471)
+      if (backdrop && (!enabled || enabled('vista'))) skyMotion(t)
       monitor(t)
       accent(t)
     }

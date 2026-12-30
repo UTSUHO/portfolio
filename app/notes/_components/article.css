@@ -51,6 +51,8 @@
   margin-top: 2.2cqw;
   max-height: 90svh;
   overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--rust) var(--soft);
 }
 .reader-toc > span,
 .reader-toc a {

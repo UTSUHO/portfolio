@@ -1,11 +1,13 @@
 'use client'
 
+import { useEffect, useRef, useState } from 'react'
 import { type Locale, local, word, scopes, pathFor } from '@/lib/locale'
 import { workById, workPath, type Work } from '@/lib/data/works'
 import { callouts } from '@/lib/data/plates'
 import type { Dossier } from '@/lib/data/projects'
-import { changeOptions, option, useOptions } from '../_shared/location'
+import { changeOptions, option, read, useOptions } from '../_shared/location'
 import { Plate } from '../_art/Plate'
+import { adjacentQuery } from '../_shared/recordLinks'
 
 const companion: Record<string, string> = {
   '14': '15',
@@ -17,6 +19,129 @@ const companion: Record<string, string> = {
   '06': '08',
   '08': '06'
 }
+
+function Drawing({
+  id,
+  lang,
+  hints,
+  initial
+}: {
+  id: string
+  lang: Locale
+  hints: Dossier['hints']
+  initial: number
+}) {
+  const figure = useRef<HTMLElement>(null)
+  const [pin, setPin] = useState(initial)
+  const [motion, setMotion] = useState(false)
+  const [visible, setVisible] = useState(false)
+  const [paused, setPaused] = useState(false)
+  const playing = motion && visible && !paused
+  const toggleLabel = paused
+    ? local(lang, '继续标注轮播', 'Resume callouts')
+    : local(lang, '暂停标注轮播', 'Pause callouts')
+
+  // Deep links and manual choices are shareable. Automatic steps stay local.
+  useEffect(() => setPin(initial), [initial])
+  useEffect(() => {
+    const node = figure.current
+    if (!node) return
+    const media = matchMedia('(prefers-reduced-motion: reduce)')
+    let inView = false
+    const sync = () => {
+      setMotion(!media.matches && read('pause') !== '1')
+      setVisible(inView && !document.hidden)
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting
+      sync()
+    })
+    observer.observe(node)
+    media.addEventListener('change', sync)
+    document.addEventListener('visibilitychange', sync)
+    return () => {
+      observer.disconnect()
+      media.removeEventListener('change', sync)
+      document.removeEventListener('visibilitychange', sync)
+    }
+  }, [])
+
+  return (
+    <figure
+      ref={figure}
+      className="measurement"
+      data-motion={motion || undefined}
+      data-playing={playing || undefined}
+    >
+      <div className="archView">
+        <span className="projectionNo">FIG. 0{pin + 1}</span>
+        {motion && (
+          <button
+            className="projectionToggle"
+            type="button"
+            aria-label={toggleLabel}
+            title={toggleLabel}
+            onClick={() => setPaused(value => !value)}
+          >
+            <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+              <path
+                fill="currentColor"
+                d={paused ? 'M4 2 14 8 4 14Z' : 'M3 2H6V14H3ZM10 2H13V14H10Z'}
+              />
+            </svg>
+          </button>
+        )}
+        <div className="modelPrint">
+          <Plate
+            lang={lang}
+            id={id}
+            marker={pin}
+            label={word(lang, hints[pin])}
+            className="technicalDrawing"
+          />
+        </div>
+        <span className="projectionNote">
+          {local(lang, '原理示意', 'SCHEMATIC')}
+        </span>
+      </div>
+      <div
+        className="points"
+        role="group"
+        aria-label={local(lang, '切换图纸标注', 'Drawing callouts')}
+      >
+        {callouts[id].map((point, i) => (
+          <button
+            key={i}
+            type="button"
+            data-drawing={i}
+            aria-pressed={i === pin}
+            onClick={() => {
+              setPin(i)
+              changeOptions({ pin: String(i + 1) })
+            }}
+          >
+            {word(lang, point)}
+            {motion && i === pin && (
+              <i
+                className="calloutProgress"
+                aria-hidden="true"
+                onAnimationEnd={() => setPin((i + 1) % hints.length)}
+              />
+            )}
+          </button>
+        ))}
+      </div>
+      <figcaption aria-live={playing ? 'off' : 'polite'}>
+        {hints.map((hint, i) => (
+          <span key={i} aria-hidden={pin !== i}>
+            {word(lang, hint)}
+          </span>
+        ))}
+      </figcaption>
+    </figure>
+  )
+}
+
 export default function Technical({
   lang,
   work,
@@ -32,19 +157,14 @@ export default function Technical({
   const pin = Number(option(params, 'pin', ['1', '2', '3'] as const, '1')) - 1
   const link = companion[id] ? workById(companion[id]) : null
   const target = link
-    ? workPath(lang, link)
+    ? workPath(lang, link) + adjacentQuery(params, id)
     : id === '10'
-    ? pathFor(lang, '/ai-training-showcase')
+    ? pathFor(lang, '/ai-training-showcase' + adjacentQuery(params, id))
     : null
   const title = link
     ? word(lang, link.title)
     : local(lang, '训推平台演示', 'Platform demo')
-  const group =
-    work.scope === 'personal'
-      ? 'TOOLS'
-      : id === '11' || id === '12'
-      ? '3D GRAPHICS'
-      : 'SYSTEMS'
+  const group = id === '11' || id === '12' ? '3D GRAPHICS' : 'SYSTEMS'
   return (
     <section className="techLeaf">
       <header className="archiveBand">
@@ -63,7 +183,7 @@ export default function Technical({
           {zh ? '技术档案' : 'Technical file'}
         </div>
         <span className="drawingNo">
-          {id === 'pix' ? 'PIX' : 'NO. ' + id} / {group}
+          NO. {id} / {group}
         </span>
         {target && (
           <a className="nextBook" href={target}>
@@ -81,43 +201,13 @@ export default function Technical({
         </div>
       </div>
       <div className="techBody">
-        <figure className="measurement">
-          <div className="archView">
-            <span className="projectionNo">FIG. 0{pin + 1}</span>
-            <div className="modelPrint">
-              <Plate
-                lang={lang}
-                id={id}
-                marker={pin}
-                label={word(lang, file.hints[pin])}
-                className="technicalDrawing"
-              />
-            </div>
-            <span className="projectionNote">
-              {zh ? '原理示意' : 'SCHEMATIC'}
-            </span>
-          </div>
-          <div
-            className="points"
-            role="group"
-            aria-label={zh ? '切换图纸标注' : 'Drawing callouts'}
-          >
-            {callouts[id].map((point, i) => (
-              <button
-                key={i}
-                type="button"
-                data-drawing={i}
-                aria-pressed={i === pin}
-                onClick={() => changeOptions({ pin: String(i + 1) })}
-              >
-                {word(lang, point)}
-              </button>
-            ))}
-          </div>
-          <figcaption aria-live="polite">
-            {word(lang, file.hints[pin])}
-          </figcaption>
-        </figure>
+        <Drawing
+          key={id}
+          id={id}
+          lang={lang}
+          hints={file.hints}
+          initial={pin}
+        />
         <div className="techReport">
           {file.sections.map(([heading, body], i) => (
             <section key={i}>
@@ -136,35 +226,10 @@ export default function Technical({
           <strong>{file.system}</strong>
         </div>
         <div>
-          <small>
-            {work.scope === 'personal'
-              ? local(lang, '设计目标', 'Design goal')
-              : local(lang, '项目成果', 'Outcome')}
-          </small>
+          <small>{local(lang, '项目成果', 'Outcome')}</small>
           <strong>{word(lang, file.result)}</strong>
         </div>
       </footer>
-      {id === 'pix' && (
-        <a
-          className="support-link"
-          href="https://github.com/UTSUHO/pix"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          {zh ? '在 GitHub 查看 Pix' : 'View Pix on GitHub'} ↗
-        </a>
-      )}
-      {id === '11' && (
-        <a
-          className="support-link"
-          href={pathFor(lang, '/notes/building-with-webgl')}
-        >
-          {zh
-            ? '延伸阅读 · WebGL 开发笔记'
-            : 'Related note · Building with WebGL'}{' '}
-          ↗
-        </a>
-      )}
     </section>
   )
 }

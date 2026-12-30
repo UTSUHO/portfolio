@@ -69,7 +69,11 @@ export function LanguageKeys({
     target.search = location.search
     target.hash = location.hash
     const sections = document.querySelectorAll<HTMLElement>('[data-section]')
-    if (sections.length) {
+    const currentChapter = document.querySelector<HTMLAnchorElement>(
+      '.reader-toc a[aria-current="location"]'
+    )
+    if (currentChapter) target.hash = currentChapter.hash
+    else if (sections.length) {
       const heading = Array.from(sections)
         .filter(h => h.getBoundingClientRect().top < innerHeight * 0.26)
         .pop()
@@ -145,9 +149,9 @@ export function Header({
         <Wordmark />
         <span className="code">DIGITAL IRONSMITH</span>
       </Link>
-      <LanguageKeys lang={lang} path={path} />
+      {!path.startsWith('/notes/') && <LanguageKeys lang={lang} path={path} />}
       {children ||
-        (back ? (
+        (back && (
           <Link
             prefetch={false}
             className="back"
@@ -166,18 +170,6 @@ export function Header({
             </svg>
             <span>{back.label}</span>
           </Link>
-        ) : (
-          <div className="links">
-            <Link prefetch={false} href={pathFor(lang, '/projects')}>
-              <svg viewBox="0 0 16 14" aria-hidden="true">
-                <path
-                  d="M0 2H1V1H7V3H15V4H16V12H15V13H1V12H0ZM2 5V6H14V5Z"
-                  fillRule="evenodd"
-                />
-              </svg>
-              {local(lang, '作品目录', 'Works')}
-            </Link>
-          </div>
         ))}
     </header>
   )
@@ -223,24 +215,50 @@ export function Strip({
   )
 }
 
-export function Footer({ lang, path }: { lang: Locale; path?: string }) {
+const footerItems = [
+  {
+    href: '/library',
+    zh: '资料库',
+    en: 'Library',
+    icon: 'M0 2H1V1H7V3H15V4H16V12H15V13H1V12H0ZM2 5V6H14V5Z'
+  },
+  {
+    href: '/notes',
+    zh: '笔记',
+    en: 'Notes',
+    icon: 'M2 0H14V10H13V11H12V12H11V13H10V14H2ZM4 3V4H12V3ZM4 6V7H12V6ZM9 9V13L13 9Z'
+  }
+] as const
+
+export function Footer({
+  lang,
+  path,
+  children
+}: {
+  lang: Locale
+  path: string
+  children?: ReactNode
+}) {
   return (
     <footer className="index-foot">
-      <span>© Rei Utsuho</span>
-      <nav aria-label={local(lang, '更多内容', 'More pages')}>
-        {(
-          [
-            ['/projects', '作品目录', 'Works'],
-            ['/library', '资料库', 'Library'],
-            ['/notes', '笔记', 'Notes']
-          ] as const
-        ).map(([href, zh, en]) => (
+      {children ?? <span>© Rei Utsuho</span>}
+      <nav aria-label={local(lang, '站点导航', 'Site navigation')}>
+        {footerItems.map(({ href, zh, en, icon }) => (
           <Link
             key={href}
             prefetch={false}
             href={pathFor(lang, href)}
-            aria-current={path === href ? 'page' : undefined}
+            aria-current={
+              path === href
+                ? 'page'
+                : path.startsWith(href + '/')
+                ? 'location'
+                : undefined
+            }
           >
+            <svg viewBox="0 0 16 14" aria-hidden="true">
+              <path d={icon} fillRule="evenodd" />
+            </svg>
             {local(lang, zh, en)}
           </Link>
         ))}
@@ -248,6 +266,34 @@ export function Footer({ lang, path }: { lang: Locale; path?: string }) {
     </footer>
   )
 }
+
+export function StudioFrame({
+  lang,
+  path,
+  quiet = false,
+  panorama = false,
+  children
+}: {
+  lang: Locale
+  path: string
+  quiet?: boolean
+  panorama?: boolean
+  children: ReactNode
+}) {
+  return (
+    <main
+      id="rei-studio"
+      className={panorama ? 'studio-frame panorama' : 'studio-frame'}
+      lang={lang === 'zh' ? 'zh-CN' : 'en'}
+    >
+      <div className={quiet ? 'studio quiet' : 'studio'}>
+        {children}
+        {!panorama && <Footer lang={lang} path={path} />}
+      </div>
+    </main>
+  )
+}
+
 export function studioBack(lang: Locale): BackTarget {
   return {
     label: local(lang, '返回工作室', 'Studio'),
@@ -260,8 +306,7 @@ export function Screen({
   part,
   path,
   back,
-  section,
-  footer = true
+  section
 }: {
   lang: Locale
   children: ReactNode
@@ -269,7 +314,6 @@ export function Screen({
   path: string
   back?: BackTarget
   section?: Domain
-  footer?: boolean
 }) {
   const target = back || studioBack(lang)
   const router = useRouter()
@@ -299,20 +343,17 @@ export function Screen({
     return () => window.removeEventListener('keydown', esc)
   }, [target.href, toStudio, close])
   return (
-    <main id="rei-studio" lang={lang === 'zh' ? 'zh-CN' : 'en'}>
-      <div className="studio">
-        <div className="record" data-part={part}>
-          <Header
-            lang={lang}
-            path={path}
-            back={target}
-            action={toStudio ? close : undefined}
-          />
-          {children}
-          <Strip lang={lang} current={section} />
-        </div>
-        {footer && <Footer lang={lang} path={path} />}
+    <StudioFrame lang={lang} path={path}>
+      <div className="record" data-part={part}>
+        <Header
+          lang={lang}
+          path={path}
+          back={target}
+          action={toStudio ? close : undefined}
+        />
+        {children}
+        <Strip lang={lang} current={section} />
       </div>
-    </main>
+    </StudioFrame>
   )
 }

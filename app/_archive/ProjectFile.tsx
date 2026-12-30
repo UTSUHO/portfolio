@@ -1,5 +1,4 @@
-import Link from 'next/link'
-import { type Locale, local, pathFor, word } from '@/lib/locale'
+import { type Locale, local, word } from '@/lib/locale'
 import {
   getAdjacentLibraryEntries,
   type LibraryRecord
@@ -8,8 +7,9 @@ import type { ReferenceTable } from '@/lib/data/records/types'
 import { IndexRule } from '../_shared/IndexHeading'
 import RelatedLinks from '../components/related-links'
 import { ArchiveShell } from './ArchiveShell'
-import { category, tagName } from './tags'
-import { LibraryLink, ProjectLink } from './ProjectLink'
+import { category } from './tags'
+import { ProjectTag } from './ProjectTag'
+import { AdjacentFileLink, LibraryLink, ProjectLink } from './ProjectLink'
 import { Cover } from './Cover'
 import { Foldout } from './Foldout'
 import './project-file.css'
@@ -84,17 +84,24 @@ export default function ProjectFile({
               {[
                 [local(lang, '版本', 'Edition'), word(lang, file.edition)],
                 [local(lang, '职责', 'Role'), word(lang, file.role)],
-                [local(lang, '状态', 'Status'), category(lang, entry.status)],
-                [
-                  local(lang, '标签', 'Tags'),
-                  entry.tags.map(t => tagName(lang, t)).join(' · ')
-                ]
+                [local(lang, '状态', 'Status'), category(lang, entry.status)]
               ].map(([label, value]) => (
                 <div key={label}>
                   <dt>{label}</dt>
                   <dd>{value}</dd>
                 </div>
               ))}
+              <div>
+                <dt>{local(lang, '标签', 'Tags')}</dt>
+                <dd>
+                  {entry.tags.map((tag, i) => (
+                    <span key={tag}>
+                      {i > 0 && ' · '}
+                      <ProjectTag tag={tag} lang={lang} />
+                    </span>
+                  ))}
+                </dd>
+              </div>
             </dl>
             {resource && (
               <a
@@ -178,10 +185,11 @@ export default function ProjectFile({
         >
           {[prev, next].map((other, i) =>
             other ? (
-              <Link
-                prefetch={false}
+              <AdjacentFileLink
+                lang={lang}
+                slug={slug}
                 key={other.slug}
-                href={pathFor(lang, '/library/' + other.slug)}
+                target={other.slug}
               >
                 <span>
                   {i
@@ -189,7 +197,7 @@ export default function ProjectFile({
                     : local(lang, '← 上一份', '← Previous')}
                 </span>
                 <strong>{word(lang, other.file.title)}</strong>
-              </Link>
+              </AdjacentFileLink>
             ) : (
               <div key={i} />
             )

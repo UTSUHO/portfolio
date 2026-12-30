@@ -1,11 +1,14 @@
 import { type Locale, type Copy, word } from '@/lib/locale'
 
 export const categories: Record<string, Copy> = {
+  Research: ['研究', 'Research'],
   Life: ['生活', 'Life'],
   Reading: ['阅读', 'Reading'],
   Tools: ['工具', 'Tools'],
   Games: ['游戏', 'Games'],
   Design: ['视觉设计', 'Design'],
+  Engineering: ['软件工程', 'Engineering'],
+  'Computer graphics': ['计算机图形学', 'Computer graphics'],
   Localization: ['翻译', 'Localization'],
   Tech: ['技术', 'Technology'],
   Thoughts: ['随想', 'Ideas'],

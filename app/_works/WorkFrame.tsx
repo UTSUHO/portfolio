@@ -12,32 +12,28 @@ import {
   pathFor,
   word
 } from '@/lib/locale'
+import { type Work, workById, workPath } from '@/lib/data/works'
+import { gameIDs, gameDemoFor } from '@/lib/data/games'
 import {
-  type Work,
-  features,
-  workPath,
-  professional,
-  personal
-} from '@/lib/data/works'
-import { fileLink } from '../_shared/recordLinks'
+  collection,
+  collectionIds,
+  collectionTurns
+} from '@/lib/data/collection'
+import { fileLink, libraryLink } from '../_shared/recordLinks'
 import './reading.css'
 
 const fieldIds = {
-  engineering: ['11', '14', 'pix'],
-  games: ['mead-of-poetry', 'srpg'],
-  collection: [
-    'madarazakura',
-    'touhou-m1-comedy-series',
-    '1984-dust-jacket-design',
-    'pix'
-  ]
+  engineering: ['11', '14'],
+  games: gameIDs,
+  collection: collectionIds
 }
 const sources = [
   'engineering',
   'games',
   'collection',
   'projects',
-  'library'
+  'library',
+  'archive'
 ] as const
 export function workBack(
   lang: Locale,
@@ -46,9 +42,7 @@ export function workBack(
   hasFile: boolean
 ): BackTarget {
   const from = option(params, 'from', sources, item.domain)
-  const list = new URLSearchParams()
-  list.set('item', item.id)
-  if (from === 'library' && hasFile) {
+  if (from === 'archive' && hasFile) {
     return {
       label: local(lang, '返回档案', 'Archive'),
       href: fileLink(lang, item.id, params)
@@ -57,13 +51,15 @@ export function workBack(
   if (
     from !== 'projects' &&
     from !== 'library' &&
+    from !== 'archive' &&
     fieldIds[from].includes(item.id)
   ) {
+    const list = new URLSearchParams({ item: item.id })
     const pin = option(params, 'pin', ['1', '2', '3'] as const, '1')
     if (from === 'engineering') list.set('pin', pin)
     if (from === 'games') {
-      const demo = option(params, 'demo', ['card', 'ice', ''] as const, '')
-      if (demo) list.set('demo', demo)
+      const demo = gameDemoFor(item.id)
+      if (demo && params.get('demo') === demo) list.set('demo', demo)
     }
     const label =
       lang === 'zh'
@@ -75,17 +71,9 @@ export function workBack(
           }[from]
     return { label, href: pathFor(lang, '/') + '?' + list + '#' + from }
   }
-  list.set('scope', item.scope)
-  list.set(
-    'view',
-    features[item.scope].some(id => id === item.id) &&
-      params.get('view') !== 'list'
-      ? 'featured'
-      : 'list'
-  )
   return {
-    label: local(lang, '作品目录', 'Works'),
-    href: pathFor(lang, '/projects?' + list)
+    label: local(lang, '返回资料库', 'Library'),
+    href: libraryLink(lang, item.id, params, item.scope)
   }
 }
 
@@ -103,25 +91,31 @@ export function WorkFrame({
   const params = useOptions()
   const from = option(params, 'from', sources, item.domain)
   const target = workBack(lang, item, params, !!archive)
-  const group = item.scope === 'work' ? professional : personal
-  const index = group.findIndex(w => w.id === item.id)
+  const turns = collectionTurns(item.id, from)
   const section =
-    from === 'collection' && item.id === 'pix' ? 'collection' : item.domain
-  function sibling(step: number) {
-    const sibling = group[index + step]
-    if (!sibling) return <span />
-    const query =
-      from === 'projects' || from === 'library'
-        ? '?from=projects&view=list'
-        : ''
+    from === 'collection' && collectionIds.includes(item.id)
+      ? 'collection'
+      : from === 'games' && gameIDs.includes(item.id)
+      ? 'games'
+      : item.domain
+
+  function turn(
+    volume: (typeof collection)[number] | undefined,
+    next: boolean
+  ) {
+    if (!volume) return <span aria-hidden="true" />
+    const [id, , title] = volume
     return (
-      <Link prefetch={false} href={workPath(lang, sibling) + query}>
+      <Link
+        prefetch={false}
+        href={workPath(lang, workById(id)) + '?from=collection'}
+      >
         <small>
-          {step === -1
-            ? local(lang, '← 上一件', '← Previous')
-            : local(lang, '下一件 →', 'Next →')}
+          {next
+            ? local(lang, '下一件 →', 'Next →')
+            : local(lang, '← 上一件', '← Previous')}
         </small>
-        <strong>{word(lang, sibling.title)}</strong>
+        <strong>{word(lang, title)}</strong>
       </Link>
     )
   }
@@ -136,7 +130,7 @@ export function WorkFrame({
       <div className="binding">
         <h1 className="sr-only">{word(lang, item.title)}</h1>
         <article className="caseSheet">{children}</article>
-        {archive && (
+        {archive && from !== 'archive' && (
           <Link
             prefetch={false}
             className="file-link"
@@ -149,31 +143,24 @@ export function WorkFrame({
             </span>
           </Link>
         )}
-        <nav
-          className="neighbors"
-          aria-label={local(
-            lang,
-            '同一分组的相邻作品',
-            'Adjacent works in this group'
-          )}
-        >
-          {sibling(-1)}
-          <Link
-            prefetch={false}
-            className="count"
-            href={pathFor(
+        {turns && (
+          <nav
+            className="collection-turns"
+            aria-label={local(
               lang,
-              '/projects?scope=' + item.scope + '&view=list&item=' + item.id
+              '猫的收藏 · 相邻藏品',
+              'Cat’s collection · Adjacent items'
             )}
-            aria-label={local(lang, '完整目录', 'Full index')}
           >
+            {turn(turns.previous, false)}
             <span>
-              {String(index + 1).padStart(2, '0')} /{' '}
-              {String(group.length).padStart(2, '0')}
+              <small>{local(lang, '猫的收藏', 'Collection')}</small>
+              {String(turns.index + 1).padStart(2, '0')} /{' '}
+              {String(collection.length).padStart(2, '0')}
             </span>
-          </Link>
-          {sibling(1)}
-        </nav>
+            {turn(turns.next, true)}
+          </nav>
+        )}
       </div>
     </Screen>
   )

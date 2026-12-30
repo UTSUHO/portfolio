@@ -1,7 +1,10 @@
-import type { Copy } from '../../locale'
 import type { RelatedRef } from '../related'
 
+// A second field is accepted only to keep the withdrawn bilingual drafts intact.
+type NoteText = readonly [string, string?]
+
 export type NoteCategory =
+  | 'Research'
   | 'Tech'
   | 'Life'
   | 'Thoughts'
@@ -21,7 +24,12 @@ export type PlateName =
 
 export type InlineText =
   | string
-  | Array<string | { strong: string } | { code: string }>
+  | Array<
+      | string
+      | { strong: string }
+      | { code: string }
+      | { label: string; href: `https://${string}` }
+    >
 
 export type NoteBlock =
   | string
@@ -31,22 +39,24 @@ export type NoteBlock =
   | {
       type: 'figure'
       src: `/images/notes/${string}`
+      width?: number
+      height?: number
       alt: string
       caption?: string
     }
 
 export interface NoteSection {
   id: `section-${number}`
-  title: Copy
+  title: NoteText
   level?: 2 | 3
   zh: NoteBlock[]
-  en: NoteBlock[]
+  en?: NoteBlock[]
 }
 
 export interface NoteEntry {
   slug: string
-  title: Copy
-  excerpt: Copy
+  title: NoteText
+  excerpt: NoteText
   date: string
   category: NoteCategory
   tags: string[]

@@ -1,10 +1,14 @@
 'use client'
 
 import type { ReactNode } from 'react'
-import { type Locale, local, pathFor } from '@/lib/locale'
+import { type Locale, local } from '@/lib/locale'
 import { Screen } from '../_shared/Chrome'
 import { useOptions } from '../_shared/location'
-import { indexOptions, presentationLink } from '../_shared/recordLinks'
+import {
+  notesLink,
+  libraryLink,
+  presentationLink
+} from '../_shared/recordLinks'
 import './archive.css'
 
 export function ArchiveShell({
@@ -19,8 +23,6 @@ export function ArchiveShell({
   const params = useOptions()
   const [, collection, slug] = path.split('/')
   const notes = collection === 'notes'
-  const query = indexOptions(params, notes)
-  if (slug) query.set('item', slug)
   const target = !slug
     ? undefined
     : !notes && params.get('from') === 'work'
@@ -32,7 +34,9 @@ export function ArchiveShell({
         label: notes
           ? local(lang, '返回笔记', 'Notes')
           : local(lang, '返回资料库', 'Library'),
-        href: pathFor(lang, '/' + collection + '?' + query)
+        href: notes
+          ? notesLink(lang, slug, params)
+          : libraryLink(lang, slug, params)
       }
   return (
     <Screen lang={lang} path={path} back={target} part={notes ? 6 : 7}>

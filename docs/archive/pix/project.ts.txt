@@ -1,0 +1,45 @@
+  pix: {
+    role: ['独立开发 · 进行中', 'Solo project · In progress'],
+    system: 'Node.js · WSL2 · Docker · Mutagen',
+    hints: [
+      [
+        'Mutagen 在 Windows 源目录与 WSL 工作副本之间双向同步。',
+        'Mutagen keeps the Windows source and WSL copy in sync.'
+      ],
+      [
+        '直接模式下，Pi 在 WSL2 里读取项目副本。',
+        'In direct mode, Pi reads the project copy in WSL2.'
+      ],
+      [
+        '沙箱模式下，Pi 在临时容器中使用同一个项目副本。',
+        'In sandbox mode, Pi uses that same copy in a temporary container.'
+      ]
+    ],
+    sections: [
+      [
+        ['从项目目录出发', 'Start in the project folder'],
+        [
+          '在 Windows 项目目录里输入 pix，工具就会准备 WSL2 里的工作副本，启动 Pi Coding Agent。',
+          'Type pix in a Windows project folder. It prepares a working copy in WSL2 and starts Pi Coding Agent there.'
+        ]
+      ],
+      [
+        ['编辑和运行分开', 'Edit here, run there'],
+        [
+          '我在 Windows 上编辑代码，让 Pi 读写 WSL2 里的 ext4 副本。这样可以减少跨文件系统的小文件读写。',
+          'I edit on Windows while Pi works on an ext4 copy in WSL2. That cuts down on small reads and writes across file systems.'
+        ]
+      ],
+      [
+        ['切换环境，保留会话', 'Keep the session'],
+        [
+          '每个项目都能选择直接运行或用 Docker 启动临时容器。两种方式共用一份配置和会话，容器退出后还能接着工作。',
+          'Each project runs directly or in a temporary Docker container. Both use the same settings and sessions, so work can continue after the container exits.'
+        ]
+      ]
+    ],
+    result: [
+      '用同一条命令启动 Pi，按项目选择运行环境。',
+      'One command starts Pi in the runtime chosen for each project.'
+    ]
+  },

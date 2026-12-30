@@ -36,17 +36,17 @@ function Divider({ scope, lang }: { scope: Scope; lang: Locale }) {
       </h3>
       <div className="cvCross">
         <a
-          href={pathFor(lang, '/projects?scope=' + scope)}
+          href={pathFor(lang, '/library?scope=' + scope + '&display=list')}
           id={'group-' + scope}
           rel="noreferrer"
           data-directory={scope}
           aria-label={
             lang === 'zh'
-              ? '查看' + word(lang, scopes[scope]) + '目录'
-              : 'View ' + word(lang, scopes[scope])
+              ? '在资料库查看' + word(lang, scopes[scope])
+              : 'View ' + word(lang, scopes[scope]) + ' in the library'
           }
         >
-          {lang === 'zh' ? '查看作品' : 'All works'}
+          {lang === 'zh' ? '资料库' : 'Library'}
           <span aria-hidden="true">↗</span>
         </a>
       </div>
@@ -146,11 +146,7 @@ function Creation({
       rel="noreferrer"
       data-cv-entry={item.key}
     >
-      <span className="cvWorkTitle">
-        {field && item.id === 'pix'
-          ? local(lang, 'Pix · 个人工具', 'Pix · CLI')
-          : word(lang, item.title)}
-      </span>
+      <span className="cvWorkTitle">{word(lang, item.title)}</span>
       <span className={field ? 'cvWhen' : 'cvNote'}>
         {word(lang, field ? item.date : item.text)}
       </span>
@@ -180,7 +176,7 @@ function Creations({
     const items = data.personal.filter(item => item.area === i)
     if (!items.length) return null
     const preferred = (entry: Creative) =>
-      Number(['madarazakura', 'mead-of-poetry', 'pix'].includes(entry.id))
+      Number(['madarazakura', 'mead-of-poetry'].includes(entry.id))
     return (
       <section key={i} className="cvGroup">
         <div className="cvDomain">

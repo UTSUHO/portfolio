@@ -13,13 +13,14 @@ body:has(#rei-studio),
   display: grid;
   align-content: center;
 }
-#rei-studio:has(.os-motion) {
+#rei-studio.studio-frame {
   max-width: clamp(880px, 144svh - 148px, 1480px);
 }
 #rei-studio {
   container-type: inline-size;
 }
 #rei-studio .studio {
+  --frame-gutter: 3cqw;
   --night: #16172a;
   --milk: #ffefc5;
   --warm: #ffbb66;
@@ -70,10 +71,8 @@ body:has(#rei-studio),
 }
 #rei-studio .bar,
 #rei-studio .tools,
-#rei-studio .links,
 #rei-studio .tools > div,
 #rei-studio .sight,
-#rei-studio .links a,
 #rei-studio .paneHead,
 #rei-studio .bar .signature {
   display: flex;
@@ -83,7 +82,7 @@ body:has(#rei-studio),
   min-height: max(56px, 6.9cqw);
   gap: 1em;
   justify-content: space-between;
-  padding: 0 3cqw;
+  padding: 3px var(--frame-gutter);
   border-bottom: 2px solid var(--warm);
 }
 #rei-studio .signature {
@@ -99,19 +98,6 @@ body:has(#rei-studio),
   padding-left: 1.75cqw;
   color: var(--warm);
 }
-#rei-studio .links {
-  gap: 2.8cqw;
-}
-#rei-studio .links a {
-  font-weight: 700;
-  gap: 0.6em;
-  font-size: clamp(14px, 1.55cqw, 17px);
-  padding: 0 0.16em;
-}
-#rei-studio .links a:hover {
-  color: var(--warm);
-}
-#rei-studio .links svg,
 #rei-studio .tools svg {
   width: 1.14em;
   height: 1.14em;
@@ -298,13 +284,9 @@ body:has(#rei-studio),
   outline: 2px solid var(--cold);
   outline-offset: 0;
 }
-#rei-studio .bar .back,
-#rei-studio .bar .links {
+#rei-studio .bar .back {
   flex: none;
   padding-inline-end: 0;
-}
-#rei-studio .bar > .links {
-  gap: 1.8cqw;
 }
 @container (max-width:815px) {
   #rei-studio .bar .signature span {
@@ -315,20 +297,15 @@ body:has(#rei-studio),
   }
 }
 @container (max-width:650px) {
+  #rei-studio .studio {
+    --frame-gutter: 3.7cqw;
+  }
   #rei-studio .bar {
     min-height: 60px;
-    padding: 0 3.7cqw;
     gap: 1cqw;
   }
   #rei-studio .bar .signature svg {
     width: min(35cqw, 180px);
-  }
-  #rei-studio .links {
-    gap: 2.5cqw;
-  }
-  #rei-studio .links a {
-    font-size: 13px;
-    gap: 0.35em;
   }
   #rei-studio .record .strips a {
     font-size: 12px;
@@ -345,12 +322,6 @@ body:has(#rei-studio),
   }
 }
 @container (max-width:540px) {
-  #rei-studio .bar > .links {
-    gap: 1.1cqw;
-  }
-  #rei-studio .bar .links svg {
-    display: none;
-  }
   #rei-studio .bar .signature svg {
     width: 32cqw;
   }
@@ -364,11 +335,8 @@ body:has(#rei-studio),
   }
 }
 @container (max-width:410px) {
-  #rei-studio .bar {
-    padding: 0 2.4cqw;
-  }
-  #rei-studio .bar .links a {
-    padding-inline: 0;
+  #rei-studio .studio {
+    --frame-gutter: 2.4cqw;
   }
   #rei-studio .bar .signature svg {
     width: 29.7cqw;
@@ -413,10 +381,6 @@ body:has(#rei-studio),
 #rei-studio .bar .back svg {
   flex: none;
 }
-#rei-studio .bar .links a {
-  display: inline-flex;
-  align-items: center;
-}
 #rei-studio .record {
   min-height: min(71cqw, 930px);
   min-width: 0;
@@ -445,7 +409,7 @@ body:has(#rei-studio),
   align-items: center;
   justify-content: space-between;
   gap: 0.6em;
-  padding: 0.3em 3cqw;
+  padding: 0.3em var(--frame-gutter);
   color: #d7d4c9;
   background: var(--night);
   font: 600 clamp(12px, 1.34cqw, 15px) / 1.5 var(--ui);
@@ -457,7 +421,7 @@ body:has(#rei-studio),
 }
 #rei-studio .index-foot nav {
   display: flex;
-  gap: clamp(5px, 2.5cqw, 32px);
+  gap: clamp(16px, 2.5cqw, 32px);
 }
 #rei-studio .index-foot a {
   display: flex;
@@ -465,11 +429,21 @@ body:has(#rei-studio),
   min-height: 44px;
   align-items: center;
   justify-content: center;
+  gap: 0.5em;
+  font: 700 clamp(14px, 1.45cqw, 16px) / 1 var(--ui);
+  white-space: nowrap;
+  color: var(--milk);
 }
-#rei-studio .index-foot a[aria-current='page'] {
+#rei-studio .index-foot svg {
+  width: 1.14em;
+  height: 1em;
+  fill: var(--warm);
+  shape-rendering: crispEdges;
+}
+#rei-studio .index-foot a[aria-current] {
   box-shadow: inset 0 -2px var(--warm);
 }
-#rei-studio .index-foot a[aria-current='page'],
+#rei-studio .index-foot a[aria-current],
 #rei-studio .index-foot a:hover {
   color: var(--warm);
 }
@@ -477,9 +451,6 @@ body:has(#rei-studio),
 #rei-studio .signature svg,
 #rei-studio .tag svg {
   max-width: none;
-}
-#rei-studio .bar {
-  padding-block: 3px;
 }
 @container (max-width:650px) {
   #rei-studio .record {

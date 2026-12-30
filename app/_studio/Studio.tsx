@@ -13,7 +13,7 @@ import {
   domains,
   word
 } from '@/lib/locale'
-import { Header, Strip, Footer, studioBack } from '../_shared/Chrome'
+import { Header, Strip, StudioFrame, studioBack } from '../_shared/Chrome'
 import {
   read,
   store,
@@ -52,6 +52,31 @@ function focusAfterPaint(id: string) {
   )
 }
 
+// A restored theme can replace the CRT during boot. On narrow screens the
+// desk can also pan entirely past it. Land on a visible object in that case.
+function bootTarget(bounds: DOMRect) {
+  const screen = document.getElementById('rei-crt')?.getBoundingClientRect()
+  const visible = (rect: DOMRect) => {
+    const center = rect.left + rect.width / 2
+    return center >= bounds.left && center <= bounds.right
+  }
+  const target =
+    screen && visible(screen)
+      ? screen
+      : Array.from(
+          document.querySelectorAll('#rei-studio .entry .target'),
+          el => el.getBoundingClientRect()
+        ).find(visible)
+  return target
+    ? {
+        x: target.left - bounds.left,
+        y: target.top - bounds.top,
+        w: target.width,
+        h: target.height
+      }
+    : { x: bounds.width / 2, y: bounds.height / 2, w: 1, h: 1 }
+}
+
 export default function Studio({ lang }: { lang: Locale }) {
   const router = useRouter()
   const [field, setField] = useState<Field>()
@@ -62,7 +87,7 @@ export default function Studio({ lang }: { lang: Locale }) {
   const layer = useRef<HTMLDivElement>(null)
   const canvas = useRef<HTMLCanvasElement>(null)
   const ridge = useRef<Uint8Array | undefined>(undefined)
-  const onRidge = useCallback((v: Uint8Array) => {
+  const onRidge = useCallback((v?: Uint8Array) => {
     ridge.current = v
   }, [])
   const mounted = useRef(false)
@@ -246,19 +271,11 @@ export default function Studio({ lang }: { lang: Locale }) {
         if (!live) return
         clearTimeout(fallback)
         const base = screen.getBoundingClientRect()
-        const el = document.getElementById('rei-crt')
-        const box = el?.getBoundingClientRect()
-        if (!base.width || !base.height || !box?.width) {
+        if (!base.width || !base.height) {
           finish(step)
           return
         }
-        const start = {
-          x: (box.left - base.left) / base.width,
-          y: (box.top - base.top) / base.height,
-          w: box.width / base.width,
-          h: box.height / base.height
-        }
-        player = module.project(screen, data, lang, start, ridge.current)
+        player = module.project(screen, data, lang, bootTarget, ridge.current)
         // Changing orientation or revealing a differently sized panel must not
         // stretch the projected grid or restart the animation clock.
         dimensions = new ResizeObserver(() => {
@@ -291,6 +308,11 @@ export default function Studio({ lang }: { lang: Locale }) {
     return () => window.removeEventListener('keydown', esc)
   }, [motion, field, back])
 
+  const pauseLabel = reduced
+    ? local(lang, '静态模式', 'Still mode')
+    : paused
+    ? local(lang, '开启动效', 'Play motion')
+    : local(lang, '暂停动效', 'Pause motion')
   const header = (
     <Header
       lang={lang}
@@ -298,88 +320,100 @@ export default function Studio({ lang }: { lang: Locale }) {
       back={field ? studioBack(lang) : undefined}
       action={field ? back : undefined}
     >
-      {motion && (
+      {motion ? (
         <div className="os-actions">
           <button type="button" onClick={() => finish(motion, !!field)}>
             {zh ? '跳过' : 'Skip'} ↗
           </button>
         </div>
+      ) : (
+        !field && (
+          <button
+            className="motion"
+            type="button"
+            title={pauseLabel}
+            aria-label={pauseLabel}
+            disabled={reduced}
+            aria-pressed={stop}
+            onClick={() => {
+              setPaused(!paused)
+              store('pause', paused ? '0' : '1')
+            }}
+          >
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <path
+                d={stop ? 'M4 2L14 8L4 14Z' : 'M3 2h4v12H3zM10 2h4v12h-4z'}
+              />
+            </svg>
+          </button>
+        )
       )}
     </Header>
   )
 
   return (
-    <main id="rei-studio" lang={zh ? 'zh-CN' : 'en'}>
-      <div className={'studio' + (stop ? ' quiet' : '')}>
-        <div className="os-motion">
-          {field ? (
-            <div className="record" data-part={fieldNumber(field)}>
-              {header}
-              <DomainPage key={field} field={field} lang={lang} />
-              <Strip lang={lang} current={field} onSelect={open} />
-            </div>
-          ) : (
-            <>
-              {header}
-              <Room
-                lang={lang}
-                paused={stop}
-                pause={() => {
-                  if (reduced) return
-                  setPaused(!paused)
-                  store('pause', paused ? '0' : '1')
-                }}
-                open={open}
-                onRidge={onRidge}
-                busy={!!motion}
-                reduced={reduced}
+    <StudioFrame lang={lang} path="/" quiet={stop} panorama={!field}>
+      <div className="os-motion">
+        {field ? (
+          <div className="record" data-part={fieldNumber(field)}>
+            {header}
+            <DomainPage key={field} field={field} lang={lang} />
+            <Strip lang={lang} current={field} onSelect={open} />
+          </div>
+        ) : (
+          <>
+            {header}
+            <Room
+              lang={lang}
+              paused={stop}
+              open={open}
+              onRidge={onRidge}
+              busy={!!motion}
+            />
+            <noscript>
+              <nav className="no-script">
+                {entrances.map((d, i) => (
+                  <a
+                    key={d}
+                    href={pathFor(
+                      lang,
+                      [
+                        '/library?scope=work',
+                        '/projects/mead-of-poetry',
+                        '/library?scope=personal&display=list',
+                        '/papers'
+                      ][i]
+                    )}
+                  >
+                    {word(lang, domains[d])}
+                  </a>
+                ))}
+              </nav>
+            </noscript>
+          </>
+        )}
+        {motion && (
+          <div
+            ref={layer}
+            className="os-overlay"
+            data-mode={motion.mode}
+            key={motion.object + motion.mode}
+          >
+            {motion.mode === 'boot' && (
+              <canvas
+                ref={canvas}
+                className="transformLayer"
+                aria-hidden="true"
               />
-              <noscript>
-                <nav className="no-script">
-                  {entrances.map((d, i) => (
-                    <a
-                      key={d}
-                      href={pathFor(
-                        lang,
-                        [
-                          '/projects?scope=work',
-                          '/projects/mead-of-poetry',
-                          '/projects?scope=personal&view=list',
-                          '/papers'
-                        ][i]
-                      )}
-                    >
-                      {word(lang, domains[d])}
-                    </a>
-                  ))}
-                </nav>
-              </noscript>
-            </>
-          )}
-          {motion && (
-            <div
-              ref={layer}
-              className="os-overlay"
-              data-mode={motion.mode}
-              key={motion.object + motion.mode}
-            >
-              {motion.mode === 'boot' && (
-                <canvas
-                  ref={canvas}
-                  className="transformLayer"
-                  aria-hidden="true"
-                />
-              )}
-              <span role="status" className="sr-only">
-                {motion.mode === 'boot'
-                  ? local(lang, '工作室开机', 'Starting studio')
-                  : word(lang, domains[motion.object])}
-              </span>
-            </div>
-          )}
-        </div>
-        <Footer lang={lang} />
+            )}
+            <span role="status" className="sr-only">
+              {motion.mode === 'boot'
+                ? local(lang, '工作室开机', 'Starting studio')
+                : word(lang, domains[motion.object])}
+            </span>
+          </div>
+        )}
       </div>
-    </main>
+    </StudioFrame>
   )
 }

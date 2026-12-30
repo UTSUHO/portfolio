@@ -1,27 +1,24 @@
 import 'server-only'
 import { validateNotes } from './validate-notes'
 import type { NoteEntry, NoteCategory } from './types/notes'
-import srpg from './notebook/srpg-devlog'
-import portfolio from './notebook/portfolio-interface-v2'
-import consistency from './notebook/distributed-systems-consistency'
-import webgl from './notebook/building-with-webgl'
-import architecture from './notebook/interface-as-architecture'
-import review from './notebook/year-end-review'
-import poetry from './notebook/mead-of-poetry-prototype'
+import agentInspectionRecords from './notebook/agent-inspection-records'
+import agentSessionRecovery from './notebook/agent-session-recovery'
+import ftgFrameData from './notebook/ftg-frame-data'
+import sagaNarrativeOrder from './notebook/saga-narrative-order'
 
 export type { NoteEntry, NoteCategory } from './types/notes'
 
 // Explicit publication list. Raw diary files are never imported or enumerated.
 export const notes: NoteEntry[] = [
-  srpg,
-  portfolio,
-  consistency,
-  webgl,
-  architecture,
-  review,
-  poetry
-].sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug))
+  agentInspectionRecords,
+  agentSessionRecovery,
+  ftgFrameData,
+  sagaNarrativeOrder
+]
 
+notes.sort(
+  (a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug)
+)
 validateNotes(notes)
 
 export const noteCategories: NoteCategory[] = [

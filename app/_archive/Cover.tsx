@@ -1,9 +1,8 @@
 import type { Locale } from '@/lib/locale'
 import type { PlateName } from '@/lib/data/types/notes'
 import { NotePlate } from './NotePlate'
-import { Floppy } from '../_art/Floppy'
-import { Microphone } from '../_art/Microphone'
 import { Tactics } from '../_art/Tactics'
+import { TechnicalCover } from './TechnicalCover'
 
 export function Cover({
   lang,
@@ -20,14 +19,12 @@ export function Cover({
     <div className={'archive-image image-' + slug} aria-hidden="true">
       {plate ? (
         <NotePlate plate={plate} />
-      ) : slug === 'pix' ? (
-        <Floppy />
       ) : slug === 'srpg' ? (
         <Tactics lang={lang} ranged={false} />
-      ) : slug === 'touhou-m1-comedy-series' ? (
-        <Microphone />
-      ) : (
+      ) : image ? (
         <img src={image} loading="lazy" alt="" />
+      ) : (
+        <TechnicalCover id={slug} lang={lang} />
       )}
     </div>
   )

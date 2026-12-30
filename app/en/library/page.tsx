@@ -6,8 +6,8 @@ export const metadata = meta(
   '/library',
   ['资料库', 'Library'],
   [
-    '按类别和状态查找项目档案，阅读开发记录、规则对照、译例与设计原稿。',
-    'Browse project archives with implementation notes, rule tables, translation examples and original design materials.'
+    '按非商用创作与工作项目浏览作品，查看工程图纸、游戏手册、翻译与设计作品及详细档案。',
+    'Browse personal and professional projects, from engineering drawings and game manuals to translations, designs and supporting files.'
   ]
 )
 export default function Page() {

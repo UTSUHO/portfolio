@@ -1,9 +1,10 @@
 'use client'
 
-import { local, pathFor, word, type Locale } from '@/lib/locale'
+import { local, word, type Locale } from '@/lib/locale'
 import { manuals, iceNeedle } from '@/lib/data/manuals'
 import { workById, workPath } from '@/lib/data/works'
 import { changeOptions, useOptions } from '../_shared/location'
+import { adjacentQuery } from '../_shared/recordLinks'
 import { Tactics } from '../_art/Tactics'
 
 export default function Manual({
@@ -80,7 +81,9 @@ export default function Manual({
             <span className="ruleRole">{word(lang, manual.role)}</span>
             <a
               className="nextBook"
-              href={workPath(lang, other) + '?from=games'}
+              href={
+                workPath(lang, other) + adjacentQuery(params, item.id, 'games')
+              }
             >
               <span>
                 {zh ? '换一本 · ' : ''}
@@ -120,28 +123,6 @@ export default function Manual({
                 </section>
               ))}
             </div>
-            <a
-              className="devlog-link"
-              href={pathFor(
-                lang,
-                tactics
-                  ? '/notes/srpg-devlog'
-                  : '/notes/mead-of-poetry-prototype'
-              )}
-            >
-              {tactics
-                ? local(
-                    lang,
-                    '开发记录 · 学院到森林关隘',
-                    'Devlog · From academy to forest pass'
-                  )
-                : local(
-                    lang,
-                    '设计记录 · 桌游原型',
-                    'Design notes · Tabletop prototype'
-                  )}{' '}
-              ↗
-            </a>
           </div>
           <div className="folioTurn">
             <span className="leafNumber">0{page + 1}　/　02</span>

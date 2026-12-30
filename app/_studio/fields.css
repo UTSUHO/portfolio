@@ -590,9 +590,6 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
 }
-#rei-studio .gameTabs {
-  border-top: 1px solid #d6b972;
-}
 #rei-studio .record .gameTabs button,
 #rei-studio .record .bookTabs button {
   display: flex;
@@ -607,44 +604,9 @@
   background: var(--gold);
   color: #192d2b;
 }
-#rei-studio .gameTabs svg {
-  width: 1.64em;
-  stroke: currentColor;
-  fill: none;
-  stroke-width: 1.9;
-}
-#rei-studio .gameTabs small {
-  font: 700 clamp(12px, 1.4cqw, 16px) / 1.3 var(--mono);
-  letter-spacing: 0.07em;
-}
 #rei-studio :is(.gameTabs, .bookTabs) button:hover span {
   text-decoration: underline;
   text-underline-offset: 0.22em;
-}
-#rei-studio .layout .engineeringShelves {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  margin: 1.55cqw -3.3cqw 0;
-  border-block: 1px solid #85877c;
-}
-#rei-studio .layout .engineeringShelves button {
-  font: 700 clamp(14px, 1.58cqw, 17px) / 1.5 var(--ui);
-  min-height: clamp(44px, 5.4cqw, 55px);
-}
-#rei-studio .layout .engineeringShelves button[aria-pressed='true'] {
-  color: #fff2d6;
-  background: var(--ink);
-  box-shadow: inset 0 3px var(--red);
-}
-#rei-studio .layout .engineeringShelves button:is(:hover, :focus-visible) {
-  text-decoration: underline;
-  text-underline-offset: 0.25em;
-}
-@container (max-width:650px) {
-  #rei-studio .layout .engineeringShelves {
-    order: 1;
-    margin: 0;
-  }
 }
 /* Domain breakpoints */
 @container (max-width:805px) {
@@ -812,16 +774,9 @@
   #rei-studio .gameSynopsis .readOn {
     margin: 0;
   }
-  #rei-studio .gameTabs button,
   #rei-studio .bookTabs button {
     gap: 0.52em;
     font-size: clamp(13px, 3.65cqw, 16px);
-  }
-  #rei-studio .gameTabs svg {
-    width: 1.37em;
-  }
-  #rei-studio .gameTabs small {
-    font-size: 11px;
   }
 }
 /* The cat's shelf is a collection. The open book remains part of the room. */
@@ -962,28 +917,6 @@
   height: 100%;
   object-fit: cover;
 }
-#rei-studio .blossomSleeve span {
-  position: absolute;
-  bottom: 7%;
-  left: 12%;
-  writing-mode: vertical-rl;
-  color: #18151a;
-  background: #fef2df;
-  outline: 1px solid #191926;
-  outline-offset: -0.3cqw;
-  font: 800 2.45cqw/1.06 var(--book);
-  letter-spacing: 0.07em;
-  padding: 0.75cqw;
-}
-#rei-studio .stageSleeve b {
-  position: absolute;
-  top: 7%;
-  left: 10%;
-  font: 900 italic 5.5cqw/1 Georgia, serif;
-  letter-spacing: -0.08em;
-  transform: rotate(-9deg);
-  color: #171827;
-}
 #rei-studio .volumes .spineTitle {
   font: 750 clamp(15px, 1.95cqw, 21px) / 1.4 var(--ui);
   letter-spacing: 0.02em;
@@ -1064,18 +997,6 @@
     padding-top: 0;
     font-size: clamp(17px, 4.7cqw, 22px);
   }
-  #rei-studio .blossomSleeve span {
-    font-size: clamp(11px, 2.4cqw, 13px);
-  }
-  #rei-studio .stageSleeve b {
-    font-size: clamp(20px, 6.1cqw, 28px);
-  }
-}
-#rei-studio .volumes .pixSleeve {
-  background: #9be0d3;
-}
-#rei-studio .pixSleeve .shutter {
-  transition: transform 0.26s;
 }
 #rei-studio .catCabinet header svg path:nth-of-type(3) {
   transform-origin: 38px 28px;
@@ -1095,9 +1016,6 @@
   path:nth-of-type(4) {
   transform: scaleY(2);
   transform-origin: 50% 21px;
-}
-#rei-studio .volumes a:is(:hover, :focus-visible) .shutter {
-  transform: translateX(-15px);
 }
 @container (min-width:651px) {
   #rei-studio .catCabinet .volumes {
@@ -1124,12 +1042,6 @@
   }
   #rei-studio .volumes .sleeve.dustSleeve {
     width: 82.46%;
-  }
-  #rei-studio .blossomSleeve span {
-    font-size: 2.06cqw;
-  }
-  #rei-studio .stageSleeve b {
-    font-size: 4.41cqw;
   }
   #rei-studio .layout article {
     padding-top: 3cqw;
@@ -1199,11 +1111,6 @@
   }
 }
 
-@container (max-width:410px) {
-  #rei-studio[lang='en'] .gameTabs small {
-    display: none;
-  }
-}
 
 #rei-studio .os-motion > .paneHead {
   background: var(--night);
@@ -1272,9 +1179,6 @@
 #rei-studio .layout .picker .more-drawings:hover {
   text-decoration: underline;
 }
-#rei-studio .gameShelf .gameTabs button {
-  min-width: 0;
-}
 #rei-studio .gameShelf .revealRule {
   min-height: 44px;
 }
@@ -1306,12 +1210,6 @@
   #rei-studio .catCabinet .volumes a {
     min-height: 120px;
   }
-  #rei-studio .record .gameTabs button {
-    padding-inline: 2vw;
-    gap: 0.48em;
-    white-space: normal;
-    font-size: 15px;
-  }
   #rei-studio .layout .picker .more-drawings {
     padding: 0 4cqw;
   }
@@ -1337,10 +1235,6 @@
 
 #rei-studio .field-heading:focus {
   outline: none;
-}
-#rei-studio .volumes .stageSleeve b {
-  color: #ffedd4;
-  text-shadow: 0.045em 0.045em 0 #181520;
 }
 @container (max-width:650px) {
   #rei-studio[lang='en'] .layout .title > .code {

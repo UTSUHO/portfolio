@@ -10,7 +10,12 @@ import {
   swingAngle
 } from './swing'
 
-const targets = ['.draft', '.felt', '.volumes', '.research .printPlate']
+const targets = [
+  '.draft',
+  '[data-game-table]',
+  '.volumes',
+  '.research .printPlate'
+]
 const bounds = node => {
   const { left: x, top: y, width: w, height: h } = node.getBoundingClientRect()
   return { x, y, w, h }
@@ -30,17 +35,28 @@ function linkage(angle) {
   return { rods, pivots }
 }
 
-function flatGrid(pen, frame, pitch, base, end, dock, palette) {
+function flatGrid(
+  pen,
+  frame,
+  initialPitch,
+  finalPitch,
+  base,
+  end,
+  dock,
+  palette
+) {
   const { x, y, w, h } = frame
   pen.fillStyle = palette.ground
   pen.fillRect(x, y, w, h)
   pen.lineWidth = 1
   pen.strokeStyle = palette.dim
   pen.beginPath()
-  const offset = v => v - Math.round(v / pitch) * pitch
-  // Each axis travels at most half a cell to line up with the final grid.
-  const ox = base.x + dock * offset(end.x - base.x)
-  const oy = base.y + dock * offset(end.y - base.y)
+  // Anchor the nearest original grid intersection to the plate's corner.
+  // Keep the same intersection while the cell size changes on wide screens.
+  const pitch = blend(initialPitch, finalPitch || initialPitch, dock)
+  const offset = (v, step = pitch) => v - Math.round(v / step) * step
+  const ox = end.x - (1 - dock) * offset(end.x - base.x, initialPitch)
+  const oy = end.y - (1 - dock) * offset(end.y - base.y, initialPitch)
   for (let a = x + offset(ox - x) - pitch; a < x + w + pitch; a += pitch) {
     pen.moveTo(Math.round(a) + 0.5, y)
     pen.lineTo(Math.round(a) + 0.5, y + h)
@@ -59,8 +75,9 @@ function paint(
   ms,
   start,
   base,
-  area,
+  finalPitch,
   end,
+  ring,
   dockStart,
   en,
   ready
@@ -74,7 +91,7 @@ function paint(
   const spread = ease(0.018, 0.47, t)
   const dock = ease(dockStart, DOCK_END, ms)
   const plane = boxBetween(start, base, spread)
-  const frame = boxBetween(ms < REVEAL_AT ? plane : area, end, dock)
+  const frame = boxBetween(plane, end, dock)
   const midX = w * (small ? 0.5 : slot === 3 ? 0.29 : 0.71)
   const midY = h * (small ? 0.433 : 0.49)
   const whole = { x: 0, y: 0, w, h }
@@ -108,15 +125,20 @@ function paint(
       t
     )
     pen.restore()
-  } else flatGrid(pen, frame, pitch, base, end, dock, palette)
+  } else flatGrid(pen, frame, pitch, finalPitch, base, end, dock, palette)
 
-  const cx = blend(plane.x + (plane.w * midX) / w, end.x + end.w / 2, dock)
-  const cy = blend(plane.y + (plane.h * midY) / h, end.y + end.h / 2, dock)
+  // The grid lands on the felt, excluding the game list. Centre the
+  // mechanism on the printed dial, which moves above the copy on phones.
+  const hub = ring ?? end
+  const cx = blend(plane.x + (plane.w * midX) / w, hub.x + hub.w / 2, dock)
+  const cy = blend(plane.y + (plane.h * midY) / h, hub.y + hub.h / 2, dock)
   const r0 = Math.min(
     plane.w * (small ? 0.33 : 0.21),
     plane.h * (small ? 0.265 : 0.345)
   )
-  const r1 = Math.min(end.w * 0.32, end.h * 0.35, r0)
+  const r1 = ring
+    ? Math.min(ring.w, ring.h) / 2
+    : Math.min(end.w * 0.32, end.h * 0.35, r0)
   const radius = blend(r0, r1, dock)
   const angle = swingAngle(ms)
   const paths = pathsFor(branchAt(angle))
@@ -135,11 +157,22 @@ function paint(
     ease(82, 124, ms) * (1 - ease(DOCK_START, DOCK_START + 56, ms))
   if (labelAlpha > 0) {
     pen.save()
-    pen.translate(base.x, base.y)
+    // Keep the status block within the visible height on ultrawide displays.
+    const labelWidth = small ? w : Math.min(w, h * 2.7)
+    const inset = slot === 3 ? w - labelWidth : 0
+    pen.translate(base.x + inset, base.y)
     drawStatus(
       pen,
       osLogo,
-      { w, whole, palette, top: 0, small, midX, midY },
+      {
+        w: labelWidth,
+        whole,
+        palette,
+        top: 0,
+        small,
+        midX: midX - inset,
+        midY
+      },
       { en, slot, alpha: labelAlpha, radius: r0, ready }
     )
     pen.restore()
@@ -165,7 +198,7 @@ export function playQuick(
     complete()
     return () => {}
   }
-  const start = bounds(source)
+  const start = bounds(source.querySelector('.target') || source)
   const base = bounds(layer)
   const book = slot === 3
   const root = document.documentElement
@@ -179,6 +212,10 @@ export function playQuick(
   )
   screen.width = Math.round(width * scale)
   screen.height = Math.round(height * scale)
+  // A module can add a scrollbar. Keep canvas CSS pixels in viewport
+  // coordinates so that the final frame still matches getBoundingClientRect.
+  screen.style.width = width + 'px'
+  screen.style.height = height + 'px'
   screen.className = 'transformLayer quick-projection'
   screen.setAttribute('aria-hidden', 'true')
   pen.setTransform(screen.width / width, 0, 0, screen.height / height, 0, 0)
@@ -186,9 +223,10 @@ export function playQuick(
 
   let frame = 0,
     switched = false,
-    closed = false,
-    fit
+    closed = false
   let target,
+    gameDial,
+    finalPitch,
     dockStart = DOCK_START
   const began = performance.now()
   const listeners = new AbortController()
@@ -197,7 +235,6 @@ export function playQuick(
     closed = true
     listeners.abort()
     cancelAnimationFrame(frame)
-    fit?.cancel()
     screen.remove()
     if (book) {
       delete root.dataset.openBook
@@ -211,24 +248,10 @@ export function playQuick(
   }
   function turn() {
     switched = true
-    const stage = layer.closest('.os-motion')
-    const before = stage?.offsetHeight
+    // Lay out the destination behind the full-size projection. Its narrower
+    // frame must not replace the original bounds halfway through the turn.
     if (book) root.dataset.openBook = ''
     visit()
-    if (
-      !book &&
-      stage?.animate &&
-      before &&
-      Math.abs(before - stage.offsetHeight) > 1
-    ) {
-      fit = stage.animate(
-        [
-          { height: before + 'px', overflow: 'clip' },
-          { height: stage.offsetHeight + 'px', overflow: 'clip' }
-        ],
-        { duration: 155, easing: 'ease-in-out' }
-      )
-    }
   }
   function tick(now) {
     const ms = Math.max(0, now - began)
@@ -239,11 +262,13 @@ export function playQuick(
       // If a cold route arrives too late for a smooth move, fade in place.
       if (switched && !target && ms <= DOCK_END - 170) {
         target = document.querySelector('#rei-studio ' + targets[slot])
+        if (slot === 0 && target)
+          finalPitch = parseFloat(getComputedStyle(target).backgroundSize)
+        if (slot === 1) gameDial = target?.querySelector('[data-game-dial]')
         if (target) dockStart = Math.max(DOCK_START, ms)
       }
       if (target && !target.isConnected) return finish()
-      const area = !book && switched ? bounds(layer) : base
-      const end = target ? bounds(target) : area
+      const end = target ? bounds(target) : base
       pen.clearRect(0, 0, width, height)
       paint(
         pen,
@@ -252,8 +277,9 @@ export function playQuick(
         ms,
         start,
         base,
-        area,
+        finalPitch,
         end,
+        gameDial ? bounds(gameDial) : null,
         dockStart,
         lang === 'en',
         !!target

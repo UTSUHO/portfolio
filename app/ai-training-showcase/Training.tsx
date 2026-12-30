@@ -3,7 +3,8 @@
 import { useEffect, useMemo, useState } from 'react'
 import { type Locale, local, pathFor } from '@/lib/locale'
 import { Header } from '../_shared/Chrome'
-import { read, store } from '../_shared/location'
+import { read, store, useOptions } from '../_shared/location'
+import { adjacentQuery } from '../_shared/recordLinks'
 import styles from './page.module.css'
 
 const trainRows = [
@@ -362,6 +363,10 @@ function ControlPlane({ zh, paused }: { zh: boolean; paused: boolean }) {
 
 export default function Training({ lang }: { lang: Locale }) {
   const zh = lang === 'zh'
+  const project = pathFor(
+    lang,
+    '/projects/10' + adjacentQuery(useOptions(), '10')
+  )
   const [off, setOff] = useState(false)
   const [reduced, setReduced] = useState(false)
   const [visible, setVisible] = useState(false)
@@ -372,7 +377,7 @@ export default function Training({ lang }: { lang: Locale }) {
       setVisible(!document.hidden)
     }
     const esc = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') location.assign(pathFor(lang, '/projects/10'))
+      if (e.key === 'Escape') location.assign(project)
     }
     update()
     setOff(
@@ -386,7 +391,7 @@ export default function Training({ lang }: { lang: Locale }) {
       document.removeEventListener('visibilitychange', update)
       window.removeEventListener('keydown', esc)
     }
-  }, [lang])
+  }, [project])
   const paused = reduced || off || !visible
   return (
     <main className={styles['demo-page']} data-paused={paused}>
@@ -402,7 +407,7 @@ export default function Training({ lang }: { lang: Locale }) {
                 lang={lang}
                 path="/ai-training-showcase"
                 back={{
-                  href: pathFor(lang, '/projects/10'),
+                  href: project,
                   label: local(lang, '技术档案', 'Project')
                 }}
               />

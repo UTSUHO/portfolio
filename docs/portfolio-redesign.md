@@ -1,6 +1,6 @@
 # Rei Utsuho 个人简历网站重构
 
-> 这里保留实施前的方案和样稿，文中的「现站」指重构前的版本。相关源码链接已随文件迁移更新。[查看当前实现、截图和验收结果](./portfolio-redesign/verification.md)。
+> 这里保留实施前的方案和样稿，文中的「现站」指重构前的版本。Pix 已从现站撤下，[资料单独归档](./archive/pix/README.md)。[查看当前实现、截图和验收结果](./portfolio-redesign/verification.md)。
 
 访客首先认识的是跨领域创作者 Rei Utsuho。工作室里，电脑通往软件工程与计算机图形学，棋盘通往游戏设计，书架上的黑猫收藏了翻译作品、设计习作和个人小工具。翻开桌上的书，可以读到两项关于长篇故事理解的研究。
 
@@ -32,7 +32,7 @@
 - **《1984》书衣是 2020 年的新媒体设计课个人作品。** 以[现有展开图](<../public/images/works/1984-jacket.png>)为准，重写中英文介绍，书架缩略图也取自这张图。
 - **API-Disruptor 完全归档。** 保留源文件和截图，撤下公开条目与详情。旧网址跳转到对应语言的非商用作品目录。
 - **个人工具可以同时从电脑和黑猫进入。** 例如 Pix 既属于工程作品，也可以放在「猫的收藏」。访客从两处打开的是同一件作品。
-- **《东方斑樱》以西行妖为封面主体。** 这款东方 Project 同人游戏以西行寺幽幽子为主角。作品页展示团队汉化与个人协调工作，水墨封面用古樱的树干划分阴阳两界。
+- **《东方斑樱》采用原作封面重绘。** 保留西行寺幽幽子背靠背的构图和中央题字。作品页说明作者在 2015 年负责游戏程序脱壳，帮助汉化组替换内嵌日文。
 - **首次访问时展示 OS 开机自检，进入子模块时只播短转场。** 沿用原首页的几何帧动画。访客从作品返回工作室或继续浏览其他作品时，不重复开机。
 - **窗外随时间和季节换景。** 首次打开默认显示中午的海上发射港，访客可手动切换时段，或选「自动」跟随当地时间。季节随当地日期变化。每处远景都有自己的动画，桌面物件和入口保持在原位。
 - **每个领域独立设计首屏。** 延续[现有设计](../websiteDesign.md)中精密的工业制图感，增加复古未来主义元素。不同领域可以各自选择版式、配色和互动，像素工作室与子模块之间需要有连贯的交接。
@@ -60,13 +60,13 @@
 
 **同一件作品的所有入口共用一个标识和两种语言版本。** 建议按语言静态生成[项目详情](<../app/(zh)/projects/[id]/page.tsx>)和[资料库详情](<../app/(zh)/library/[slug]/page.tsx>)。条目标识决定版式，如 `project:11` 对应技术档案，`library:mead-of-poetry` 对应游戏手册，`library:madarazakura` 对应译刊。
 
-以 [Pix](../content/library/pix.md) 为例，两个入口都引用 `library:pix`，旧链接 `/library/pix` 继续可用，每种语言的作品目录都只列一次。试试[从黑猫进入](./portfolio-redesign/workshop-motion.html#pix)和[从电脑进入](./portfolio-redesign/workshop-motion.html#pix-engineering)。打开的都是 Pix 技术档案，返回键分别指向收藏架和工程图纸。两条样稿链接仅用于模拟来处。
+以 [Pix](./archive/pix/pix.md) 为例，两个入口都引用 `library:pix`，旧链接 `/library/pix` 继续可用，每种语言的作品目录都只列一次。试试[从黑猫进入](./portfolio-redesign/workshop-motion.html#pix)和[从电脑进入](./portfolio-redesign/workshop-motion.html#pix-engineering)。打开的都是 Pix 技术档案，返回键分别指向收藏架和工程图纸。两条样稿链接仅用于模拟来处。
 
 **正文数据来自站内的 TypeScript 文件。** 现站详情页通过[数据入口](../lib/data.ts)读取 9 个[工程项目](../lib/data/projects.ts)和 8 个[资料库条目](../lib/data/library.ts)。归档后，公开页面只读取七个资料库条目。工程项目已有问题、方案、架构与成果字段。游戏手册需补充规则示例和设计笔记，译刊需补充原文、译文、评注和团队署名。只修改 `content/` 下的 Markdown 不会同步更新这两类详情页。
 
 **把项目性质和领域分开记录。** 建议每件作品只记一次归属，可有多个入口。目录、领域页、简历和相邻作品链接共用这项信息。例如，Pix 在工程页和黑猫收藏架上都属于非商用创作，CAD 面片标注工具在工程页和简历里都属于工作项目。
 
-**作品类型体现作者的贡献。** 两件翻译作品目前都归在 Essays。新版将《东方斑樱》标为游戏汉化，注明作者负责汉化协调，将《Touhou M-1》标为字幕翻译。《Humankind》是游戏测评，Pix 是个人开发工具。
+**作品类型体现作者的贡献。** 将《东方斑樱》标为游戏汉化，注明作者负责程序脱壳，将《Touhou M-1》标为双语字幕，注明主要负责字幕时间轴。《Humankind》是游戏测评，Pix 是个人开发工具。
 
 [全站布局](<../app/_shared/Document.tsx>)统一装载侧栏和状态栏。调整共用模板时要检查其他条目，并验证[笔记](<../app/(zh)/notes/page.tsx>)、[资料库](<../app/(zh)/library/page.tsx>)和[独立演示页](<../app/(zh)/ai-training-showcase/page.tsx>)仍可直接访问。
 
@@ -80,11 +80,11 @@
 
 **建议在切换时保留阅读位置。** 直接打开 [Pix 的 Sandbox 图纸](./portfolio-redesign/workshop-motion.html#en-pix)，切到中文后仍选中第三步「容器沙箱」。返回时进入中文版非商用作品列表并聚焦 Pix。工作室保留窗景与暂停状态，论文页保留选中的论文，简历保留排列方式，游戏手册保留页码。切换语言不重播开机动画。
 
-**保留作品中的原始材料。** 在[《东方斑樱》的第二则译例](./portfolio-redesign/workshop-motion.html#en-sakura-notes)中，日文「残時間」与团队中文译文「剩余时间」始终并列。英文版用英文说明多出的一个字如何影响游戏界面。命令、技术专名、档案编号和 REI/OS 标识保持一致。
+**保留作品中的原始材料。** 《东方斑樱》的资料库档案保留汉化组的日中对照，注明译文字典来源。作品页只介绍这款游戏和作者负责的工作。
 
 **网址与导航提案。** 中文默认沿用原网址，英文加 `/en` 前缀。例如，`/library/pix` 打开中文，`/en/library/pix` 直接打开英文。SRPG 建议使用 `/library/srpg` 和 `/en/library/srpg`，现有 `/library/codequeen` 只做兼容跳转。开发记录建议使用 `/notes/srpg-devlog` 和 `/en/notes/srpg-devlog`，原 `/notes/project-queen-plan-phase` 跳转到新地址。简历在 `/resume` 内切换语言与排序，地址不变，不另设 `/en/resume`。站内导航、上下篇、关联链接和返回路径沿用访客所选语言。切换时保留查询条件、原章节锚点和项目编号中的前导零。需要同步调整[全站布局](<../app/_shared/Document.tsx>)中固定的英文语言标记、[导航](../app/components/tab-nav.tsx)的路径判断和[关联链接](../app/components/related-links.tsx)的生成方式。
 
-**内容与验证建议。** 共用项目标识、日期、团队署名、分组、关联和图片，按语言维护正文与图注。现有[笔记读取逻辑](../lib/markdown.ts)每篇只读取一个文件，建议让两版正文共享章节标识，避免译后标题改变锚点。按 [Next.js 国际化指南](https://nextjs.org/docs/app/guides/internationalization)组织语言路由和文案，利用 [generateStaticParams](https://nextjs.org/docs/app/api-reference/functions/generate-static-params)核对分语言生成的条目。简历单独检查同一网址内的两个版本。对照页面清单检查缺译、断链、切换后跳回首页和英文排版溢出。
+**内容与验证建议。** 共用项目标识、日期、团队署名、分组、关联和图片，按语言维护正文与图注。原先按文件读取笔记，现已改用[双语笔记数据](../lib/data/notebook)，两版正文共享章节标识，避免译后标题改变锚点。按 [Next.js 国际化指南](https://nextjs.org/docs/app/guides/internationalization)组织语言路由和文案，利用 [generateStaticParams](https://nextjs.org/docs/app/api-reference/functions/generate-static-params)核对分语言生成的条目。简历单独检查同一网址内的两个版本。对照页面清单检查缺译、断链、切换后跳回首页和英文排版溢出。
 
 ### 个人简历
 
@@ -134,7 +134,7 @@
 - **NKW**（2026-06-04） [Narrative Knowledge Weaver: Narrative-Centric Retrieval-Augmented Reasoning for Long-Form Text Understanding](https://arxiv.org/abs/2606.05724)。从长篇叙事中检索线索，结合人物状态和事件顺序回答问题。
 - **STAGE**（2026-01-13） [STAGE: A Full-Screenplay Benchmark for Reasoning over Evolving Stories](https://arxiv.org/abs/2601.08510)。用完整剧本评测模型能否跟踪人物变化，结合前后场景推断剧情。
 
-**五件非商用创作。** 软件工程列 Pix，游戏设计列《诗之蜜酒》和 SRPG，日中翻译列《东方斑樱》汉化和 Touhou M-1 字幕。原型设计与试玩经历放在游戏设计简介中。按领域展示时写「我和一位搭档用 Godot 独立开发战棋游戏 SRPG」。时间线用「两人团队独立开发 · Godot 战棋」，2026 年取自试玩版本。「查看作品」通往非商用作品目录。
+**五件非商用创作。** 软件工程列 Pix，游戏设计列《诗之蜜酒》和 SRPG，日中本地化列《东方斑樱》汉化和 Touhou M-1 字幕。原型设计与试玩经历放在游戏设计简介中。按领域展示时写「我和一位搭档用 Godot 独立开发战棋游戏 SRPG」。时间线用「两人团队独立开发 · Godot 战棋」，2026 年取自试玩版本。「查看作品」通往非商用作品目录。
 
 **交互样稿。** [独立简历](./portfolio-redesign/resume/index.html)与[像素工作室](./portfolio-redesign/workshop-motion.html)分开保存。按领域和按时间两种排法共用十项项目经历、五件非商用创作和两篇论文。样稿用智能体开发平台和工热所的 CAD 标注子项目演示工作详情跳转，其余项目展示摘要。正式版补齐表中的八个详情链接。页眉图形取开机动画的一帧，叠在朱红色条纹太阳上。
 
@@ -150,11 +150,11 @@
 
 **代表作由作者指定。** 当前[首页](<../app/(zh)/page.tsx>)按[资料库](../lib/data/library.ts)数组顺序取前七件，API-Disruptor 排第五，Pix 排第八。新版直接指定四件代表作。Pix 可从电脑和黑猫两个入口打开，负责展示个人开发工具。
 
-**早期作品按贡献判断。** 《东方斑樱》能说明汉化协调，《1984》有完整书衣图稿，两件都能补充工程项目没有展示的能力。《Humankind》作为游戏测评保留在普通列表。五件简历创作按软件、游戏、翻译分组，分别说明个人贡献与团队成果。
+**早期作品按贡献判断。** 《东方斑樱》记录了作者为游戏汉化所做的技术工作，《1984》有完整书衣图稿，两件都能补充工程项目没有展示的能力。《Humankind》作为游戏测评保留在普通列表。五件简历创作按软件、游戏、翻译分组，分别说明个人贡献与团队成果。
 
 ## 工作室与子模块
 
-[预演首次访问](./portfolio-redesign/workshop-motion.html#first-visit)或[直接打开工作室](./portfolio-redesign/workshop-motion.html)。单击电脑、棋盘、左上角的黑猫或台灯下的书体验短转场。也可以[直接试切《东方斑樱》的黑白机体](./portfolio-redesign/workshop-motion.html#sakura)，再逐级返回工作室。
+[预演首次访问](./portfolio-redesign/workshop-motion.html#first-visit)或[直接打开工作室](./portfolio-redesign/workshop-motion.html)。单击电脑、棋盘、左上角的黑猫或台灯下的书体验短转场。
 
 样稿中的「OS 转场」用于慢放比较，时间轴、特写、选色和日期预演也只供试用。
 
@@ -209,7 +209,7 @@
 
 **[游戏设计](./portfolio-redesign/workshop-motion.html#games)** 用桌布、金色标线和可操作的道具讲规则。翻开《诗之蜜酒》的渡鸦牌，能看到同一句诗怎样既写进诗节，又提供一点记忆。机制取自[原型笔记](../content/notes/mead-of-poetry-prototype.md)，牌面为概念插画。换到 [SRPG](./portfolio-redesign/workshop-motion.html#srpg-handbook)，同一名守卫站在四格外。切换强击和冰针术，比较出手前要走几格。
 
-**[猫的收藏](./portfolio-redesign/workshop-motion.html#collection)** 在同一层书架上并列游戏汉化、字幕翻译、设计习作和个人工具。类型写在封面旁，点选一件作品即可打开。[《Touhou M-1》](./portfolio-redesign/workshop-motion.html#subtitles)用斜切色块、网点和麦克风呈现构成主义海报感，内页依据[原文](../content/library/touhou-m1-comedy-series.md)展示初译、时间轴与校对流程。Pix 的软盘封面用像素猫标记个人工具。
+**[猫的收藏](./portfolio-redesign/workshop-motion.html#collection)** 在同一层书架上并列游戏汉化、双语字幕、设计习作和个人工具。《Touhou M-1》的[漫才封面](./portfolio-redesign/touhou-m1-cover.md)画古明地姐妹共用一支话筒，表现装傻与吐槽。Pix 的软盘封面用像素猫标记个人工具。
 
 **[论文工作](./portfolio-redesign/workshop-motion.html#papers)** 采用左右对页的版式。左页用工业制图解释研究问题，右页保留英文原题、首次提交日期、一句提问、双语简介、个人贡献和 arXiv 链接。窄屏将插图放在正文上方。
 
@@ -242,7 +242,7 @@
 
 **走位图与课程说明同步切换。** 元素使的示例从「元素基础」和「施法控制」讲到「寒冰塑形」。棋盘为手册示意图。翻到设计手记可读到世界地图、编队、森林关隘、战后奖励和重试的试玩流程。切换语言、翻页和返回游戏桌面时保留选中的技能。
 
-**复古译刊把译例和评注放在一起。** [《东方斑樱》译记](./portfolio-redesign/workshop-motion.html#sakura-notes)沿用封面的机体形态和当前译例。翻到「残時間」时，旁边的文字讨论中文多一个字对界面空间的影响。返回封面仍保留刚刚选定的机体与译例。[《Touhou M-1》译记](./portfolio-redesign/workshop-motion.html#subtitle-notes)用同一版式介绍字幕工作流程。评注是根据项目材料拟写的样文，正式发布前由作者核对。
+**两项汉化作品沿用图文对页。** 《东方斑樱》说明游戏程序脱壳解决的文本替换问题。《Touhou M-1》说明漫才动画、参与届次和字幕时间轴职责。个人分工依据作者确认的资料，旧版网页文案和样稿不能作为履历来源。
 
 **小玩意按作品内容选择版式。** [《1984》书衣样页](./portfolio-redesign/workshop-motion.html#hobbies)沿用猫咪刊头，标注「2020 · 新媒体设计课个人作品」，用展开图串起两次出现的奔跑人影、书脊顶端的眼睛和封底十三点的钟。点「对照封面与封底」可把两面并排查看。图注旁的「个人工具 · Pix」通往技术档案。
 
@@ -254,22 +254,15 @@
 
 **[Pix 的技术档案](./portfolio-redesign/workshop-motion.html#pix)可以切换三处标注。** 先看 Windows 源目录和 WSL2 工作副本如何同步，再比较直接运行 Pi 与在 Docker 临时容器中运行 Pi 的区别。两种运行方式共用配置和会话。档案依据[站内条目](../lib/data/library.ts)标为 2026 年、独立开发、进行中。软盘封面和流程图都是为样稿绘制的示意图。
 
-### 《东方斑樱》的水墨封面
+### 《东方斑樱》的静态封面
 
-点击、轻触或用键盘激活封面，可在月夜与朝日之间切换。画面以西行妖为主体，曲折的树干将浓墨和留白分开。封面上只有少量花瓣飘落。暂停花瓣或启用减弱动态效果后，仍能手动切换。
+[原作封面重绘](./portfolio-redesign/madarazakura-cover.md)保留左右相背的人物和黑底竖排「東方斑桜」。猫的收藏、代表作、作品页和资料库共用[同一张封面](../public/studio/madarazakura.webp)。作品页在手机上也完整展示竖幅。
 
-| 封面 | 明暗分界 | 画面细节 |
-| --- | --- | --- |
-| [月夜](../public/studio/saigyou-ayakashi-moon.webp) | 左侧浓墨，右侧留白 | 粉樱掩月，青色月光沿树干落入雾中 |
-| [朝日](../public/studio/saigyou-ayakashi-sun.webp) | 左侧留白，右侧浓墨 | 玫粉朝日映出花枝，青蝶飞过夜色 |
-
-[两张概念封面](./portfolio-redesign/madarazakura-cover.md)专为作品集生成。桌面端展示竖幅，手机端横裁保留日月和树干的分界。早期交互样稿留作历史记录，站点以此处的水墨稿为准。
-
-日中对照取自[站内汉化包](../public/madarazakura.rar)中 `map.dic` 的叙述、界面、对白各一条，例如「残時間」译为「剩余时间」。节选注明团队汉化，个人职责依据[履历](../lib/data/resume.ts)写为汉化协调。正式页面可预先整理少量译例，访客无需下载整个汉化包。
+资料库保留[汉化包](../public/madarazakura.rar)中 `map.dic` 的三条日中对照。团队分工见《汉化者小纪》。作者确认自己在 2015 年负责游戏程序脱壳，便于替换汉化文本。
 
 ## 作品目录与代表作
 
-**实际工作与商用项目独立成组。** 样稿用两个带切角的档案夹区分项目性质。默认打开[非商用创作](./portfolio-redesign/workshop-motion.html#portfolio)，用 Pix 软盘、渡鸦牌和黑白机体表现三个创作方向。切换到[工作与商用](./portfolio-redesign/workshop-motion.html#professional)，左侧是 CAD 零件图，右侧写明项目背景、年份、个人职责和技术。
+**实际工作与商用项目独立成组。** 样稿用两个带切角的档案夹区分项目性质。默认打开[非商用创作](./portfolio-redesign/workshop-motion.html#portfolio)，用 Pix 软盘、渡鸦牌和《东方斑樱》原作封面重绘表现三个创作方向。切换到[工作与商用](./portfolio-redesign/workshop-motion.html#professional)，左侧是 CAD 零件图，右侧写明项目背景、年份、个人职责和技术。
 
 **下表列出首版公开的十六件作品。** 每组可在「代表作」和「作品列表」间切换。列表按年份倒序排列，代表作在本组列表里只出现一次。交互样稿选取[六件非商用创作](./portfolio-redesign/workshop-motion.html#works-list)和[两件工作项目](./portfolio-redesign/workshop-motion.html#professional-list)演示。建议切换分组时保留阅读方式，读完返回时回到原分组、视图和作品。
 
@@ -279,13 +272,13 @@
 
 | 年份 | 作品 | 展示重点 | 详情路径提案 |
 | --- | --- | --- | --- |
-| 2026 | **[Pix](../content/library/pix.md) · 代表作** | 独立开发命令行工具，切换运行环境时保留 Pi 会话 | `/library/pix` |
+| 2026 | **[Pix](./archive/pix/pix.md) · 代表作** | 独立开发命令行工具，切换运行环境时保留 Pi 会话 | `/library/pix` |
 | 2026 | [SRPG](./portfolio-redesign/workshop-motion.html#srpg-handbook) | 两人团队独立开发的 Godot 战棋，展示从学院选课到战场走位的过程 | `/library/srpg` |
 | 2023 | **[《诗之蜜酒》](../content/library/mead-of-poetry.md) · 代表作** | 把诗句设计成手牌，既能组成诗节，也能提供资源 | `/library/mead-of-poetry` |
-| 2021 | [《Touhou M-1》](../content/library/touhou-m1-comedy-series.md) | 翻译和校对日语喜剧字幕，调整时间轴 | `/library/touhou-m1-comedy-series` |
+| 多届 | [《Touhou M-1》](../content/library/touhou-m1-comedy-series.md) | 第 8、10、13 至 19 回，主要负责双语字幕时间轴 | `/library/touhou-m1-comedy-series` |
 | 2021 | [《Humankind》测评与分析](../content/library/humankind.md) | 分析文化融合与文明演进机制 | `/library/humankind` |
 | 2020 | [《1984》书衣](../content/library/1984-dust-jacket-design.md) | 新媒体设计课个人作品，观察书脊上的眼睛和封底的十三点钟 | `/library/1984-dust-jacket-design` |
-| 2019 | **[《东方斑樱》汉化](../content/library/madarazakura.md) · 代表作** | 协调界面、对白和说明书的汉化，展示团队译例 | `/library/madarazakura` |
+| 2015 | **[《东方斑樱》汉化](../content/library/madarazakura.md) · 代表作** | 负责游戏程序脱壳，使汉化组能替换游戏文本 | `/library/madarazakura` |
 
 ### 工作与商用 · 九件
 
@@ -323,9 +316,9 @@
 
 离线样稿内嵌全部场景，便于比较。正式首页建议按需加载当前远景，载入失败时保留可用的静帧与文字入口。离开工作室或标签页不可见时暂停循环。偏好减弱动态效果时默认静止。
 
-《东方斑樱》的两张封面沿用同一株西行妖的轮廓。花瓣单独绘制，离开封面即停播。即使插画加载失败，也应能阅读署名与日中对照。
+《东方斑樱》只用一张封面。作品页的粉色樱花瓣在题签两侧缓缓飘落，离开视野时暂停。目录和资料库只显示静态图。
 
-已在浏览器中用模拟时钟检查跨年、四个时段分界与四个换季日期。样稿也测试了开机、短转场、暂停、续播、跳过、黑白切换、译文翻页、逐级返回、模拟触控和减弱动态效果。
+已在浏览器中用模拟时钟检查跨年、四个时段分界与四个换季日期。样稿也测试了开机、短转场、暂停、续播、跳过、逐级返回、模拟触控和减弱动态效果。
 
 中英文样稿都在 320 至 1024 像素之间选取 31 个宽度，检查八件作品的 17 种阅读状态。另选 59 个宽度检查两组代表作、两组列表、收藏架和三个工程选项。从电脑和黑猫能进入同一份 Pix 档案并各自返回。从目录打开作品后返回，能恢复分组、视图和键盘焦点。
 
@@ -333,7 +326,7 @@
 
 在 65 个宽度下检查了中英文简历的两种排法，核对了五项重点、三项简述、两项折叠、双语姓名、个人邮箱、GitHub、论文题名、个人贡献、首次提交日期和链接。分别用键盘和模拟触控从独立简历打开七件作品和两册目录，确认目标页不提供简历入口。浏览器后退能恢复原语言、排列方式和条目焦点。展开「校内与实习」后切换语言和排列方式，再进入 CAD 子项目并用浏览器后退，展开状态得以保留。论文在新标签页打开。
 
-用中文、英文和日文三种浏览器语言设置验证了样稿。首次打开工作室、目录、简历和作品默认显示中文，指定英文的样稿链接直接显示英文。在工作室、作品和论文的 58 种界面状态下从英文切到中文再切回，检查了可见文案与无障碍标签。另用模拟触控验证图纸标记、手册页码与所选技能、黑白机体、日中译例、简历时间线和夜景选择都能保留。正式站点仍需核对每篇译稿和语言链接，并验证真实设备上的流畅度、慢网、插画加载失败和浏览器前进后退。
+用中文、英文和日文三种浏览器语言设置验证了样稿。首次打开工作室、目录、简历和作品默认显示中文，指定英文的样稿链接直接显示英文。在工作室、作品和论文的 58 种界面状态下从英文切到中文再切回，检查了可见文案与无障碍标签。另用模拟触控验证图纸标记、手册页码与所选技能、简历时间线和夜景选择都能保留。正式站点仍需核对每篇译稿和语言链接，并验证真实设备上的流畅度、慢网、插画加载失败和浏览器前进后退。
 
 [原首页](<../app/(zh)/page.tsx>)按每秒 60 帧播放 250 帧线稿，一轮约 4.17 秒。[旧播放器](../app/_components/line-sequence-scene.tsx)挂载后读取的[原始数据](../public/data/line_sequence_classified.json)约为 23.6 MiB。实际网络传输量取决于压缩和缓存。[旧界面](../app/_components/technical-specimen-overlay.tsx)的扫描进度代表动画循环的位置，不能用它估计资源下载进度。
 

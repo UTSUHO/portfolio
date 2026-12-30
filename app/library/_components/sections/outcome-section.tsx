@@ -25,7 +25,7 @@ function IntegrationFlow({
       <div className="text-text-secondary">↓</div>
       <div className="border border-border px-2 py-2">
         <div className="text-[10px] font-mono uppercase tracking-wider text-text">
-          Pix Harness
+          Harness
         </div>
         <div className="text-[10px] font-mono text-text-secondary">
           {integration.harness.join(' · ')}

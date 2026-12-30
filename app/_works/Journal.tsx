@@ -2,10 +2,12 @@
 
 import { local, pathFor, word, type Locale } from '@/lib/locale'
 import { issues } from '@/lib/data/journals'
-import { useOptions, changeOptions, option } from '../_shared/location'
-import { Polarity } from '../_art/Polarity'
-import { Microphone } from '../_art/Microphone'
+import { journalCovers } from '@/lib/data/works'
+import { collectionTurns } from '@/lib/data/collection'
+import { useOptions, changeOptions } from '../_shared/location'
+import { adjacentQuery } from '../_shared/recordLinks'
 import { Cat } from '../_art/Cat'
+import { SakuraPetals } from '../_art/SakuraPetals'
 
 const jacketNotes = [
   [
@@ -119,12 +121,10 @@ export default function Journal({ lang, id }: { lang: Locale; id: string }) {
   const m1 = id === 'touhou-m1-comedy-series'
   const issue = issues[m1 ? 1 : 0]
   const other = m1 ? 'madarazakura' : 'touhou-m1-comedy-series'
-  const light = params.get('craft') === 'white'
-  const index =
-    Number(option(params, 'clip', ['1', '2', '3'] as const, '1')) - 1
-  const sample = issue.clips[index]
-  const step = (n: number) =>
-    changeOptions({ clip: String(((index + n + 3) % 3) + 1) })
+  const turns = collectionTurns(id, params.get('from'))
+  const otherInTurns =
+    turns?.previous?.[0] === other || turns?.next?.[0] === other
+  const cover = journalCovers[m1 ? 'touhou-m1-comedy-series' : 'madarazakura']
   return (
     <section className="journalLeaf">
       <header className="mast">
@@ -136,7 +136,9 @@ export default function Journal({ lang, id }: { lang: Locale; id: string }) {
           <span className="mastSection">
             {jacket
               ? local(lang, '设计习作', 'Design')
-              : local(lang, '译刊', 'Translation')}
+              : m1
+              ? local(lang, '双语字幕', 'Subtitles')
+              : local(lang, '游戏汉化', 'Localization')}
           </span>
         </div>
         {jacket ? (
@@ -153,10 +155,13 @@ export default function Journal({ lang, id }: { lang: Locale; id: string }) {
             </span>
             <i aria-hidden="true">{compare ? '↔' : '◫'}</i>
           </button>
-        ) : (
+        ) : otherInTurns ? null : (
           <a
             className="nextBook"
-            href={pathFor(lang, '/projects/' + other + '?from=collection')}
+            href={pathFor(
+              lang,
+              '/projects/' + other + adjacentQuery(params, id, 'collection')
+            )}
           >
             <span>
               {m1 ? local(lang, '东方斑樱', 'Madarazakura') : 'Touhou M-1'}
@@ -169,81 +174,25 @@ export default function Journal({ lang, id }: { lang: Locale; id: string }) {
         <Jacket lang={lang} compare={compare} />
       ) : (
         <div className="translationSheet">
-          <figure className="featurePhoto">
-            {m1 ? (
-              <div
-                className="printedFrame"
-                role="img"
-                aria-label={
-                  zh
-                    ? '朱红和靛蓝斜切色块中的复古麦克风'
-                    : 'A vintage microphone against red and blue geometric shapes'
-                }
-              >
-                <Microphone />
-              </div>
-            ) : (
-              <Polarity
-                lang={lang}
-                light={light}
-                flip={() => changeOptions({ craft: light ? null : 'white' })}
-              />
-            )}
+          <figure className="featurePhoto" data-work={id}>
+            <div className="printedFrame">
+              <img src={cover} alt={word(lang, issue.alt)} />
+              {id === 'madarazakura' && <SakuraPetals />}
+            </div>
             <figcaption>{word(lang, issue.credit)}</figcaption>
           </figure>
           <div className="columnInk">
-            <div className="byline">{word(lang, issue.role)}</div>
+            <div className="byline">{word(lang, issue.edition)}</div>
             <h2>{m1 ? 'Touhou M-1' : zh ? '东方斑樱汉化' : 'Madarazakura'}</h2>
             <p className="standfirst">{word(lang, issue.lead)}</p>
-            <aside
-              className="languageStudy"
-              aria-label={zh ? '译例与工作流程' : 'Examples and process'}
-            >
-              <div className="sampleTop">
-                <span>
-                  {m1
-                    ? local(lang, '字幕流程', 'Process')
-                    : local(lang, '团队汉化', 'Team · JA → ZH')}{' '}
-                  / {word(lang, sample.type)}
-                </span>
-                <div className="clippingPicker">
-                  <button
-                    type="button"
-                    className="clipPrev"
-                    aria-label={zh ? '上一则' : 'Previous example'}
-                    onClick={() => step(-1)}
-                  >
-                    ←
-                  </button>
-                  <output>0{index + 1} / 03</output>
-                  <button
-                    type="button"
-                    className="clipNext"
-                    aria-label={zh ? '下一则' : 'Next example'}
-                    onClick={() => step(1)}
-                  >
-                    →
-                  </button>
-                </div>
-              </div>
-              <div
-                className={'facingTexts' + (m1 || index === 0 ? ' long' : '')}
-                aria-live="polite"
-                aria-atomic="true"
-              >
-                <span lang={m1 ? undefined : 'ja'}>{word(lang, sample.a)}</span>
-                <i aria-hidden="true">→</i>
-                <b lang={m1 ? undefined : 'zh-CN'}>{word(lang, sample.b)}</b>
-              </div>
-            </aside>
-            <div className="editNote" key={index}>
-              <h3>{word(lang, sample.title)}</h3>
-              <p>{word(lang, sample.text)}</p>
+            <div className="editNote">
+              <h3>{local(lang, '我的工作', 'My role')}</h3>
+              <p>{word(lang, issue.role)}</p>
             </div>
             {!m1 && (
               <a className="support-link" href="/madarazakura.rar" download>
-                {zh ? '下载汉化包' : 'Download Chinese patch'} · RAR · 92.4 MiB
-                ↓
+                {zh ? '下载汉化完成版' : 'Download Chinese edition'} · RAR ·
+                92.4 MiB ↓
               </a>
             )}
           </div>

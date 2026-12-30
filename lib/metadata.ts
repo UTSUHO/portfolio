@@ -24,8 +24,27 @@ export function meta(
   heading: Copy,
   summary: Copy = intro
 ): Metadata {
-  const title = word(lang, heading) + (path === '/' ? '' : ' · Rei Utsuho')
-  const description = word(lang, summary)
+  return pageMetadata(
+    lang,
+    path,
+    word(lang, heading),
+    word(lang, summary),
+    true
+  )
+}
+
+export function noteMeta(slug: string, heading: string, summary: string) {
+  return pageMetadata('zh', '/notes/' + slug, heading, summary, false)
+}
+
+function pageMetadata(
+  lang: Locale,
+  path: string,
+  heading: string,
+  description: string,
+  translated: boolean
+): Metadata {
+  const title = heading + (path === '/' ? '' : ' · Rei Utsuho')
   const url = pathFor(lang, path)
   return {
     title,
@@ -33,7 +52,9 @@ export function meta(
     metadataBase: origin,
     alternates: {
       canonical: url,
-      languages: { 'zh-CN': path, en: pathFor('en', path), 'x-default': path }
+      languages: translated
+        ? { 'zh-CN': path, en: pathFor('en', path), 'x-default': path }
+        : undefined
     },
     openGraph: {
       type: 'website',

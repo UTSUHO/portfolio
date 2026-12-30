@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation'
 import { notes, getNoteBySlug } from '@/lib/data/notes'
-import { meta } from '@/lib/metadata'
+import { noteMeta } from '@/lib/metadata'
 import Article from '@/app/notes/_components/article'
 
 export const dynamicParams = false
@@ -13,8 +13,8 @@ async function lookup({ params }: Props) {
 }
 export async function generateMetadata(props: Props) {
   const n = await lookup(props)
-  return meta('zh', '/notes/' + n.slug, n.title, n.excerpt)
+  return noteMeta(n.slug, n.title[0], n.excerpt[0])
 }
 export default async function Page(props: Props) {
-  return <Article lang="zh" note={await lookup(props)} />
+  return <Article note={await lookup(props)} />
 }

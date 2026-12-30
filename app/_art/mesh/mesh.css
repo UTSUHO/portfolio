@@ -1,0 +1,71 @@
+.wire-plate {
+  --ice: #78d7ff;
+  --mint: #63f9d5;
+  --gold: #ffab57;
+  --violet: #b5a5ff;
+}
+.wire-plate.mesh-still {
+  background-color: #0b192c;
+  background-image: radial-gradient(ellipse, #20658477, transparent 75%),
+    linear-gradient(90deg, #7dc6ff10 1px, transparent 1px),
+    linear-gradient(#7dc6ff10 1px, transparent 1px);
+  background-position: center;
+  background-size: 100% 100%, 8% 6.4%, 8% 6.4%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .wire-plate[data-running] .mesh-stream {
+    animation: mesh-flow 2.6s linear infinite;
+  }
+  .wire-plate[data-running] .mesh-reverse {
+    animation-direction: reverse;
+  }
+  .wire-plate[data-running] .mesh-turn {
+    transform-origin: 0 0;
+    animation: mesh-index 7s linear infinite;
+  }
+  .wire-plate[data-running] .mesh-pulse {
+    animation: mesh-pulse 2.4s ease-in-out infinite alternate;
+  }
+  .wire-plate[data-running] .mesh-float {
+    animation: mesh-lift 5.4s ease-in-out infinite;
+  }
+  .wire-plate[data-running] .mesh-typing {
+    stroke-dasharray: 47;
+    animation: mesh-input 4s steps(8) infinite;
+  }
+}
+@keyframes mesh-flow {
+  to {
+    stroke-dashoffset: -66;
+  }
+}
+@keyframes mesh-index {
+  to {
+    transform: rotate(45deg);
+  }
+}
+@keyframes mesh-pulse {
+  0% {
+    opacity: 0.28;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes mesh-lift {
+  50% {
+    transform: translateY(-6px);
+  }
+}
+@keyframes mesh-input {
+  0%,
+  12%,
+  100% {
+    stroke-dashoffset: 47;
+  }
+  54%,
+  92% {
+    stroke-dashoffset: 0;
+  }
+}
